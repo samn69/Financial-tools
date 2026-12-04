@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T21:38:14.712Z",
+  "generatedAt": "2026-12-04T01:07:04.317Z",
   "holdings": {
     "netflix": {
       "symbol": "NFLX",
@@ -13,6 +13,8 @@
     },
     "pfizer": {
       "symbol": "PFE",
+      "next": "2027-02-01",
+      "time": "after close",
       "last": "2026-11-03",
       "lastTime": "before open",
       "lastEps": {
@@ -20,8 +22,6 @@
         "actual": 0.87,
         "estimate": 0.7399
       },
-      "next": "2027-02-01",
-      "time": "after close",
       "reaction": {
         "date": "2026-11-03",
         "move": -2.18,
