@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-04T13:53:24.466Z",
+  "generatedAt": "2026-12-04T23:16:13.088Z",
   "currency": "EUR",
   "holdings": {
     "core_sp": {
       "symbol": "SXR8.DE",
-      "price": 734.34,
-      "priceAt": "2026-12-04T13:36:06.000Z",
+      "price": 730.32,
+      "priceAt": "2026-12-04T16:35:52.000Z",
       "prevClose": 739.66,
       "weekClose": 719.18,
       "monthEnd": {
@@ -73,8 +73,8 @@
     },
     "core_msci": {
       "symbol": "EUNL.DE",
-      "price": 130.32,
-      "priceAt": "2026-12-04T13:38:11.000Z",
+      "price": 129.68,
+      "priceAt": "2026-12-04T16:36:00.000Z",
       "prevClose": 130.965,
       "weekClose": 127.2,
       "monthEnd": {
@@ -142,8 +142,8 @@
     },
     "msci_small": {
       "symbol": "IUSN.DE",
-      "price": 9.345,
-      "priceAt": "2026-12-04T13:35:23.000Z",
+      "price": 9.357,
+      "priceAt": "2026-12-04T16:35:50.000Z",
       "prevClose": 9.343,
       "weekClose": 9.117,
       "monthEnd": {
@@ -211,8 +211,8 @@
     },
     "msci_exusa": {
       "symbol": "EXUS.DE",
-      "price": 41.055,
-      "priceAt": "2026-12-04T13:35:21.000Z",
+      "price": 40.965,
+      "priceAt": "2026-12-04T16:35:49.000Z",
       "prevClose": 41.035,
       "weekClose": 39.915,
       "monthEnd": {
@@ -253,8 +253,8 @@
     },
     "msci_eu": {
       "symbol": "EUNK.DE",
-      "price": 107.72,
-      "priceAt": "2026-12-04T13:36:34.000Z",
+      "price": 107.38,
+      "priceAt": "2026-12-04T16:36:10.000Z",
       "prevClose": 107.24,
       "weekClose": 105.12,
       "monthEnd": {
@@ -322,8 +322,8 @@
     },
     "msci_cn": {
       "symbol": "ICGA.DE",
-      "price": 4.4265,
-      "priceAt": "2026-12-04T13:35:09.000Z",
+      "price": 4.432,
+      "priceAt": "2026-12-04T16:36:09.000Z",
       "prevClose": 4.4585,
       "weekClose": 4.5,
       "monthEnd": {
@@ -391,8 +391,8 @@
     },
     "dig_sec": {
       "symbol": "L0CK.DE",
-      "price": 12.9,
-      "priceAt": "2026-12-04T13:36:53.000Z",
+      "price": 12.982,
+      "priceAt": "2026-12-04T16:36:09.000Z",
       "prevClose": 12.918,
       "weekClose": 11.646,
       "monthEnd": {
@@ -460,8 +460,8 @@
     },
     "gold": {
       "symbol": "PPFB.DE",
-      "price": 66.165,
-      "priceAt": "2026-12-04T13:38:15.000Z",
+      "price": 67.125,
+      "priceAt": "2026-12-04T16:36:06.000Z",
       "prevClose": 67.2,
       "weekClose": 64.34,
       "monthEnd": {
@@ -529,8 +529,8 @@
     },
     "bitcoin": {
       "symbol": "BTC-EUR",
-      "price": 48370.35,
-      "priceAt": "2026-12-04T13:53:15.000Z",
+      "price": 40909.58,
+      "priceAt": "2026-12-04T23:16:05.000Z",
       "prevClose": 48795.3789,
       "weekClose": 54699.9023,
       "monthEnd": {
@@ -598,8 +598,8 @@
     },
     "netflix": {
       "symbol": "NFC.DE",
-      "price": 55.28,
-      "priceAt": "2026-12-04T13:35:14.000Z",
+      "price": 54.7,
+      "priceAt": "2026-12-04T16:35:59.000Z",
       "prevClose": 54.59,
       "weekClose": 55.61,
       "monthEnd": {
@@ -667,10 +667,10 @@
     },
     "lulu": {
       "symbol": "LULU",
-      "price": 95.13,
-      "priceAt": "2026-12-03T21:00:01.000Z",
-      "prevClose": 95.8217,
-      "weekClose": 97.9208,
+      "price": 94.6999,
+      "priceAt": "2026-12-04T21:00:01.000Z",
+      "prevClose": 95.1116,
+      "weekClose": 98.4403,
       "monthEnd": {
         "2021-12": 345.6504,
         "2022-01": 299.2726,
@@ -736,10 +736,10 @@
     },
     "global_re": {
       "symbol": "TRET.AS",
-      "price": 42.976,
-      "priceAt": "2026-12-04T13:20:15.000Z",
+      "price": 42.892,
+      "priceAt": "2026-12-04T16:25:00.000Z",
       "dividends": {
-        "yield": 3.16,
+        "yield": 3.17,
         "count": 4,
         "last": "2026-12-02"
       },
@@ -810,8 +810,8 @@
     },
     "pfizer": {
       "symbol": "PFE.DE",
-      "price": 26.49,
-      "priceAt": "2026-12-04T13:08:18.000Z",
+      "price": 26.5,
+      "priceAt": "2026-12-04T16:35:59.000Z",
       "dividends": {
         "yield": 5.99,
         "count": 4,
@@ -884,10 +884,10 @@
     },
     "vodafone": {
       "symbol": "VODI.DE",
-      "price": 1.268,
-      "priceAt": "2026-12-04T13:36:32.000Z",
+      "price": 1.273,
+      "priceAt": "2026-12-04T16:35:31.000Z",
       "dividends": {
-        "yield": 3.68,
+        "yield": 3.67,
         "count": 2,
         "last": "2026-11-19"
       },
@@ -958,10 +958,10 @@
     },
     "hc_world": {
       "symbol": "CBUF.DE",
-      "price": 8.327,
-      "priceAt": "2026-12-04T13:32:48.000Z",
+      "price": 8.387,
+      "priceAt": "2026-12-04T16:36:11.000Z",
       "dividends": {
-        "yield": 1.04,
+        "yield": 1.03,
         "count": 2,
         "last": "2026-06-18"
       },
@@ -1032,8 +1032,8 @@
     },
     "eq_world": {
       "symbol": "MWEQ.DE",
-      "price": 6.302,
-      "priceAt": "2026-12-04T13:37:51.000Z",
+      "price": 6.289,
+      "priceAt": "2026-12-04T16:36:10.000Z",
       "prevClose": 6.3,
       "weekClose": 6.13,
       "monthEnd": {
@@ -1068,8 +1068,8 @@
     },
     "em_xchina": {
       "symbol": "EMXC.DE",
-      "price": 38.925,
-      "priceAt": "2026-12-04T13:00:57.000Z",
+      "price": 38.805,
+      "priceAt": "2026-12-04T16:35:51.000Z",
       "prevClose": 39.885,
       "weekClose": 37.285,
       "monthEnd": {
@@ -1137,8 +1137,8 @@
     },
     "sp_util": {
       "symbol": "2B7A.DE",
-      "price": 10.392,
-      "priceAt": "2026-12-04T12:55:39.000Z",
+      "price": 10.246,
+      "priceAt": "2026-12-04T16:35:54.000Z",
       "prevClose": 10.286,
       "weekClose": 9.975,
       "monthEnd": {
@@ -1209,8 +1209,8 @@
     "id": "msci_world",
     "name": "MSCI World",
     "symbol": "EUNL.DE",
-    "price": 130.32,
-    "priceAt": "2026-12-04T13:38:11.000Z",
+    "price": 129.68,
+    "priceAt": "2026-12-04T16:36:00.000Z",
     "prevClose": 130.965,
     "weekClose": 127.2,
     "monthEnd": {
