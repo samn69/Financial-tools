@@ -1,33 +1,101 @@
 {
-  "generatedAt": "2026-12-08T15:31:28.269Z",
-  "market": [],
+  "generatedAt": "2026-12-09T01:51:37.298Z",
+  "market": [
+    {
+      "title": "Hong Kong weighs 15.5-hour trading day as Wall Street moves into Asian hours",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPVE9qQ0ZXRllFRnhQTWdaM01MdnF6UVE1OGpseWFEY3cydXRtXzZscWExMlBldkpUVFVrdkpvRUlyblg5MHBIcHRtdmtZaEtOTHVKTEhCLU1TOU5JNG8zQ0VjVXZ0b0pHSTdZNUdJZ1VnWUpOLXJfSkt4djhCNzA0cjRSNUQtT1ZOVmQwM0NQRUloYVNQanUzTA?oc=5",
+      "source": "Yahoo Finance",
+      "pubDate": "Wed, 09 Dec 2026 00:51:00 GMT"
+    },
+    {
+      "title": "Wednesday's big stock stories: What’s likely to move the market in the next trading session",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPZWxxNWdrOVFmV21Sa3l1TDFIUUZJZ1dZSUFZQUdnaW8wNHROS1Y5U29QOEp2eHJXSUxvd3FmRFRwb2VkdmF5NWR4ZUZVY00tUkFEa25oZ01aemwwSHFEMUJVYzlrWHNYdkFuNFJrV0pIUk0yWHhueHJJRkUtc3padTQ5a2xkbDM5dHd0NDRHVmFhUDJCSXlCa1pwbEdVZw?oc=5",
+      "source": "CNBC",
+      "pubDate": "Wed, 09 Dec 2026 00:25:00 GMT"
+    },
+    {
+      "title": "Marvell CEO defends Lumentum deal, touting earnings potential despite stock sell-off",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQMXZpRU1tdm9Bc21EMFFrY3QxbENzaE14RHpNWXp2RE9wTkVXU3UwRkw5aERvSDBsNkdDaU04bW05LUVYVGt3X2tpVjVjamU4VU1fZDJzT1BNTEF0a0h3bzZuYXFzdUhESXVfbTkwWjhHSFJnT19DTG50UVJUTkNkOXFJSWhEVXFaRktFQTFjcTh5VThSemlodm91eVc4NGFZ0gGmAUFVX3lxTE85WHdYUGkxY3Q0MGRNUGZyV3NYa2EyVE5BVWl5bkJmX1UxTkdESUhnaXVtZDNpTlFrRUgySEVxS1FvcEFBdkpZd0ppNW9FaTlVM0doVVBYT2Q5eHk3d2dQd0R2bmNxekVHV2FOZ1kxMWtXRXFEX3B2OE5pYXJXNXZHZVpxYzF4VFVYZ3hrWk1TcjZDTml3OWx4T2ZVbW5RY0lFVE9BOWc?oc=5",
+      "source": "CNBC",
+      "pubDate": "Wed, 09 Dec 2026 00:24:00 GMT"
+    },
+    {
+      "title": "3 Australian Cash Flow Stocks Trading Up To 43% Below Fair Value",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQTWZZYkl4X1dyOW4yM3hWOUQxRW1WcjFWSEFKdTk1dFUwLXB5TW13QWYxcDRJeVhtVUdYRTF4WERZX3BkSFY0cGtyWXB6TGZXQUlwTVpKR2tMYkhQU3VwTktRMFNUd2VESzc3blRyaDNoTFZzcS1WbllRQ09LUi1JZUhLS3VIWk50ZkZLOGR0WUx4NTN4T2ZrV0ln?oc=5",
+      "source": "Yahoo Finance",
+      "pubDate": "Wed, 09 Dec 2026 00:15:00 GMT"
+    },
+    {
+      "title": "Stock Market Today, Dec. 8: UiPath Edges Higher on Sovereign-Cloud Partnership",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOYi1fWXA4dXpCY19nOTRCbjlyVFhBYXk1bzdpYW5Ya0gyMlJDNTRIZDJvUElZMURFWHI5LTVjbHZNSHpsZGV6aG5xWUdRN2cyT1VnX0UyMHYybW16WGhuRlNNUlNQc0xjd2VvUkVJRmx1RW1tNkM1dGJkX2FpbkkxWEhRejMwLVBWTTJZal91MUNMOXc?oc=5",
+      "source": "Yahoo Finance",
+      "pubDate": "Tue, 08 Dec 2026 22:23:55 GMT"
+    },
+    {
+      "title": "Jim Cramer Says 17 Stocks Turned $1,000 Into $50 Million and the Winners Were Hiding in Plain Sight",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNdTN4WURIbnA1OW5DaUNsTEdCTm9qXy1SUnVzVVZiYzRXazNGcExPX01wTDNPc0F2R0V1SjI1clI4Y2YzdVNGRzFLc2tMVjJTRUloYTlpY3ZwNzBwaXRYNWxWVktUZml5dmkzNS00VnFMLUpuNFFhUm0wQk5zVDBZblRwSW9JSlBZR09TOWtfNWxKUG1k?oc=5",
+      "source": "Yahoo Finance",
+      "pubDate": "Tue, 08 Dec 2026 22:07:36 GMT"
+    },
+    {
+      "title": "Is IonQ a Millionaire-Maker Stock for 2027?",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNa0hMc2Zyd3hUczB5QlMxRUhSYUcxekp6S0k5MzNZd3V6MVZ1Q2pEcko4Mm1CNTQ2dm43bWNCMFpqR1FmdjVvTGdESFAzbE51LXJTSGlZa3lJaVR0TmlPb093LUpSdnFrSVFNQ3lmSTdPdU01QmJJX0hmb0lrN0o0RmIwbzliM0xnQzdlbDZHd2VhY2RrRTlvX3lLX3hkNDg?oc=5",
+      "source": "Yahoo Finance",
+      "pubDate": "Tue, 08 Dec 2026 21:50:02 GMT"
+    },
+    {
+      "title": "Wall Street indexes advance as tech rebounds, investors await Fed decision",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQVEVkYzdKdE5oVm8xTldsTG04aGFQUGJLY3ZNY2dfaGpsdTloQi1TUzFxeUM0V21WaVNlQ1NQX2RuaEVMZG1DVEh3RHR6V0dUaUtteFJSZ0dNUEpsdHBvd3l6N2h2eWJ4aldSRUFNUllvSG5MLWdMOXdLMFNVSlh4cDI1by1ReTVCVlk2aGpOa1dzZw?oc=5",
+      "source": "Yahoo Finance",
+      "pubDate": "Tue, 08 Dec 2026 21:46:59 GMT"
+    }
+  ],
   "holdings": {
     "core_sp": [
+      {
+        "title": "Interesting fact: Nvidia took Enron’s place on the S&P 500",
+        "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOSlR2Y0VSeFpPUDNwNWRlTndGRmRETi0yd0F1dzlJUHdwODFQU091NHd0aGoxVDFxRzN4NnBnZkRNekRSY185N1lOLVBzT19KZTlNUkxCMlowZkc1VC1OSVprY0k0LUthN1VDUjhTenVfekpack5mU09mNmdXbW1ud2RUSjJOVVhOMTFVa2l0YnFBUkRzSllzbWlTcjVQUWJj?oc=5",
+        "source": "Yahoo Finance",
+        "pubDate": "Tue, 08 Dec 2026 20:08:46 GMT"
+      },
+      {
+        "title": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus at the Opening Bell",
+        "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNY09tcTh6NW5TMDE3NmRIQlQ0ZGNlT1ZXMEtUS2xmbTdNSjFzM0JVbmtzdzBxbFV3blppaXJJTVJzNnJMYUtjdTBtZVlEc3hNNGd2V0Njb2oxQ2VNcUdSV3lPLTNIcC1QbEgxWjNkSXpkR2RXVjA0OWxRcXUyVzlGb05idXhickk4WnRBamkyN3ZhN28?oc=5",
+        "source": "Yahoo Finance",
+        "pubDate": "Tue, 08 Dec 2026 14:15:36 GMT"
+      },
       {
         "title": "Santoli: S&P 500 heads for just an average return year after Nvidia, Tesla and bitcoin turmoil",
         "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNZmpHV3lPeGg0aEU5MkVfcmhpblJCVTRXV21EYWRUTHNsbUFFd3JUbDBJOWtKNC02QjVoYkEzcjFVaW9oR2VLVFVZNnJEY2VGY1VoeW1WYUZ3V1hTQlJQcXhIbUtWWUhwSFEwUEhmamxXUWZ5ZTB0RHZfT0syYU1iWtIBhgFBVV95cUxPSDYyc1NwaHgzdmJOTDlIZ2JPOGdlNWtqVUlCSGNiOTNHX2tDUEhlNDFtR01sSUVUWjJTdDRoM1RVa1B0eEo3dW9tODVxZWJCMVRoTHRVZ3FFYS1iM2c2YTFuaWptZnZyLVNBZXBnWmJUTTEtaFl3YnZOek85M0ttNkNYLXRnUQ?oc=5",
         "source": "CNBC",
         "pubDate": "Tue, 08 Dec 2026 13:30:05 GMT"
-      },
-      {
-        "title": "The S&P 500's Returns Are on Track to Be Lower for a 3rd Consecutive Year. Will That Pattern Continue in 2027?",
-        "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOR0VlOE1qQXVCM2J2ckZvWmxhQ1l5WGJ6UFFtVDZraGZoWnd1WTdjb1ZidVEwZHBlanI4ZGdMTnluVVh5VnVVSktteGZDcG1CUGNPcHY5UDcyNVlDdzdFd09OQllYZnJRQXJTcm1YVFNPYnV5UzlFTnU2TERyMEdrcHJyS3hKRVFHelR5elBYX1JLTldVemc?oc=5",
-        "source": "Yahoo Finance",
-        "pubDate": "Tue, 08 Dec 2026 12:20:02 GMT"
-      },
-      {
-        "title": "Wells Fargo says the S&P 500 should climb for another year, even in a 'show-me' market",
-        "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPdm1WZmZuNDc1OUpZd291UVpQMndSaExTdWo2ZFpnVzI1QmNGeDJkOWwwcDNGTnI5YXZPc1hZaWhtYTRndTVkWnU5cDNfUjNkazJQdWNzRmhtc3FkVTlRY3J2U21EaXlJZXZ1OWZGVDFldkR6QnU4R2l1dkVpU1JxSlRRc3FXelVxWVE4RmpnZ0hwczVUcloxZW9QR2o3eTIwQUVFdzRQd1pvYjVjTV9iS1VNSFJva3NWcEExQw?oc=5",
-        "source": "CNBC",
-        "pubDate": "Mon, 07 Dec 2026 20:08:44 GMT"
       }
     ],
-    "core_msci": [],
+    "core_msci": [
+      {
+        "title": "Global Stocks Slide as Nvidia Crisis Deepens AI Concerns",
+        "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNQzFraldzNkk4b2tCdnpIcTEwX3FaSjd0Y0RvcTQ4NUJaTWxUblBkVG83LVpiWUhiYlhTdl9Db2dwZDZTOFd5MnBOdEw3bzV2bmlKNENOYWx4b0NHLTRSVFFJYmRQZ25sc1BXekQ0cTN1Wll6RENSRG1YU3YxWjcwQ1l0cjliWU1VR1hMTncyV3NHUXVRX0NzU1Njdm9hSDJTQm5ReV8tY21aM0E5N0h3?oc=5",
+        "source": "Bloomberg.com",
+        "pubDate": "Mon, 07 Dec 2026 07:30:43 GMT"
+      },
+      {
+        "title": "Watch BI's 50 Global Stocks Facing Major Turning Points in 2027",
+        "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOckVGbWVJVjQwME5ORncteFQ5S3JFRU1LalhITFhKMzhoZE8zMDJCVnREZjFVRDJPRUlJZTNhd0ZqdXdhTHZaZzhpbXRLM3FOMmtrLWFibmh5UUN0YzA4NTRVbF9ldmtkWHFibXk2di1VMmp3NGhFOEd1REFCbUxDS2hHRU1zYjh1UlJGdHUtQ25BOUNyRTM5WG9WOTd1aWlaSXZMOXF6Wkw?oc=5",
+        "source": "Bloomberg.com",
+        "pubDate": "Mon, 07 Dec 2026 00:00:00 GMT"
+      },
+      {
+        "title": "Trend-Following Funds Could Buy $143 Billion in Global Stocks During Strong Market Rally, Goldman Sachs Estimates",
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxORmNtNVp4MDZpX19BTTI1cmdoaXU0a0kxT1BycHVyS1UtR1hUM2RURExpWnBRME9OTXhZRkdENGxHOGlwd3ZiY3FXS2UxSFcxSVBSVTJHQjZNTFUzR2VIYXRDdzVJLXh3Y2dDVEM0X0hneDdKeHF5NWVzWDdNTHdHZ1diRzVRSHM?oc=5",
+        "source": "Yahoo Finance UK",
+        "pubDate": "Sat, 05 Dec 2026 13:50:00 GMT"
+      }
+    ],
     "msci_small": [
       {
         "title": "Small Caps Set to End Years of Underperformance: Taking Stock",
         "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPUHJONWRNbXd2NlJVem5sSy13SVJDbDhqdXY2clRDU3V1V2RCdm8wWjI2dFd6dmU0cmVFa2xUbU5EamF4bVZJX1piY3VRRzN1dWR0NUxYaTdfWl9vWWFkQjBlai1PMUMwWmM4b1p5R1lxOXc2bzFTS1JvVTlELVNxUEkzbjVieFV3bXB3eFJNN1JqMjdpTDNTTE9sLTl5MHVsTnF0QjNkUTBrRy1EeXRuRQ?oc=5",
-        "source": "Bloomberg",
+        "source": "Bloomberg.com",
         "pubDate": "Tue, 08 Dec 2026 07:19:00 GMT"
       },
       {
@@ -37,61 +105,106 @@
         "pubDate": "Mon, 07 Dec 2026 12:00:00 GMT"
       },
       {
-        "title": "Fundstrat's Tom Lee Sees Small Caps Leading In 2027 Even As Tech Comes 'Roaring Back'",
-        "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOVFdaYkZON1hHNzFqS3JUQzQ0R0FyUE1NUmhpdmNrOGN6b2M5RUNIQkVQREJITFBiZGxqQWdKa0FZcWt1TG91OWhGRDNWdGZtQi1nN2lRbnBhV0pKenhSbk9HZER5eGwyTmw3dXZ0eWZ3MzdaYmdsdks0TlFXOExyemJ5NFBpeDlpRVR4a0F5WjFNZl9QMTNMcU9R?oc=5",
-        "source": "Yahoo Finance",
-        "pubDate": "Thu, 03 Dec 2026 05:53:00 GMT"
+        "title": "Volatility Drops as Small Caps and Chipmakers Lead Midweek Advance",
+        "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOMThTaXlGUFVzZWgxaDJZNTBzdGtmeUdlSmlzV0pvZmxvYUVsOFNpZ0ZOcHVPdHdqRFpicDJ6WDl1dC1ERVVtLW8zV3Q5SjlyYWFtMWtManF5WURVMS1kR2J6blBqNjQtaHVCYTVPZkFSbHVaZHVjR2pjR0NZemdmMzN3TWJpN2E2bTlEN0JlX1Q?oc=5",
+        "source": "Yahoo! Finance Canada",
+        "pubDate": "Wed, 02 Dec 2026 20:37:00 GMT"
       }
     ],
-    "msci_exusa": [],
-    "msci_eu": [],
+    "msci_exusa": [
+      {
+        "title": "$10,000 in This WisdomTree ETF Buys $9,000 of International Stocks and Adds $6,000 of Treasury Exposure",
+        "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQNDFVaVRtX0lBbjRoYXlhZzY0Q3lOUzJmbkg0Qmh2SkdMV0t1NjVNUnowZGx6WV8zZC14enc4dVdVZC1lZUxORV8yTTlzTkhsQXFuS3hEU1kxMDlOMDNOVEg4aHg4a3FoRGlCcFc2bTJ3cjMxMnZqTlBEREVUQnlYUTl2dUt0OXJ0cUlPVHp5d3pBVVV4Rnc?oc=5",
+        "source": "Yahoo Finance",
+        "pubDate": "Sat, 05 Dec 2026 11:33:28 GMT"
+      }
+    ],
+    "msci_eu": [
+      {
+        "title": "European shares slip as Nvidia jitters, central bank rate-hike week weigh",
+        "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPWkhXNHJFOHpsTGI4YTZCQzVkZFl0cHE3bHkxNVZCbFV1VzNfdTNqbjc0NkRPR3h1dHl2Z1Jfam1QSnlYSHFXZXJUTElaRENlVEJ4cnBjLWJTcGlGWHdOdE1xZTEzUk9oOG9hTzRZZDEtWWJXdHRJSkNtNnRFTGJGNEFkbTN6elUwNUtzR25pR1Q3QzhaN18yNDdiazJ1UDVGcllYMG5NS1BScGM?oc=5",
+        "source": "Yahoo Finance",
+        "pubDate": "Mon, 07 Dec 2026 08:35:00 GMT"
+      },
+      {
+        "title": "Europe's STOXX 600 ends slightly higher as defence, tech offset financials' slide",
+        "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQWGZMVWd5MmhOdVRDUTZ5Si1DTEJsQlNSZHlzYlM3QkFuYUNjMlROVzZxdUJJd0lVajNGT2VzMzFSZTAydVE5SEFLR3pwdkxSc3FlUTR2SkIzc2ZGWXBDWjYyS1o5ajBOYk5mdHRaUFBTX3pFeU9KX1oxN2E3azM3S2hwaXF5Mzd1b0xSX2szb185bnFiN2VKTDJYaFBETkJEMFVZTmN3ai1ZTEZjQWV0blN0c1F5MVJpbWVGLXlBcUdNV0ppbDJqcG93?oc=5",
+        "source": "Reuters",
+        "pubDate": "Thu, 03 Dec 2026 17:50:18 GMT"
+      },
+      {
+        "title": "European stocks mark worst day in eight months on AI jitters, Deutsche Bank slides",
+        "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOc1Vva1dwekNvTXd6MjdZLVNNUEsxSjNHWTA3NGhtUHZsMnhDVFJVekJVbTUyQ0czc0txSnA2cVJCUnVYMkEwQ3piZGhUbmxBS0JkMFU2RGNSanB5WjRjTUlsYTlOS3RHanEtamowSlN1Q1A5MGd3dHY5LUNrTWQ1Rldfb3F1VmwxZXRkN3JSWFpWUzhVdXVjaXdJeGxySi1NU2lvcTFB?oc=5",
+        "source": "Reuters",
+        "pubDate": "Tue, 17 Nov 2026 08:00:00 GMT"
+      }
+    ],
     "msci_cn": [
+      {
+        "title": "Chinese Stocks Seek Fresh Catalyst From Key Economic Meeting",
+        "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOcUVIOXdhQ2JCcUFJSmF0QUVibS1NXzU1SFZaRmVsSE5GUU1rWEN5NGNrMWlfT1JNclNGT1FkNndwc2JxcHVfS3hsNjVoZ0hra08yX1F2S3lnR0l6Zjk2d0loRGdpSE5sMEx2elByNnRtZGYyVXFqZDRhRktYUnRRM0lJZFhKMW4yQ1V5Z3hjbE1Ba2w2ZS1FZTcta0t2M01JcTYzZWtOM2dZNWJYamhHcA?oc=5",
+        "source": "Bloomberg.com",
+        "pubDate": "Wed, 09 Dec 2026 00:00:00 GMT"
+      },
       {
         "title": "Watch China Stocks Rally Fizzles Out After Beijing's Support Pledge",
         "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOcUtuaVRKRm80WWdvdEJmQ2Q1dHVMYzRDUjk3U180T3BZRXRnaUt6anpFM2VURlBFaC1CSkhxaFBNdklkM0c5Z0E1ejd0bXExY0ZmRV85N05HU1dzOWgxdzBvWFZkVlFncl9JNEVrYVFEaVltaXNwa011Sm9sMGZPdlJhRW1KRHM?oc=5",
         "source": "Bloomberg.com",
-        "pubDate": "Mon, 30 Nov 2026 11:27:55 GMT"
+        "pubDate": "Mon, 30 Nov 2026 08:00:00 GMT"
       },
       {
         "title": "China stocks surge most in two years as Beijing vows stronger market support",
         "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPLWxqTUV2X2RZam8zVGVSY2ZFTzRLQkxKYjdBUVJvR1dIOVlaczllTWRmay1FM3pMOHk5SlBjYkhxaDZ4YmJXbWM3NFpSRDBuWWs3T05QS2hZU2FoVzluTzJTMVFjQmhVS3B3a3ZQSXlOc0JKLV92RHZiNFZoNUlXUW5MMk1ncnpDXzVsMnhpTGx4OWpOVnpCNjlWRlJCa1Bp?oc=5",
         "source": "Reuters",
         "pubDate": "Fri, 27 Nov 2026 08:00:00 GMT"
-      },
-      {
-        "title": "Watch China Stocks Surge As Blue Wave Sinks Korea's Heavyweights",
-        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQY0tBS0o0RUFubWlrRFl3OWY4Q29LZnhQZ2dQYmIySm4zdktaNmpBWko1Z0FCNE5xdHd1LWYxQ2ZZOER0cFR6VUFlR0FjMEFkUXh2bjZ1WWFoUXJ6alVLaFY4NW9XdmZBQm5WOG9rSENOMkxSZXpiUzBnbkdsRmIzUGRJQTZiR3c?oc=5",
-        "source": "Bloomberg.com",
-        "pubDate": "Thu, 05 Nov 2026 08:00:00 GMT"
       }
     ],
-    "dig_sec": [],
+    "dig_sec": [
+      {
+        "title": "Cybersecurity Stocks Are a Rare Haven in Tech Selloff",
+        "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQdHRCTldkLWMzQ2VqRXZpNUlhWEVZNW0wQkxqd2lrSmYzb2JWOUVEVlNDTTRFdDVSWEdYU3ZHV0tLa0VvS1hFNi1NOElHUnRkNENXMDhSYzlnT2M4T1BsSnBtRlVWbDBobFZ2OEJ5dVVnd3JLOUtoVFZ3WkJRczRVMFZMazR1azdRSWJKRWQxX3hWWkZhVm1mblZxbzhhcDJqdDdUbzVzZlI2c1E?oc=5",
+        "source": "Bloomberg.com",
+        "pubDate": "Tue, 08 Dec 2026 23:10:11 GMT"
+      },
+      {
+        "title": "Where to invest in cybersecurity beyond CrowdStrike and Palo Alto Networks",
+        "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxORlFkZUhsWVdOR3U5SVJ3NGFEWFpWaTBNNzNiU0gwZ1J1QVBGWVpXMGw3TlduWnRnTWRYY29DSjFHeFQtYUw2MVIzcVBHd1JLNnd1WHV0ZE5TOWxLX25PMGt0eVRqZHRVR2cxNElxNTE3Tm13Y2htX2hyV1JCWDFEN2Z6TDRHUQ?oc=5",
+        "source": "CNBC",
+        "pubDate": "Tue, 08 Dec 2026 16:00:01 GMT"
+      },
+      {
+        "title": "SailPoint stock jumps after earnings, lifting cybersecurity stocks as valuations come under fire",
+        "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPM0RENFp1R3gxX2ZiYTdiWi1JWTY3cDJ3YXRMYVphN2NCU04zMlpweEtLckVRZXhWMjZ2TjBFZkR2eGd6TlVoa0NldEdmSHUzWURRUlRjbUpjeWlGOFRYYnJMLWpqdzNyWU1nOG9pQ1JsRkd2VXJQMzdyVVROblVVR1VzWTdleS1QTldLX0w1djBqUjluU3lFR3NsQmtVMGd3SjdIc0JTNGUzU0hSN0NMeGFER1lNOVp4b0JqVUJTTjRmUXlqaFFVUzM5SjdHVE9WYXowV29KekZBUGpPRlFwZ2t2WlM3T2ZNSnhpT1JEZEo?oc=5",
+        "source": "Yahoo Finance",
+        "pubDate": "Tue, 08 Dec 2026 15:16:31 GMT"
+      }
+    ],
     "gold": [
       {
         "title": "Gold Steadies as Focus Turns to Federal Reserve’s Rate-Hike Path",
         "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPdjBpQWk2QUphMUdqWTRIQVNUSExIRXQ1VXJFSy1fMXRIeTZsODZDMjA2V001b1ctdzk2U3FWYXE4X3phV3pjcXoyTExHUjQ5SE1XWmFQWExRMXhJak5QWnpvOV9WYlR4UkF6bF9Tc253cjUzbXhXRlhFRE9weV9EOWZScDUxQ2JqRWdjRlJsdlpTWkxlU1BIUHdwMjhLYnFsM3VnSHVOOHptZ0JKZERyaGlvYXZPZw?oc=5",
-        "source": "Bloomberg",
-        "pubDate": "Tue, 08 Dec 2026 12:29:55 GMT"
+        "source": "Bloomberg.com",
+        "pubDate": "Tue, 08 Dec 2026 20:57:06 GMT"
       },
       {
-        "title": "Gold Can Glitter Again, but Be Careful What You Wish For",
-        "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPR2RIVU9manZqN0cxVUxkaElTYjNfQTFNR1dkcFA3Qk5ZOFBFaDN5RjlwbmZYODVSZDl4YlNobW5QZUdqd2V0cXBCZU9Zb09takdCdlhkWnN0cjR1QVhiaGJ1NUxhTzhxUldYNzBTOW15RzQ5QU84Y24xOFpfTWRXaEw2NnBTX1l4amkzdEpvaE9ndzJUYlVsSGZEd0d4NEpO?oc=5",
-        "source": "WSJ",
-        "pubDate": "Tue, 08 Dec 2026 11:27:00 GMT"
+        "title": "China Nears Historic Gold Milestone Amid Price Slump",
+        "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOZjFIOGNRcjhBS3h4RlBHbVVMR0FBakpidmlpUm1SWHEtOFJZUjZCS2ZTTGVMYnRMMUJsMmRTdnI1U3MwZ184WGo1T2paMkJpTnp3R2lMZFNqYUZGd183dXo3VFJ2aVN6M3NGMkNsSnM3bXZkUEZiR2ZLSkdxdW5EQnpwMl9obzNodi02aGUyZE03SlppVlNWaVQ0UFJKMlZIaE9VYUZhR20?oc=5",
+        "source": "Yahoo Finance",
+        "pubDate": "Tue, 08 Dec 2026 17:41:55 GMT"
       },
       {
-        "title": "Gold Broadly Steady Ahead of Fed Meeting, Inflation Data",
-        "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNN0UwWjRCV0JJcmVYVnh4SGRCQ3IwWG1oNnVEenVNYW1SS2w0cTloRm1IVjN3U29Ya2lJVDlBQm9ZM05Udk5RWnNlTUtXTEJjQTduT1MxeWtGUmJNRmV0MUNWa3RrdFZwLVVUWVFZN0x2NHlfUkZMdEF6QUlFMlpxcVZDQ19xMnhSbjQyMWlVSWJwQzRQRWl2TC11b2JWcmx1U1Rpb1JPMmg?oc=5",
+        "title": "Gold Fields Walks Away From $25 Billion Northern Star Bid After Being Rebuffed",
+        "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPWVRQLWRqSGVuNW00d3FRV3dkVHdfTlNycTAwbFpEMnpYbUNxX0hNX2syRnZrV2FTR2E1OERPcGxNd1FHSURCVzE5UmZ0b2U0SHJtd0t1NUd0TWlINXZpV3lxUFM5c213TkUyQlVmalpfN2QtZnc0SEdxdTA4ZGN0QTI1SEM2Sl9SV1Z0LU5rQlZhUjl3NEVMa0doaEJ1eUhfUThfS2lfV0VkM1I1WEVhSkNxeF8zcElMNjBr?oc=5",
         "source": "WSJ",
-        "pubDate": "Tue, 08 Dec 2026 09:21:00 GMT"
+        "pubDate": "Tue, 08 Dec 2026 15:23:00 GMT"
       }
     ],
     "bitcoin": [
       {
-        "title": "Bitcoin’s Backers Race to Shore Up Defenses Amid Fears of AI-Powered Attack",
-        "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOdnlzT29PNFVqaVEyZmZpczVUbUM2OFFPdDJ1WUJUeUxNelJWSWZtdDVzZHY3TTNuM2VJUGFSdGFSXzExZE1taU9TWE4yRENnN3BpMG5CTTRqRXVfbHdCS0gxc0R5STZxaHBWbGg0amwwLUhLNmZHUkZycVJrUXZDMHotQ0Z0VlBkRFBIbGVLS0J1VjRWYmZTc1JGcXY1dlQxRnpUNkNBdTRaSFd5d2ctSGxyMENSQnY1cWRwZ1dsOA?oc=5",
-        "source": "WSJ",
-        "pubDate": "Tue, 08 Dec 2026 15:01:33 GMT"
+        "title": "Bitcoin’s Descent Is Now Longest on Record as AI Fears Linger",
+        "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNTklFQWx4MS1ySzZhUldvM2RBNGFwT0FMeDNXeDFmYURoeW9NZE5FWmhlUlEzaHYtOUtDa29aM1JKUVFPM09BRlZGVnU4RTVxdzVVNmM4RHhuV0EtVURKaUtLeUcySlExekR4VzlFcVFrZ0MxdFVUVlVuV3dsVUhJTXQ2andweGRiUDgzcHR3R0RIN1piSWxPQ0NPMDI1d0w5NkptSHA3X2s5UWdnc3duVzVR?oc=5",
+        "source": "Bloomberg.com",
+        "pubDate": "Tue, 08 Dec 2026 15:06:04 GMT"
       },
       {
         "title": "Bitcoin could be poised for a year-end rebound after a brutal sell-off, says Katie Stockton",
@@ -100,50 +213,50 @@
         "pubDate": "Tue, 08 Dec 2026 13:28:19 GMT"
       },
       {
-        "title": "Bitcoin’s Descent Is Now Longest on Record as AI Fears Linger",
-        "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNTklFQWx4MS1ySzZhUldvM2RBNGFwT0FMeDNXeDFmYURoeW9NZE5FWmhlUlEzaHYtOUtDa29aM1JKUVFPM09BRlZGVnU4RTVxdzVVNmM4RHhuV0EtVURKaUtLeUcySlExekR4VzlFcVFrZ0MxdFVUVlVuV3dsVUhJTXQ2andweGRiUDgzcHR3R0RIN1piSWxPQ0NPMDI1d0w5NkptSHA3X2s5UWdnc3duVzVR?oc=5",
-        "source": "Bloomberg",
-        "pubDate": "Tue, 08 Dec 2026 12:55:53 GMT"
+        "title": "Jensen Huang's Return to Nvidia Sparked the Crypto Market. Here's Why Bitcoin Is Crashing.",
+        "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQNU15QzBPckVZRmgyNmxaVEhDcGNtd1ZScC1ja0FJRGwwLVhTYzh2M0ZQazBLYi1uc29TMUJtRXpJcjN4TFhPXzdoQ01oOVN4Tm4yTEZiQ3FZVmxaMkhzQ21lSEtyMXJzbEU1Z1Y1WGVpZFc5aWgwMEZkS2NmdUYxemttMWRWQTR2XzNnU1RoWWZMSDVHR1UzcWp3MVNZT21xWmc?oc=5",
+        "source": "Yahoo Finance",
+        "pubDate": "Tue, 08 Dec 2026 13:10:01 GMT"
       }
     ],
     "netflix": [
       {
-        "title": "Netflix vs. Amazon: Which Stock Holds Up Better If Streaming Growth Keeps Slowing?",
-        "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOakg5Q052Y29sMVV1X1B5TmRTNDc4c2ItdXZOSnp6WVUxTUVGeXNDWEhYR0ZLWXZGV3dRV29jdmhTaEZQRkg3NGQ1a29EZy1EWENCdzhLYmR1NkxwR3JCa1dNV1dXdGtZdm9rTy1PYzBjU0ttelZWbW8xcjdKa2RfQzBCUmpiMUFmWEpfc2IyRDV5RnpPV29RZXJ3?oc=5",
+        "title": "Netflix CEO Reaffirms TV-First Strategy Even As It Prepares For Narnia, Charlie Vs. The Chocolate Factory Theatrical Releases",
+        "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPa1ZCSVE2QlU3NWM3LUlwWDFoajhVQWE5ZmhwQVhnWnBodmJMdlNGOU45eTlibHhORUlqODFMSmRnZkxJM1J4b0tZZVF2LVBfTUpCVzRZYWxYaUVnZ1dJRlJjRmw4cTE4aW05ZmlNZXBDdVhUYmVtT1FaaG5EYWdDV0RvS0Z4dFpXUVhFWXhDZjlYRUJYek50dnpoaGc2ZHc?oc=5",
         "source": "Yahoo Finance",
-        "pubDate": "Sat, 05 Dec 2026 11:37:02 GMT"
+        "pubDate": "Tue, 08 Dec 2026 01:22:00 GMT"
       },
       {
-        "title": "Netflix Is a Once-in-a-Decade Opportunity at This Price",
-        "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOOGlid3dPcllPZnhTdE9teXpxdFJUdzlmUEh0NFY0UnJoWXVsNzhDbkFBenV4eEZ0SFgyZ0dIakhwQ1ZaU1dtamdtMXFvTjBjTUkwaUw0VDdnYmdKTXNpTzhMb1c0VTdqZ0Q0Q0lrZ0I5em96QVZLS2NzdjRwS0dCWmtNT3Y2UksyMGJrZTBqYk90SzF0WGtCckM5bmY2OVNSZ3BfVQ?oc=5",
+        "title": "Ad Growth Plans Could Be A Game Changer For Netflix Stock (NFLX)",
+        "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQUl9lSENTZ21RTDY4dWNHU0VHcHVJUkFLMTBScTVWbVN1cUYtc2plQUx0ZnRoSi1qemVIX2xaQ1N1aVNneVlXTlAydjZZMXZfRnVvdXktRnF1cmw0US13SjVqLWpfQWpnVC1sY1RWNGY0QkdzUTJ2Uzg2TFVoNXJNMEJZQjlGWDB5RTVsWkZBdTVWRzBZRWFMTGdB?oc=5",
         "source": "Yahoo Finance",
-        "pubDate": "Thu, 03 Dec 2026 23:47:01 GMT"
+        "pubDate": "Tue, 08 Dec 2026 00:14:00 GMT"
       },
       {
-        "title": "No Turnaround For Netflix",
-        "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPTzhvZzdEalYyLXNXWWlFSlgxbXVpN3Y3bno2ZFNSaDl1T1JTVVd1N1dyYmdoRDRTZ3pMOVR3N0VuQ2lvS1JUV2h0c1BDSEo4MHJsaVp6T3VwU2lDeVp6VHc3RUQ1M1RTU1FkNi1XbEw3aDhjRUs1M3EwbmhJczFvVWF5UzZqQXRwWVZ5ckE1bw?oc=5",
-        "source": "Yahoo Finance",
-        "pubDate": "Tue, 01 Dec 2026 15:41:32 GMT"
+        "title": "Opinion | Making Netflix Bail Out the BBC",
+        "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1UbTNxWFp0Qzd5WUFXZkNkU05JVkEycE9maDFPNWV4RW4yLTU1NHFLTDY3SS12NW1PNndqVFZUQ2UtUDUxQzR0VFhOTGdHdm9CWnBLTzlXZ3pqYjRGU3RRd0FrMU9SeWxJLWpOUF94UGZkZzhfSWZJ?oc=5",
+        "source": "WSJ",
+        "pubDate": "Mon, 07 Dec 2026 22:38:00 GMT"
       }
     ],
     "lulu": [
       {
-        "title": "Zacks Investment Ideas feature highlights: Lululemon and Nike",
-        "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQUDR5b0ZTRG4yLXZyRjlGNzRPMWFKdnFCTTItSGtxbmNxWHA1RVptTmphcmxPVm1aX1A4SXZ0T2dMdGVZTHRQU3YwRXVLWTlaOFZKdllmeDMybjVDTHhQZnlNU0xLanZSak9tdEo1dTBQTEEzU1k1UGJqMTE1Xzd1U2lwdTNtajc4WUM0MkhkLUpkTHZCVjkyQXZlaTdQeWx5ZHRHekE1SUN4QQ?oc=5",
-        "source": "Yahoo Finance",
-        "pubDate": "Tue, 08 Dec 2026 14:00:00 GMT"
+        "title": "New Lululemon boss cuts footwear, braces for underwhelming holiday sales",
+        "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNTmpwME5zYWVpR1ZqZkJ3YnExd2pJdXNULUJsNjYyUFZJVk90Z1hDR3VCeFVZdkUtT0tzcGs4VWJIREZ0QzFrdUh4Tms5X1ZZRHNYOUJsTWJ3dnd0VnNrQXJoWGFjMjRBcGhiOFJmTzllZFBsS2NJT2VRa3F3amtEbk1XcENLdGhIMU1vWHBqaDRjaXdRODFURmkyU2dsUVdNLU9GUzgzLWFDRGlLekY2TWg0OGgweld2b3RydjMwVQ?oc=5",
+        "source": "Reuters",
+        "pubDate": "Tue, 08 Dec 2026 23:41:37 GMT"
       },
       {
-        "title": "What To Expect In Markets This Week: AVGO, GME, ADBE, LULU, COST Earnings, Fed Meeting, CPI And More",
-        "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPOXJMUmFCdFJLQi1HZTFjbTYxdDV1UEpHa0F0NUN1S0FEaFdZTlR4NlJZTTJPZ2xUbTc2MGI2Y2c5WjN2WmNUYXhNVlA4WW4xc2JISHZjdkdtSWxkRHhKLXVrSkFUR2VuVHdrdHE5YnFfUHF6VnJiRnBpSFlOQlNJaW5UX1RQMktIellzR1FvcGN3Ry1Lb0lZRw?oc=5",
-        "source": "Yahoo Finance",
-        "pubDate": "Sun, 06 Dec 2026 14:21:18 GMT"
+        "title": "Lululemon Exits Footwear, Cuts Outlook Amid Sluggish Holiday Sales",
+        "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPQVJIenhiTlB0amowN2ZUa2VNUi1rdHZ4enYtRHNVWlNndzRkVVBJT1pSNGVSX096SzFUZl83M3dydVVsRzc4NEwwZWdSMkdMVUJNUVlWVk9VMkxXZFVUa1EwMmp4Nm1GN0h0SGI1MTdmSVRFV244Vi1RaTBtZWpsM24tcm5EeDhVZ1FMYmZLMk1GN3hOT1VySW9pMEVfakJFbkh3aHcxckYxR3lLSmVCaTNR?oc=5",
+        "source": "WSJ",
+        "pubDate": "Tue, 08 Dec 2026 23:15:00 GMT"
       },
       {
-        "title": "Lululemon's Turnaround Checklist: What Needs to Go Right",
-        "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOTnFMNHNJRVFZTk1LckVwanZQQXhMTDM3SUxYQ1dhLUJncVJsYnFJQkNjSGE0VHJFSkRjZjdfSEZFaktmUjJIN2szNlZ6dEFYejJydUVBRVJoTFpTM2FRd0xtWjJGRnZwMkxjdmhaUVJfRzl1Wk5uUTBCSHFJQWR3X1hMUnI5emhhLXFGVTJPeXdYanJQaFFVZW0wVGNOX3FTVDVlVA?oc=5",
+        "title": "Compared to Estimates, Lululemon (LULU) Q3 Earnings: A Look at Key Metrics",
+        "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNdTFaNkNDU2l3NEVVVFEySzJweEZpYTJfVzVBaTdOdWNycVU4dk5EeUx5MmlFYmRQZTFQSlVDZUFSOWFnN1l6d1ZXUGhVaWtVallDblhyLXJHSzhIV0ttdTRyTFVkako0WkhTc00xM1ZhRnpSbEY0MHdSYTJoMzcyLTc5V0hOUkNNNnFZTl9OOHQ5NVlOUFFHZVlFSjlvMTAzNVZV?oc=5",
         "source": "Yahoo Finance",
-        "pubDate": "Fri, 04 Dec 2026 20:34:12 GMT"
+        "pubDate": "Tue, 08 Dec 2026 22:00:01 GMT"
       }
     ],
     "global_re": [
@@ -194,19 +307,38 @@
         "pubDate": "Mon, 07 Dec 2026 11:40:08 GMT"
       },
       {
-        "title": "Why Is Vodafone Group (LSE:VOD) Reshaping Leadership Across Its Key European Markets?",
-        "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNRnlMamZ0V2ZjZm5aZkxJRHd0UEdmYlROMFB2MnZVUlNnaHg2WG5fc3lPT2N4dThaWDVTTlFMQ0dGRERYQVQ1c1g3YUNYUFFuZGlsOTk3MC0wN19VTDlQSUplMHRBQmxiaVRDLWhtNGctTlB4Mm54eFVxcUFGQ2I2VGM2ck5XSEUtSm0yRVFhRzY0OWpCbHc?oc=5",
-        "source": "Yahoo Finance",
-        "pubDate": "Fri, 04 Dec 2026 06:14:00 GMT"
-      },
-      {
         "title": "Vodafone gains EU-backed financing to expand African telecoms networks",
         "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQNkxObW5TWW16Nk1ITDQ1VFBpZ0t4MlpkaUhtSm9UOWJRUzFNRlRheE1zQ0thM0doVU1EcnBNUzRGWnFFWmY0UHd0ZnN6QllxQ2dZdEFKOEEwLURDbkx0SnRMT1NBaFpucHRqWWx3UmI3V3QtWVNrOE9WWTgtRnBkYXEtOVYzaEktcGFjc1VGWnVjcGZmS2pic3lSN2VsY0UxX3V0Y0ZaUVY2TW1ma2JoUUdhMFhGTGM?oc=5",
         "source": "Reuters",
         "pubDate": "Tue, 01 Dec 2026 16:42:11 GMT"
+      },
+      {
+        "title": "Vodafone shares have fallen 17% in 2 months. Is this a golden buying opportunity?",
+        "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPbkRKVl9hLURLWGJoVGlTaVB5UnN2LXVCQzhwZjRYNldyOHJVZTZqMGh0ZDNrOTY4cWE0cmgxdzNoWUxfcXg2YnN1bHdpVHNNZzlHWDk2RHZwekpLa1hBS3FRSHVtVVZBM3V0NndnczJmcGZMYXdqT3JfbTl6OXhCbWdR?oc=5",
+        "source": "Yahoo Finance UK",
+        "pubDate": "Fri, 20 Nov 2026 08:00:00 GMT"
       }
     ],
-    "hc_world": [],
+    "hc_world": [
+      {
+        "title": "Healthcare stocks prove an antidote to tech tremors",
+        "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNS3Jqc1oyemdfMmM3d2FHWGVneUZabUhpOFg3TjhPOVZNU3JQT3lUUlBWQmZ1eUltN2haanpQSFFGaXpXVWkxT0hoSkVJc1ZhNUxJaHlZaGM0cFdhNnpOWkJhM3NBNnF0Rmt4Y3ZSNkhuemlzczhGcUMyUnpVSkMwZkwzb0tQV3EzZHAycjVNaGdrTXhxUWd4Q3JPcWZOYVRlRTF3?oc=5",
+        "source": "Reuters",
+        "pubDate": "Mon, 07 Dec 2026 15:39:28 GMT"
+      },
+      {
+        "title": "2 Healthcare Stocks That Keep Raising Guidance — and Why Many Investors Keep Ignoring Them",
+        "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPbjNKVmxzYmxGQjltMmt4OUlaYktYRi05WU92czRWcEpLR2VvY1UyejdNLXM0bzFuMFhiR1BrWV9VUWw0TGo3YmJxU0JRT3JZWnptRWNHZ21FVkxHVzZjQ3RjVzRNUE9JMGxEUk5jZWg5ZldRZTV1cHBtcDJKaHQ5V0xYeGtEaEo0T3JvZXR0TFpUdVZxaXVzeQ?oc=5",
+        "source": "Yahoo Finance",
+        "pubDate": "Sun, 06 Dec 2026 19:35:02 GMT"
+      },
+      {
+        "title": "The Best 3 Healthcare Stocks to Buy for 2027",
+        "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPalZHZlNBOC1FVVNUWncwWFhVOUg5X08tS0RsQXFSbUhFZE9rWlNubFZxbzJ4RV9hNjlPSHhaaDhkeHFDRWRMdldjLTFXcXVCZ1JCbU05ckRvbmZTdUg1RlY4SU5reXI1V2VlcjJ1RlZUOWdrWXRvTlAyMFBFT0E2dVZvSkJlR0JwbWRtaGpyQUFvcms?oc=5",
+        "source": "Yahoo Finance",
+        "pubDate": "Sun, 06 Dec 2026 15:20:02 GMT"
+      }
+    ],
     "eq_world": [
       {
         "title": "Should You Invest in the Invesco S&P 500 Equal Weight Energy ETF (RSPG)?",
@@ -231,13 +363,13 @@
       {
         "title": "Emerging-Market Stocks Decline for Second Day on Tech Concerns",
         "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQcEYxVlI4S2ZIMC12YzVYQkZSdnA3bUZidFhUaWZZTGdQMFZPdzRnN2xISk9CWk4wUWFtcGQzOENmZUwtVVIxaFdjakdNX3dIYWg4bmNIdHV1Wm5kaFJHOVVuUFdhVlhwaVV2SzViekVES3gySGJtbFpmSmlJdEp1X1lxMlB0YzNmdVJHWjlvT0FHWFZ1bmp0b2ttOVowRl9lNGFUeHBlNWVWTk1zc09QdTBTNA?oc=5",
-        "source": "Bloomberg",
+        "source": "Bloomberg.com",
         "pubDate": "Mon, 07 Dec 2026 22:01:52 GMT"
       },
       {
         "title": "Emerging-Market Investors Are Getting Less Afraid of the Dollar",
         "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOSmUtcktDZTF3TFVUTnhYSEFDMm9ibGpvV1lsOTZjTXdZaGtUSVE4NGpsZTZoUmdJU1JMRlJLVFl5alhiZTZyS0VIcWt4Y2YxdUhVLUlrbFN1YkVqSWM4MklZbkl4amRqUGh4YXp3bDB1NDFyN2FpcmZvYW1wTEVkcDlaWU9zZm9VbFhfemgyNmtlVDVsVmtDeWpoZWo1SnV5R0cyb3l5OUdxaGhBOE1WcnlmNWc?oc=5",
-        "source": "Bloomberg",
+        "source": "Bloomberg.com",
         "pubDate": "Mon, 07 Dec 2026 06:53:00 GMT"
       },
       {
@@ -249,22 +381,22 @@
     ],
     "sp_util": [
       {
+        "title": "4 High-Yield Utility Stocks With Dividends Safe Enough for Retirees",
+        "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPWkJ0ajhrSVBZY25rX0pZVkU4WTI3TEZnTkozclNGdkVqUnhJY1JVMTB0dXByVzlNNERYQngwbGN3a0R1M25ZNThlcWdhVXpBT2lfU0tZbmRrOGdscTNoOGUzZmRPRmZKRHVTOWszS2lScHdsY0xxUm1ESHU5RXFVVk5RQzcwNl9uNWtaT3o3eXpKOThDMnM4?oc=5",
+        "source": "Yahoo Finance",
+        "pubDate": "Tue, 08 Dec 2026 14:47:18 GMT"
+      },
+      {
+        "title": "Sempra Stock: Is SRE Underperforming the Utilities Sector?",
+        "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxONENQalhyUHVRSU9mRXEtUkdfRWtCdFJjQmVzcEIyS3FQRDQ4SFoxU095dzhVWngwck5IMzdfY185MmJuemlYLThLZS1Lb1JPMHl5N1hqYWlDVEdGbl9kcXZEaHFnaDR4QXM1ZURFdmRUVnp6a1Fua0p3eFU4VEg5czdUVEI0bnBiVHFPWUFjbFd0bUJsd3dtSkwtX2ZEQ1lvZDgzS2hqWDFDNEU?oc=5",
+        "source": "Yahoo Finance",
+        "pubDate": "Tue, 08 Dec 2026 13:53:03 GMT"
+      },
+      {
         "title": "Are Utilities Stocks Lagging Pinnacle West Capital (PNW) This Year?",
         "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNSDVzeGtFSXl6aXIzNGxxYk1CUVFIQ18tZ3RabWowNE50dGo0U0YtUzdGZlNzQUVhcEwxc3pBbm1RQzRHZXY5c1hZZTRSbjI0YktRbDJvWGRJZWhaTnRGNGdhaEpqX2R6YjF2bS1yMWZXU0h5MWQzbGNicU5yTS1xV3pXZzJMTE1NWFFIOUFLWUoxd2NTZ21kdm9Pd3VaYjZaNHhwaTdR?oc=5",
         "source": "Yahoo Finance",
         "pubDate": "Tue, 08 Dec 2026 13:40:04 GMT"
-      },
-      {
-        "title": "iShares MSCI World Utilities Sector Advanced UCITS ETF USD (Acc) (WUTS.AS)",
-        "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE0wZEdIcmIzSTBySi05OFVSU1hHblRJY1dnMzVTQXFxeDFpZkxKbkcwWnNrRUlhdlN2UFJHbkk2VDlJamR3a2NSWkZIUXpHWDJiQ2J5cUwwcF9SaXQyZk51YzBrUE9CZw?oc=5",
-        "source": "Yahoo Finance Singapore",
-        "pubDate": "Mon, 07 Dec 2026 10:28:22 GMT"
-      },
-      {
-        "title": "5 Most Popular Utility Stocks Among Hedge Funds Heading into 2027",
-        "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPWXI1T1RsUWx2aXBrdzVmdkowMWd4V3FuZlVkN0E0dVg1QVltQXQ2Zlk2bFQ2S3hFZnFJZDdOMkNWSEtOQ2NWUk1VcVlEbDdCekFhMXhVcHRDdGxOczBSOGpudWd3ck1SYVlYOU05VFEzMTJtZEszem1QclJyUXRiT2xEU3I1bW15d1VGLWwyOHBWc3hKdFU3MUJR?oc=5",
-        "source": "Yahoo Finance",
-        "pubDate": "Sun, 06 Dec 2026 00:43:00 GMT"
       }
     ]
   }
