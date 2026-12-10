@@ -296,6 +296,10 @@ body.sp-open{overflow:hidden;}
 .month-sum-more{display:block;text-align:right;color:var(--blue);font-weight:600;font-size:13px;}
 .estimate-missing{color:var(--text);font-size:12px;line-height:1.5;margin-top:10px;}
 .estimate-note{color:var(--text2);font-size:11px;line-height:1.5;margin-top:10px;}
+.estimate-update{display:flex;gap:8px;margin-top:10px;}
+.estimate-update .form-btn{flex:1;padding:8px 10px;font-size:13px;text-align:center;text-decoration:none;}
+.estimate-update-hint{color:var(--text2);font-size:11px;line-height:1.5;margin-top:6px;}
+.estimate-update-hint[hidden]{display:none;}
 #spCompareNote{font-size:12px;} #spCompareNote .pos{color:var(--green);font-weight:600;} #spCompareNote .neg{color:var(--red);font-weight:600;}
 [hidden]{display:none !important;}
 </style>
@@ -368,6 +372,11 @@ body.sp-open{overflow:hidden;}
         <div id="estimateRows"></div>
         <p class="estimate-missing" id="estimateMissing" hidden></p>
         <p class="estimate-note" id="estimateNote"></p>
+        <div class="estimate-update">
+          <a class="form-btn" href="https://github.com/samn69/Financial-tools/actions/workflows/portfolio-news.yml" target="_blank" rel="noopener" onclick="priceUpdateStarted()">🔄 Update now</a>
+          <button type="button" class="form-btn" onclick="reloadPricesNow(this)">⬇ Load latest</button>
+        </div>
+        <p class="estimate-update-hint" id="estimateUpdateHint" hidden>On GitHub, tap “Run workflow”, then “Run workflow” again. New prices arrive in about 2–3 minutes: come back and tap “Load latest”.</p>
       </div>
       <button type="button" class="form-btn recap-open" id="yearOpen" onclick="showYearReview()" hidden></button>
     </div>
@@ -945,6 +954,16 @@ function renderOverviewLayout(){
 const PRICES_RELOAD_MS=10*60*1000;
 let pricesData=null;
 let pricesLoadedAt=0;
+// "Update now" opens the price job's GitHub page (a static site can't start it itself without a key).
+function priceUpdateStarted(){document.getElementById('estimateUpdateHint').hidden=false;}
+async function reloadPricesNow(btn){
+  const before=pricesData?.generatedAt;
+  btn.disabled=true; btn.textContent='Loading…';
+  await loadPrices();
+  btn.disabled=false;
+  btn.textContent=pricesData?.generatedAt&&pricesData.generatedAt!==before?'✓ New prices':'No newer prices yet';
+  setTimeout(()=>{btn.textContent='⬇ Load latest';},4000);
+}
 async function loadPrices(){
   pricesLoadedAt=Date.now();
   try{
