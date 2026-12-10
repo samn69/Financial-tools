@@ -1,0 +1,23 @@
+{
+  "note": "Pinned news shown at the top of the News tab. Edited by hand: the scheduled news update never touches this file. Each item hides itself after its 'until' date.",
+  "items": [
+    {
+      "title": "The Fed raised rates for the second time this year, 12-0, to 4.00%–4.25%",
+      "detail": "A quarter-point hike. The Fed says inflation “remains elevated” and the move will help bring it back to its 2% goal.",
+      "compare": "Europe: the ECB held its deposit rate at 2.50% on 29 Oct. Its next decision is 17 Dec.",
+      "source": "Federal Reserve statement",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "date": "2026-12-09",
+      "until": "2026-12-31"
+    },
+    {
+      "title": "US inflation (CPI) for November comes out today at 8:30 a.m. ET (13:30 UK)",
+      "detail": "The figure will be added here once it is published.",
+      "compare": "Europe: euro area inflation fell to 3.7% in November, from 4.0% in October (Eurostat early estimate, 1 Dec). Full figures come on 17 Dec.",
+      "source": "US Bureau of Labor Statistics",
+      "link": "https://www.bls.gov/news.release/cpi.nr0.htm",
+      "date": "2026-12-10",
+      "until": "2026-12-31"
+    }
+  ]
+}
