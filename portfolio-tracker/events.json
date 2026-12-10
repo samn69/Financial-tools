@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T17:56:29.228Z",
+  "generatedAt": "2026-12-10T08:02:25.886Z",
   "holdings": {
     "netflix": {
       "symbol": "NFLX",
@@ -8,8 +8,10 @@
     },
     "lulu": {
       "symbol": "LULU",
-      "next": "2026-12-09",
-      "time": "after close"
+      "last": "2026-12-09",
+      "lastTime": "after close",
+      "next": "2027-03-10",
+      "approx": true
     },
     "pfizer": {
       "symbol": "PFE",
