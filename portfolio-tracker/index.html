@@ -121,6 +121,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .sp-event-sub{font-size:12px;color:var(--text2);}
 .sp-event .pos{color:var(--green);font-weight:600;} .sp-event .neg{color:var(--red);font-weight:600;}
 .news-empty{color:var(--text2);font-size:13px;padding:10px 0;}
+.pinned-item{display:block;padding:10px 0;border-bottom:1px solid var(--border);text-decoration:none;color:var(--text);}
+.pinned-item:last-child{border-bottom:none;padding-bottom:2px;}
+.pinned-item:hover .pinned-title{color:var(--blue);}
+.pinned-title{font-size:14px;font-weight:600;line-height:1.4;}
+.pinned-detail{font-size:13px;line-height:1.45;margin-top:4px;}
+.pinned-compare{font-size:12px;line-height:1.45;color:var(--text2);margin-top:6px;padding-left:8px;border-left:2px solid var(--border);}
 #newsViewToggle{margin-bottom:14px;}
 #newsViewToggle .toggle-btn{flex:1;padding:10px 12px;font-size:13px;text-align:center;}
 /* NUMBER INPUTS (History edit + Add New Stock) */
@@ -370,6 +376,10 @@ body.sp-open{overflow:hidden;}
   <!-- NEWS -->
   <div class="tab-content" id="tab-news">
     <div class="news-updated" id="newsUpdated"></div>
+    <div class="card" id="pinnedCard" hidden>
+      <div class="news-section-title">📌 Pinned</div>
+      <div id="pinnedRows"></div>
+    </div>
     <div class="news-today" id="newsToday" role="status" hidden></div>
     <div class="card" id="eventsCard" hidden>
       <div class="news-section-title">📅 Coming Up</div>
@@ -1263,7 +1273,27 @@ function renderNewsHoldings(){
   holdingsEl.innerHTML=(mine||watching?mine+(watching?`<div class="news-section-title news-watch-title">👀 Watching</div>${watching}`:''):'')
     ||'<div class="news-empty">No portfolio news yet. Check back after the next scheduled update.</div>';
 }
+// Pinned news (pinned.json) is written by hand and never touched by the scheduled update.
+// Each item hides itself the day after its 'until' date.
+async function renderPinned(){
+  const card=document.getElementById('pinnedCard');
+  let items=[];
+  try{
+    const res=await fetch('pinned.json',{cache:'no-store'});
+    if(res.ok)items=(await res.json()).items||[];
+  }catch(e){ /* offline with nothing saved: no pins */ }
+  const today=new Date().toISOString().slice(0,10);
+  items=items.filter(it=>it&&it.title&&(!it.until||it.until>=today));
+  card.hidden=!items.length;
+  document.getElementById('pinnedRows').innerHTML=items.map(it=>`<a class="pinned-item" href="${escHtml(safeLink(it.link))}" target="_blank" rel="noopener">
+    <div class="pinned-title">${escHtml(it.title)}</div>
+    ${it.detail?`<div class="pinned-detail">${escHtml(it.detail)}</div>`:''}
+    ${it.compare?`<div class="pinned-compare">${escHtml(it.compare)}</div>`:''}
+    <div class="news-meta">${escHtml(it.source||'')}${it.date?' · '+escHtml(new Date(it.date+'T12:00:00').toLocaleDateString(undefined,{day:'numeric',month:'short'})):''}</div>
+  </a>`).join('');
+}
 async function renderNews(){
+  renderPinned();
   renderEvents(); // held stocks may have changed since events.json loaded
   const holdingsEl=document.getElementById('newsHoldings');
   const marketEl=document.getElementById('newsMarket');
