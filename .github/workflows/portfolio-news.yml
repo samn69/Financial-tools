@@ -1,19 +1,9 @@
 name: Portfolio Tracker News
 
 on:
-  # GitHub skips many scheduled runs when it is busy, so "every 4 hours" ran only about twice a
-  # day. Hourly while European and US markets are open (07:00-21:00 UTC, Mon-Fri) keeps live
-  # prices fresh; every 4 hours otherwise still brings the news. The "Update now" button in the
-  # app opens this workflow's page to start a run by hand.
   schedule:
-    - cron: '17 7-21 * * 1-5'
-    - cron: '47 */4 * * *'
+    - cron: '17 */4 * * *'
   workflow_dispatch: {}
-
-# Two runs at once would both try to push; the second waits for the first.
-concurrency:
-  group: portfolio-news
-  cancel-in-progress: false
 
 permissions:
   contents: write
