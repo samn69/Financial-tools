@@ -1292,7 +1292,7 @@ function renderNewsHoldings(){
   holdingsEl.innerHTML=(mine||watching?mine+(watching?`<div class="news-section-title news-watch-title">👀 Watching</div>${watching}`:''):'')
     ||'<div class="news-empty">No portfolio news yet. Check back after the next scheduled update.</div>';
 }
-// Pinned news (pinned.json) is written by hand and never touched by the scheduled update.
+// Pinned news (pinned.json) is written by hand; the scheduled update only fills in a waiting CPI figure.
 // Each item hides itself the day after its 'until' date.
 async function renderPinned(){
   const card=document.getElementById('pinnedCard');

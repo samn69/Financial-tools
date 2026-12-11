@@ -43,15 +43,20 @@ jobs:
           FINNHUB_KEY: ${{ secrets.FINNHUB_KEY }}
         run: node scripts/fetch-portfolio-events.js
 
-      - name: Commit news.json, prices.json and events.json if changed
+      # Fills in a pinned item that waits for a US inflation (CPI) figure, once BLS publishes it.
+      - name: Fill in pinned CPI figures
+        continue-on-error: true
+        run: node scripts/fetch-portfolio-cpi.js
+
+      - name: Commit news.json, prices.json, events.json and pinned.json if changed
         run: |
           git add -N portfolio-tracker/prices.json 2>/dev/null || true
-          if git diff --quiet -- portfolio-tracker/news.json portfolio-tracker/prices.json portfolio-tracker/events.json; then
-            echo "No news, price or earnings changes, skipping commit."
+          if git diff --quiet -- portfolio-tracker/news.json portfolio-tracker/prices.json portfolio-tracker/events.json portfolio-tracker/pinned.json; then
+            echo "No news, price, earnings or pinned changes, skipping commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add portfolio-tracker/news.json portfolio-tracker/prices.json portfolio-tracker/events.json
+          git add portfolio-tracker/news.json portfolio-tracker/prices.json portfolio-tracker/events.json portfolio-tracker/pinned.json
           git commit -m "Update portfolio-tracker news, prices and earnings dates [skip ci]"
           git push
