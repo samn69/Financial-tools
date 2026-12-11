@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T08:02:25.886Z",
+  "generatedAt": "2026-12-11T01:36:51.714Z",
   "holdings": {
     "netflix": {
       "symbol": "NFLX",
@@ -33,6 +33,7 @@
     },
     "vodafone": {
       "symbol": "VOD",
+      "next": "2027-02-03",
       "last": "2026-11-10",
       "lastTime": "before open",
       "lastEps": {
@@ -40,7 +41,6 @@
         "actual": 0.015,
         "estimate": 0.0869
       },
-      "next": "2027-02-03",
       "reaction": {
         "date": "2026-11-10",
         "move": -1.21,
