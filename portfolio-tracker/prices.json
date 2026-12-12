@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-11T02:03:52.255Z",
+  "generatedAt": "2026-12-12T10:31:50.588Z",
   "currency": "EUR",
   "holdings": {
     "core_sp": {
       "symbol": "SXR8.DE",
-      "price": 713.34,
-      "priceAt": "2026-12-10T16:36:13.000Z",
-      "prevClose": 721.26,
-      "weekClose": 739.66,
+      "price": 713.62,
+      "priceAt": "2026-12-11T16:36:14.000Z",
+      "prevClose": 713.34,
+      "weekClose": 730.32,
       "monthEnd": {
         "2021-12": 432.63,
         "2022-01": 407,
@@ -73,10 +73,10 @@
     },
     "core_msci": {
       "symbol": "EUNL.DE",
-      "price": 126.945,
-      "priceAt": "2026-12-10T16:35:57.000Z",
-      "prevClose": 128.325,
-      "weekClose": 130.965,
+      "price": 126.635,
+      "priceAt": "2026-12-11T16:35:56.000Z",
+      "prevClose": 126.945,
+      "weekClose": 129.68,
       "monthEnd": {
         "2021-12": 79.246,
         "2022-01": 74.934,
@@ -142,10 +142,10 @@
     },
     "msci_small": {
       "symbol": "IUSN.DE",
-      "price": 9.129,
-      "priceAt": "2026-12-10T16:36:10.000Z",
-      "prevClose": 9.238,
-      "weekClose": 9.343,
+      "price": 9.135,
+      "priceAt": "2026-12-11T16:35:45.000Z",
+      "prevClose": 9.129,
+      "weekClose": 9.357,
       "monthEnd": {
         "2021-12": 6.541,
         "2022-01": 6.07,
@@ -211,10 +211,10 @@
     },
     "msci_exusa": {
       "symbol": "EXUS.DE",
-      "price": 40.18,
-      "priceAt": "2026-12-10T16:35:57.000Z",
-      "prevClose": 40.72,
-      "weekClose": 41.035,
+      "price": 39.98,
+      "priceAt": "2026-12-11T16:36:08.000Z",
+      "prevClose": 40.18,
+      "weekClose": 40.965,
       "monthEnd": {
         "2024-03": 29.28,
         "2024-04": 28.74,
@@ -253,10 +253,10 @@
     },
     "msci_eu": {
       "symbol": "EUNK.DE",
-      "price": 105.78,
-      "priceAt": "2026-12-10T16:36:05.000Z",
-      "prevClose": 107.12,
-      "weekClose": 107.24,
+      "price": 105.18,
+      "priceAt": "2026-12-11T16:36:01.000Z",
+      "prevClose": 105.78,
+      "weekClose": 107.38,
       "monthEnd": {
         "2021-12": 68.56,
         "2022-01": 66.18,
@@ -322,10 +322,10 @@
     },
     "msci_cn": {
       "symbol": "ICGA.DE",
-      "price": 4.4615,
-      "priceAt": "2026-12-10T16:36:11.000Z",
-      "prevClose": 4.4565,
-      "weekClose": 4.4585,
+      "price": 4.54,
+      "priceAt": "2026-12-11T16:36:08.000Z",
+      "prevClose": 4.4615,
+      "weekClose": 4.432,
       "monthEnd": {
         "2021-12": 4.91,
         "2022-01": 5.036,
@@ -391,10 +391,10 @@
     },
     "dig_sec": {
       "symbol": "L0CK.DE",
-      "price": 12.734,
-      "priceAt": "2026-12-10T16:36:05.000Z",
-      "prevClose": 12.954,
-      "weekClose": 12.918,
+      "price": 12.66,
+      "priceAt": "2026-12-11T16:35:48.000Z",
+      "prevClose": 12.734,
+      "weekClose": 12.982,
       "monthEnd": {
         "2021-12": 7.293,
         "2022-01": 6.438,
@@ -460,10 +460,10 @@
     },
     "gold": {
       "symbol": "PPFB.DE",
-      "price": 67.115,
-      "priceAt": "2026-12-10T16:36:00.000Z",
-      "prevClose": 67.54,
-      "weekClose": 67.2,
+      "price": 66.725,
+      "priceAt": "2026-12-11T16:36:04.000Z",
+      "prevClose": 67.115,
+      "weekClose": 67.125,
       "monthEnd": {
         "2021-12": 31.022,
         "2022-01": 31.264,
@@ -529,10 +529,10 @@
     },
     "bitcoin": {
       "symbol": "BTC-EUR",
-      "price": 43781.46,
-      "priceAt": "2026-12-11T02:03:39.000Z",
-      "prevClose": 46299.043,
-      "weekClose": 41880.125,
+      "price": 44300.53,
+      "priceAt": "2026-12-12T10:31:26.000Z",
+      "prevClose": 43503.6016,
+      "weekClose": 39728.8086,
       "monthEnd": {
         "2021-12": 40712.7188,
         "2022-01": 34270.418,
@@ -598,10 +598,10 @@
     },
     "netflix": {
       "symbol": "NFC.DE",
-      "price": 55.41,
-      "priceAt": "2026-12-10T16:35:58.000Z",
-      "prevClose": 54.96,
-      "weekClose": 54.59,
+      "price": 56.63,
+      "priceAt": "2026-12-11T16:35:32.000Z",
+      "prevClose": 55.41,
+      "weekClose": 54.7,
       "monthEnd": {
         "2021-12": 54.09,
         "2022-01": 37.14,
@@ -667,10 +667,10 @@
     },
     "lulu": {
       "symbol": "LULU",
-      "price": 87.3412,
-      "priceAt": "2026-12-10T21:00:01.000Z",
-      "prevClose": 91.4795,
-      "weekClose": 95.3839,
+      "price": 88.6665,
+      "priceAt": "2026-12-11T21:00:01.000Z",
+      "prevClose": 86.4667,
+      "weekClose": 94.8475,
       "monthEnd": {
         "2021-12": 345.6504,
         "2022-01": 299.2726,
@@ -736,15 +736,15 @@
     },
     "global_re": {
       "symbol": "TRET.AS",
-      "price": 42.59,
-      "priceAt": "2026-12-10T16:35:02.000Z",
+      "price": 42.706,
+      "priceAt": "2026-12-11T16:35:02.000Z",
       "dividends": {
-        "yield": 3.19,
+        "yield": 3.18,
         "count": 4,
         "last": "2026-12-02"
       },
-      "prevClose": 42.407,
-      "weekClose": 42.446,
+      "prevClose": 42.59,
+      "weekClose": 42.892,
       "monthEnd": {
         "2021-12": 46.627,
         "2022-01": 44.366,
@@ -810,15 +810,15 @@
     },
     "pfizer": {
       "symbol": "PFE.DE",
-      "price": 26.22,
-      "priceAt": "2026-12-10T16:35:52.000Z",
+      "price": 26.105,
+      "priceAt": "2026-12-11T16:35:36.000Z",
       "dividends": {
-        "yield": 6.08,
+        "yield": 6.11,
         "count": 4,
         "last": "2026-11-06"
       },
-      "prevClose": 26.27,
-      "weekClose": 26.04,
+      "prevClose": 26.22,
+      "weekClose": 26.5,
       "monthEnd": {
         "2021-12": 51.04,
         "2022-01": 47.13,
@@ -884,15 +884,15 @@
     },
     "vodafone": {
       "symbol": "VODI.DE",
-      "price": 1.3385,
-      "priceAt": "2026-12-10T16:35:38.000Z",
+      "price": 1.385,
+      "priceAt": "2026-12-11T16:35:47.000Z",
       "dividends": {
-        "yield": 3.49,
+        "yield": 3.37,
         "count": 2,
         "last": "2026-11-19"
       },
-      "prevClose": 1.3195,
-      "weekClose": 1.266,
+      "prevClose": 1.3385,
+      "weekClose": 1.2735,
       "monthEnd": {
         "2021-12": 1.345,
         "2022-01": 1.56,
@@ -958,15 +958,15 @@
     },
     "hc_world": {
       "symbol": "CBUF.DE",
-      "price": 8.193,
-      "priceAt": "2026-12-10T16:35:55.000Z",
+      "price": 8.214,
+      "priceAt": "2026-12-11T16:36:12.000Z",
       "dividends": {
-        "yield": 1.06,
-        "count": 2,
+        "yield": 0.68,
+        "count": 1,
         "last": "2026-06-18"
       },
-      "prevClose": 8.268,
-      "weekClose": 8.244,
+      "prevClose": 8.193,
+      "weekClose": 8.387,
       "monthEnd": {
         "2021-12": 6.595,
         "2022-01": 6.125,
@@ -1032,10 +1032,10 @@
     },
     "eq_world": {
       "symbol": "MWEQ.DE",
-      "price": 6.158,
-      "priceAt": "2026-12-10T16:36:03.000Z",
-      "prevClose": 6.233,
-      "weekClose": 6.3,
+      "price": 6.154,
+      "priceAt": "2026-12-11T16:35:49.000Z",
+      "prevClose": 6.158,
+      "weekClose": 6.289,
       "monthEnd": {
         "2024-09": 4.733,
         "2024-10": 4.696,
@@ -1068,10 +1068,10 @@
     },
     "em_xchina": {
       "symbol": "EMXC.DE",
-      "price": 37.605,
-      "priceAt": "2026-12-10T16:35:58.000Z",
-      "prevClose": 38.3,
-      "weekClose": 39.885,
+      "price": 37.525,
+      "priceAt": "2026-12-11T16:35:53.000Z",
+      "prevClose": 37.605,
+      "weekClose": 38.805,
       "monthEnd": {
         "2021-12": 22.96,
         "2022-01": 23.12,
@@ -1137,10 +1137,10 @@
     },
     "sp_util": {
       "symbol": "2B7A.DE",
-      "price": 10.026,
-      "priceAt": "2026-12-10T16:36:00.000Z",
-      "prevClose": 10.006,
-      "weekClose": 10.286,
+      "price": 9.9,
+      "priceAt": "2026-12-11T16:35:53.000Z",
+      "prevClose": 10.026,
+      "weekClose": 10.246,
       "monthEnd": {
         "2021-12": 6.977,
         "2022-01": 6.775,
@@ -1209,10 +1209,10 @@
     "id": "msci_world",
     "name": "MSCI World",
     "symbol": "EUNL.DE",
-    "price": 126.945,
-    "priceAt": "2026-12-10T16:35:57.000Z",
-    "prevClose": 128.325,
-    "weekClose": 130.965,
+    "price": 126.635,
+    "priceAt": "2026-12-11T16:35:56.000Z",
+    "prevClose": 126.945,
+    "weekClose": 129.68,
     "monthEnd": {
       "2021-12": 79.246,
       "2022-01": 74.934,
