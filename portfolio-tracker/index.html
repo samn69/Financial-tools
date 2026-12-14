@@ -197,6 +197,17 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .alloc-pct{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;}
 .alloc-warn{border:1px solid var(--gold);border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:13px;line-height:1.45;}
 .weight-limit{border-bottom:none;margin-top:4px;}
+.weight-name{min-width:0;}
+.weight-cols{display:flex;gap:8px;align-items:center;}
+.weight-cols .add-inp{width:64px;}
+.weight-head{border-bottom:none;padding-bottom:0;font-size:11px;color:var(--text2);}
+.weight-head .weight-cols span,.weights-total .weight-cols span{width:80px;text-align:center;}
+.alloc-target{position:absolute;top:-4px;bottom:-4px;width:0;border-left:3px solid var(--text);}
+.alloc-next{border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:13px;line-height:1.45;}
+.alloc-row .alloc-name .perf-sub{overflow:hidden;text-overflow:ellipsis;}
+.sp-weight{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin:-4px 0 12px;color:var(--text2);font:inherit;font-size:13px;line-height:1.5;cursor:pointer;}
+.sp-weight b{color:var(--text);}
+.sp-weight-over{color:var(--gold);}
 .portfolio-row+.recap-count{margin-top:14px;}
 .stock-group{font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text2);margin:14px 0 2px;}
 .stock-group:first-child{margin-top:0;}
@@ -482,8 +493,9 @@ body.sp-open{overflow:hidden;}
     <div class="card" data-setting="weights">
       <div class="card-title">Portfolio Weights</div>
       <p class="estimate-note" style="margin-top:0">About how much of your portfolio is in each stock, in %. The Overview then shows <b>My portfolio</b> beside the average, weighted by these. After each month they follow each stock's return, so set them again only after buying or selling.</p>
+      <div class="weight-row weight-head" aria-hidden="true"><span></span><span class="weight-cols"><span>Now</span><span>Target</span></span></div>
       <div id="weightsList"></div>
-      <div class="perf-row weights-total"><span>Total</span><span id="weightsTotal">0%</span></div>
+      <div class="perf-row weights-total"><span>Total</span><span class="weight-cols"><span id="weightsTotal">0%</span><span id="targetsTotal">—</span></span></div>
       <p class="estimate-note" id="weightsNote"></p>
       <label class="weight-row weight-limit"><span>⚠️ Warn when one stock is over<span class="perf-sub">Shown under Allocation on the Overview. Leave empty for no warning.</span></span><span class="weight-field"><input class="add-inp" type="text" inputmode="decimal" id="concLimit" placeholder="off" aria-label="Concentration limit in %">%</span></label>
       <div class="drive-actions">
@@ -553,6 +565,7 @@ body.sp-open{overflow:hidden;}
   <div class="sp-bar"><button type="button" class="sp-back" id="spBack" onclick="closeStock()">‹ Back</button></div>
   <div class="sp-inner">
     <h2 class="sp-name" id="spName"></h2>
+    <button type="button" class="sp-weight" id="spWeight" onclick="goToWeights()" hidden></button>
     <div class="card">
       <div class="chart-head"><div class="chart-big" id="spLatest"></div><div class="chart-sub" id="spSub"></div></div>
       <p class="sp-live" id="spLive" hidden></p>
@@ -733,12 +746,29 @@ function snoozeReminder(){
 // saved). Still no amounts, just the split. Other months follow each stock's own return from there,
 // so the split stays roughly right without being typed again after every month.
 const WEIGHTS_KEY='pt_weights';
+// Saved as {month, pct, limit?, targets?, history?}: `pct` is the latest saved split, `history`
+// the splits saved for earlier months (one per month, kept when a newer one is saved), `targets`
+// the % aimed for per stock.
+function validPctMap(m,max=Infinity){
+  return !!m&&typeof m==='object'&&!Array.isArray(m)&&Object.values(m).every(v=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=max);
+}
 function validWeights(w){
-  return !!w&&typeof w==='object'&&/^\d{4}-\d{2}$/.test(w.month)&&!!w.pct&&typeof w.pct==='object'&&!Array.isArray(w.pct)
-    &&Object.values(w.pct).every(v=>typeof v==='number'&&Number.isFinite(v)&&v>=0)
-    &&(w.limit===undefined||w.limit===null||(typeof w.limit==='number'&&w.limit>0&&w.limit<=100));
+  return !!w&&typeof w==='object'&&/^\d{4}-\d{2}$/.test(w.month)&&validPctMap(w.pct)
+    &&(w.limit===undefined||w.limit===null||(typeof w.limit==='number'&&w.limit>0&&w.limit<=100))
+    &&(w.targets===undefined||validPctMap(w.targets,100))
+    &&(w.history===undefined||(!!w.history&&typeof w.history==='object'&&!Array.isArray(w.history)
+      &&Object.entries(w.history).every(([m,v])=>/^\d{4}-\d{2}$/.test(m)&&validPctMap(v))));
 }
 function getWeights(){ try{const w=JSON.parse(localStorage.getItem(WEIGHTS_KEY)||'null');return validWeights(w)?w:null;}catch(e){return null;} }
+// The split to start from for `month`: the one saved for it, else the latest saved before it,
+// else (a month before any was saved) the earliest. {month, pct}, or null without weights.
+function weightsFor(month,w=getWeights()){
+  if(!w)return null;
+  const saved={...(w.history||{}),[w.month]:w.pct};
+  const keys=Object.keys(saved).sort();
+  const k=[...keys].reverse().find(m=>m<=month)||keys[0];
+  return {month:k,pct:saved[k]};
+}
 function saveWeights(w){
   if(w)localStorage.setItem(WEIGHTS_KEY,JSON.stringify(w)); else localStorage.removeItem(WEIGHTS_KEY);
   localStorage.setItem(DRIVE_PENDING_KEY,'1'); scheduleDriveSync();
@@ -747,7 +777,7 @@ function saveWeights(w){
 // set, grown or shrunk by its own return since (or before). The % is the return since purchase,
 // so a holding's value goes with 1+p: value = w·(1+p(month))/(1+p(set month)). A stock with no
 // return in `month` (sold, or not bought yet) is left out.
-function weightedValues(month,data=getData(),weights=getWeights()){
+function weightedValues(month,data=getData(),weights=weightsFor(month)){
   if(!weights)return null;
   const out={};
   for(const [id,w] of Object.entries(weights.pct)){
@@ -760,7 +790,7 @@ function weightedValues(month,data=getData(),weights=getWeights()){
 // The whole portfolio's return since purchase at `month`: what it is worth over what it cost, a
 // holding's cost being its value/(1+p). Buying more or selling part of a stock since the weights
 // were set makes it approximate.
-function weightedPortfolioPct(month,data=getData(),weights=getWeights()){
+function weightedPortfolioPct(month,data=getData(),weights=weightsFor(month)){
   const v=weightedValues(month,data,weights);
   if(!v)return null;
   let value=0,cost=0;
@@ -768,7 +798,7 @@ function weightedPortfolioPct(month,data=getData(),weights=getWeights()){
   return cost>0?parseFloat(((value/cost-1)*100).toFixed(2)):null;
 }
 // Each holding's share of the portfolio at `month`, in %, adding up to 100.
-function weightShares(month,data=getData(),weights=getWeights()){
+function weightShares(month,data=getData(),weights=weightsFor(month)){
   const v=weightedValues(month,data,weights);
   if(!v)return null;
   const total=Object.values(v).reduce((t,h)=>t+h.value,0);
@@ -776,13 +806,15 @@ function weightShares(month,data=getData(),weights=getWeights()){
 }
 // How the weighted portfolio grew from `from` to `to`, in %: month by month, each step the
 // value-weighted move of the holdings in both months, chained. A stock bought or sold in between
-// joins or leaves at that step. null when no step has a holding in both of its months.
-function weightedChain(from,to,months=getMonths(),data=getData(),weights=getWeights()){
-  if(!weights)return null;
+// joins or leaves at that step. Each step starts from the split saved for its first month (or the
+// nearest one). null when no step has a holding in both of its months.
+function weightedChain(from,to,months=getMonths(),data=getData(),weights){
+  if(!getWeights()&&!weights)return null;
   const span=months.filter(m=>m>=from&&m<=to);
   let growth=1,steps=0;
   for(let i=1;i<span.length;i++){
-    const a=weightedValues(span[i-1],data,weights), b=weightedValues(span[i],data,weights);
+    const w=weights||weightsFor(span[i-1]);
+    const a=weightedValues(span[i-1],data,w), b=weightedValues(span[i],data,w);
     if(!a||!b)continue;
     let x=0,y=0;
     for(const id of Object.keys(b))if(a[id]){x+=a[id].value;y+=b[id].value;}
@@ -1148,17 +1180,28 @@ function weightedEstimate(est){
 // holding's live price since. Ranked bars, largest first, on one scale; the concentration limit
 // (Portfolio Weights) is a line across them, and a stock past it is marked and named on top.
 const DEFAULT_CONC_LIMIT=30;
+// Within this many points of its target a stock is on target; past it, over (warned) or under.
+const TARGET_BAND=2;
+// A stock's place against its target, or (without one) against the general limit.
+function targetStatus(share,target,limit){
+  if(typeof target==='number'){
+    const diff=share-target;
+    return {target,diff,status:diff>TARGET_BAND?'over':diff<-TARGET_BAND?'under':'on'};
+  }
+  return {target:null,diff:null,status:limit!==null&&share>limit?'overLimit':'ok'};
+}
 function computeAllocation(est=computeEstimate()){
   const latest=getMonths().at(-1), weights=getWeights();
-  const shares=latest&&weights?weightShares(latest,getData(),weights):null;
+  const shares=latest&&weights?weightShares(latest,getData(),weightsFor(latest,weights)):null;
   if(!shares)return null;
   const fresh=est&&est.latest===latest&&Date.now()-new Date(est.newestAt).getTime()<=PRICES_STALE_MS;
   const moves=fresh?Object.fromEntries(est.rows.map(r=>[r.id,r.move])):{};
   const now=Object.entries(shares).map(([id,w])=>({id,v:w*(1+(moves[id]||0)/100)}));
   const total=now.reduce((t,r)=>t+r.v,0);
-  const rows=now.map(r=>({id:r.id,share:r.v/total*100})).sort((a,b)=>b.share-a.share);
-  const limit=typeof weights.limit==='number'?weights.limit:null;
-  return {rows,limit,over:limit===null?[]:rows.filter(r=>r.share>limit),live:fresh,latest,newestAt:est?.newestAt};
+  const limit=typeof weights.limit==='number'?weights.limit:null, targets=weights.targets||{};
+  const rows=now.map(r=>{const share=r.v/total*100;return {id:r.id,share,...targetStatus(share,targets[r.id],limit)};}).sort((a,b)=>b.share-a.share);
+  const under=rows.filter(r=>r.status==='under').sort((a,b)=>a.diff-b.diff);
+  return {rows,limit,over:rows.filter(r=>r.status==='over'||r.status==='overLimit'),under,hasTargets:rows.some(r=>r.target!==null),live:fresh,latest,newestAt:est?.newestAt};
 }
 // Stocks, Region or Type: which bars Allocation shows, remembered on this device. Region and Type
 // add up the stocks' shares; the concentration limit is per stock, so its line is in Stocks only.
@@ -1188,10 +1231,14 @@ function renderAllocation(est){
   }
   const groups=view==='stock'?null:groupAllocation(a.rows,view);
   const limit=groups?null:a.limit;
-  const top=Math.max((groups||a.rows)[0].share,limit||0);
+  const top=Math.max((groups||a.rows)[0].share,limit||0,...(groups?[]:a.rows.map(r=>r.target||0)));
   const scale=v=>(v/top*100).toFixed(2)+'%';
   const fmt=v=>(v>=10?v.toFixed(0):v.toFixed(1))+'%';
-  const warn=a.over.length?`<div class="alloc-warn" role="note">⚠️ ${a.over.map(r=>{const s=getStock(r.id);return `<b>${s.emoji} ${escHtml(s.name)}</b> is ${fmt(r.share)}`;}).join(', ')} of your portfolio: over your ${fmt(a.limit)} limit.</div>`:'';
+  const name=id=>{const s=getStock(id);return `<b>${s.emoji} ${escHtml(s.name)}</b>`;};
+  const warn=a.over.length?`<div class="alloc-warn" role="note">⚠️ ${a.over.map(r=>r.status==='over'
+      ?`${name(r.id)} is ${fmt(r.share)}: ${ptsText(r.diff)} over its ${parseFloat(r.target.toFixed(1))}% target`
+      :`${name(r.id)} is ${fmt(r.share)}: over your ${fmt(a.limit)} limit`).join('<br>')}</div>`:'';
+  const next=a.under.length?`<div class="alloc-next">💡 Furthest below target: ${a.under.slice(0,2).map(r=>`${name(r.id)} (${ptsText(-r.diff)} under)`).join(', ')}. Your next money could go there.</div>`:'';
   const groupRows=groups&&groups.map(g=>{
     const who=g.ids.map(id=>getStock(id).name);
     return `<div class="alloc-row alloc-group" role="group" aria-label="${escHtml(g.name.replace(/^\S+ /,''))} ${fmt(g.share)}: ${escHtml(who.join(', '))}">
@@ -1200,18 +1247,32 @@ function renderAllocation(est){
       <span class="alloc-pct">${fmt(g.share)}</span></div>`;
   }).join('');
   const rows=groupRows||a.rows.map(r=>{
-    const s=getStock(r.id), over=a.limit!==null&&r.share>a.limit;
-    return `<button type="button" class="alloc-row${over?' over':''}" onclick="openStock('${r.id}')" aria-label="${escHtml(s.name)} ${fmt(r.share)} of the portfolio${over?', over your limit':''}, open stock page">
-      <span class="alloc-name">${s.emoji} ${escHtml(s.name)}</span>
-      <span class="alloc-track"><span class="alloc-bar" style="width:${scale(r.share)}"></span>${limit!==null?`<span class="alloc-limit" style="left:${scale(limit)}"></span>`:''}</span>
+    const s=getStock(r.id), over=r.status==='over'||r.status==='overLimit';
+    const said=targetText(r);
+    const mark=r.target!==null?`<span class="alloc-target" style="left:${scale(r.target)}"></span>`:limit!==null?`<span class="alloc-limit" style="left:${scale(limit)}"></span>`:'';
+    return `<button type="button" class="alloc-row${over?' over':''}" onclick="openStock('${r.id}')" aria-label="${escHtml(s.name)} ${fmt(r.share)} of the portfolio${said?', '+said:''}, open stock page">
+      <span class="alloc-name">${s.emoji} ${escHtml(s.name)}${said?`<span class="perf-sub">${said}</span>`:''}</span>
+      <span class="alloc-track"><span class="alloc-bar" style="width:${scale(r.share)}"></span>${mark}</span>
       <span class="alloc-pct">${over?'⚠️ ':''}${fmt(r.share)}</span></button>`;
   }).join('');
   const when=a.live?`Today, with live prices from ${new Date(a.newestAt).toLocaleString([], {day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}`:`At the end of ${monthLabel(a.latest)}`;
-  body.innerHTML=warn+`<div class="alloc-list">${rows}</div><p class="estimate-note">${when}. From your Portfolio Weights, followed by each stock's return.`
+  const marks=[a.hasTargets?`the solid mark is a stock's target (on target: within ${TARGET_BAND} points)`:'',
+    a.limit!==null&&a.rows.some(r=>r.target===null)?`the dashed line your ${fmt(a.limit)} limit for stocks without a target`:''].filter(Boolean).join('; ');
+  body.innerHTML=warn+next+`<div class="alloc-list">${rows}</div><p class="estimate-note">${when}. From your Portfolio Weights, followed by each stock's return.`
     +(groups?` Each stock's ${view} can be changed under Settings › Current Stocks.${view==='region'?' A world fund counts as Global, though most of it is in the US.':''}`
-      :a.limit!==null?` The line is your ${fmt(a.limit)} limit.`:' No concentration limit set.')+`</p>`;
+      :marks?` In the bars, ${marks}.`:' No targets or limit set.')+`</p>`;
+}
+function ptsText(d){const v=Math.abs(d);return `${v>=10?v.toFixed(0):v.toFixed(1)} pts`;}
+// "target 10% · 3.2 pts under" / "on target (10%)" / "over your limit"; '' with nothing to say
+function targetText(r){
+  if(r.status==='over')return `target ${parseFloat(r.target.toFixed(1))}% · ${ptsText(r.diff)} over`;
+  if(r.status==='under')return `target ${parseFloat(r.target.toFixed(1))}% · ${ptsText(r.diff)} under`;
+  if(r.status==='on')return `on target (${parseFloat(r.target.toFixed(1))}%)`;
+  if(r.status==='overLimit')return 'over your limit';
+  return '';
 }
 function goToWeights(){
+  if(stockPageId)closeStock();
   const btn=document.querySelector('.tab-btn[onclick*="manage"]');
   if(btn)switchTab('manage',btn);
   openSetting('weights');
@@ -1871,11 +1932,28 @@ function fromBestText(peak,last,sold){
 function spStat(label,value,cls,sub){
   return `<div class="sp-stat"><div class="sp-stat-lbl">${label}</div><div class="sp-stat-val ${cls||''}">${value}</div>${sub?`<div class="sp-stat-sub">${sub}</div>`:''}</div>`;
 }
+// "💼 14% of your portfolio · target 10% · 4 pts over · 🇺🇸 US · 📊 Funds" under the stock's name;
+// tapping it opens Portfolio Weights. A sold stock shows none.
+function renderStockWeight(id,st){
+  const el=document.getElementById('spWeight');
+  if(!el)return;
+  const r=st.kind==='held'?computeAllocation()?.rows.find(x=>x.id===id):null;
+  const fmt=v=>(v>=10?v.toFixed(0):v.toFixed(1))+'%';
+  const bits=[];
+  if(r)bits.push(`💼 <b>${fmt(r.share)}</b> of your portfolio`+(targetText(r)?` · <span class="${r.status==='over'||r.status==='overLimit'?'sp-weight-over':''}">${r.status==='over'||r.status==='overLimit'?'⚠️ ':''}${targetText(r)}</span>`:''));
+  else if(st.kind==='held')bits.push('💼 No weight yet: set it ›');
+  const region=stockGroup(id,'region'), type=stockGroup(id,'type');
+  if(region)bits.push(escHtml(REGIONS[region])); if(type)bits.push(escHtml(TYPES[type]));
+  el.hidden=st.kind==='sold'||!bits.length;
+  el.innerHTML=bits.join(' · ');
+  el.setAttribute('aria-label',el.textContent+'. Open Portfolio Weights');
+}
 function renderStockPage(){
   const id=stockPageId; if(!id)return;
   const months=getMonths(), data=getData(), s=getStock(id), st=stockStatus(id,months,data);
   const points=months.filter(m=>typeof data[m]?.[id]?.pct==='number').map(m=>({m,pct:data[m][id].pct}));
   document.getElementById('spName').innerHTML=`<span>${s.emoji}</span><span>${escHtml(s.name)}</span>${st.kind==='sold'?'<span class="sold-tag">Sold</span>':''}`;
+  renderStockWeight(id,st);
   const big=document.getElementById('spLatest'), sub=document.getElementById('spSub'), live=document.getElementById('spLive');
   const last=points.at(-1);
   big.textContent=last?fmtPct(last.pct):'—';
@@ -2207,49 +2285,64 @@ function renderWeightsForm(){
   const shares=latest?weightShares(latest,data,weights)||{}:{};
   list.innerHTML=held.length?held.map(s=>{
     const v=shares[s.id];
-    return `<label class="weight-row"><span>${s.emoji} ${escHtml(s.name)}</span><span class="weight-field"><input class="add-inp" type="text" inputmode="decimal" data-weight="${s.id}" value="${v===undefined?'':parseFloat(v.toFixed(1))}" placeholder="0" oninput="updateWeightsTotal()" aria-label="${escHtml(s.name)} share of portfolio in %">%</span></label>`;
+    const t=weights?.targets?.[s.id];
+    return `<div class="weight-row"><span class="weight-name">${s.emoji} ${escHtml(s.name)}</span><span class="weight-cols">`
+      +`<span class="weight-field"><input class="add-inp" type="text" inputmode="decimal" data-weight="${s.id}" value="${v===undefined?'':parseFloat(v.toFixed(1))}" placeholder="0" oninput="updateWeightsTotal()" aria-label="${escHtml(s.name)} share of portfolio now, in %">%</span>`
+      +`<span class="weight-field"><input class="add-inp" type="text" inputmode="decimal" data-target="${s.id}" value="${t===undefined?'':parseFloat(t.toFixed(1))}" placeholder="–" oninput="updateWeightsTotal()" aria-label="${escHtml(s.name)} target in %">%</span></span></div>`;
   }).join(''):'<div style="color:var(--text2)">No stocks held in the latest month yet</div>';
   const missing=weights?held.filter(s=>shares[s.id]===undefined).map(s=>s.name):[];
-  document.getElementById('weightsNote').textContent=!weights?'Not set yet. They don\'t need to be exact: the total is scaled to 100% when you save.'
-    :`Set for ${monthLabel(weights.month)}${weights.month!==latest?`, shown as they are at ${monthLabel(latest)}`:''}.`+(missing.length?` No weight yet: ${missing.join(', ')}.`:'');
+  const kept=weights?.history?Object.keys(weights.history).length:0;
+  document.getElementById('weightsNote').textContent=(!weights?'Not set yet. "Now" doesn\'t need to be exact: its total is scaled to 100% when you save.'
+    :`Set for ${monthLabel(weights.month)}${weights.month!==latest?`, shown as they are at ${monthLabel(latest)}: save to set them for ${monthLabel(latest)}`:''}.`
+      +(kept?` Also kept: the weights you saved for ${kept} earlier month${kept>1?'s':''}.`:'')+(missing.length?` No weight yet: ${missing.join(', ')}.`:''))
+    +` A target is the % you aim for; within ${TARGET_BAND} points counts as on target.`;
   document.getElementById('clearWeightsButton').hidden=!weights;
   document.getElementById('concLimit').value=!weights?DEFAULT_CONC_LIMIT:typeof weights.limit==='number'?parseFloat(weights.limit.toFixed(1)):'';
   updateWeightsTotal();
 }
-function readWeightInputs(){
+function readPctInputs(attr,max=Infinity){
   const out={}; let bad=null;
-  document.querySelectorAll('#weightsList [data-weight]').forEach(el=>{
+  document.querySelectorAll(`#weightsList [data-${attr}]`).forEach(el=>{
     const t=el.value.trim().replace(',','.');
     if(!t)return;
     const n=parseFloat(t);
-    if(!Number.isFinite(n)||n<0||!/^\d*\.?\d*$/.test(t)){bad??=getStock(el.dataset.weight).name;return;}
-    if(n>0)out[el.dataset.weight]=n;
+    if(!Number.isFinite(n)||n<0||n>max||!/^\d*\.?\d*$/.test(t)){bad??=getStock(el.dataset[attr]).name;return;}
+    if(n>0)out[el.dataset[attr]]=n;
   });
   return {pct:out,bad,total:Object.values(out).reduce((a,b)=>a+b,0)};
 }
+function readWeightInputs(){ return readPctInputs('weight'); }
 function updateWeightsTotal(){
   const {total,bad}=readWeightInputs(), el=document.getElementById('weightsTotal');
   if(!el)return;
   el.textContent=bad?'—':parseFloat(total.toFixed(1))+'%';
   el.className=!bad&&total>0&&Math.abs(total-100)>0.5?'neg':'';
+  const tg=readPctInputs('target',100), te=document.getElementById('targetsTotal');
+  te.textContent=tg.bad?'—':tg.total?parseFloat(tg.total.toFixed(1))+'%':'—';
 }
 function saveWeightsForm(){
   const latest=getMonths().at(-1);
   if(!latest){toast('Import a month first');return;}
   const {pct,bad,total}=readWeightInputs();
   if(bad){toast(`Enter a number for ${bad}`);return;}
+  const tg=readPctInputs('target',100);
+  if(tg.bad){toast(`Enter ${tg.bad}'s target as a % from 0 to 100, or leave it empty`);return;}
   if(!(total>0)){toast('Enter a % for at least one stock');return;}
   const lt=document.getElementById('concLimit').value.trim().replace(',','.');
   const limit=lt?parseFloat(lt):null;
   if(lt&&!(/^\d*\.?\d*$/.test(lt)&&limit>0&&limit<=100)){toast('Enter the warning limit as a % from 1 to 100, or leave it empty');return;}
   const scaled=Object.fromEntries(Object.entries(pct).map(([id,v])=>[id,parseFloat((v/total*100).toFixed(2))]));
-  saveWeights({month:latest,pct:scaled,...(limit?{limit}:{})});
+  // The split saved for an earlier month is kept, so each month's figures start from its own.
+  const old=getWeights(), history={...(old?.history||{})};
+  if(old&&old.month!==latest)history[old.month]=old.pct;
+  delete history[latest];
+  saveWeights({month:latest,pct:scaled,...(limit?{limit}:{}),...(Object.keys(tg.pct).length?{targets:tg.pct}:{}),...(Object.keys(history).length?{history}:{})});
   renderWeightsForm();
   renderOverview();
   toast(Math.abs(total-100)>0.5?`✓ Weights saved (scaled from ${parseFloat(total.toFixed(1))}% to 100%)`:'✓ Weights saved');
 }
 function clearWeightsForm(){
-  if(!confirm('Clear the portfolio weights? The Overview goes back to the average only.'))return;
+  if(!confirm('Clear the portfolio weights, targets and limit, including the weights saved for earlier months? The Overview goes back to the average only.'))return;
   saveWeights(null);
   renderWeightsForm();
   renderOverview();
