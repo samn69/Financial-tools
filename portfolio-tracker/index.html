@@ -495,7 +495,7 @@ body.sp-open{overflow:hidden;}
 
     <div class="card" data-setting="weights">
       <div class="card-title">Portfolio Weights</div>
-      <p class="estimate-note" style="margin-top:0">About how much of your portfolio is in each stock, in %. The Overview then shows <b>My portfolio</b> beside the average, weighted by these. After each month they follow each stock's return, so set them again only after buying or selling.</p>
+      <p class="estimate-note" style="margin-top:0">About how much of your portfolio is in each stock, in %. The Overview chart then shows <b>My portfolio</b>, weighted by these, instead of the average. After each month they follow each stock's return, so set them again only after buying or selling.</p>
       <div class="weight-row weight-head" aria-hidden="true"><span></span><span class="weight-cols"><span>Now</span><span>Target</span></span></div>
       <div id="weightsList"></div>
       <div class="perf-row weights-total"><span>Total</span><span class="weight-cols"><span id="weightsTotal">0%</span><span id="targetsTotal">—</span></span></div>
@@ -913,8 +913,8 @@ function renderOverview(){
   const vals=cmp?cmp.yours:rangeMonths.map(m=>monthBlendedPct(m));
   const big=document.getElementById('chartLatest'), sub=document.getElementById('chartLatestSub'), note=document.getElementById('chartNote');
   const signCls=v=>v===null?'':v>=0?'pos':'neg';
-  // With weights set, My portfolio leads (the big number, the main line) and the plain average
-  // ("Your stocks" against the market) stays as a faint line for comparison.
+  // With weights set, My portfolio is the only line (and the big number): the plain average counts
+  // each stock equally, which isn't how the money is held, so it stays off this chart.
   const weighted=cmp?cmp.mine:getWeights()?rangeMonths.map(m=>weightedPortfolioPct(m,data)):null;
   const hasW=!!weighted&&weighted.some(v=>v!==null);
   const pts=(d,vs)=>d===null?'':` · <span class="${signCls(d)} nowrap">${d>=0?'▲':'▼'} ${Math.abs(d).toFixed(2)} pts ${vs}</span>`;
@@ -927,18 +927,16 @@ function renderOverview(){
     const diff=theirs===null||mine===null?null:parseFloat((mine-theirs).toFixed(2));
     sub.innerHTML=`${lead} since ${monthLabel(rangeMonths[0])}`+(theirs===null
       ?` · ${escHtml(cmp.name)} prices arrive with the next price update`
-      :` · ${escHtml(cmp.name)} ${fmtPct(theirs)}${pts(diff,diff>=0?'ahead':'behind')}`)
-      +(hasW?`<br>Your stocks, each counted equally <span class="${signCls(equal)}">${fmtPct(equal)}</span>`:'');
+      :` · ${escHtml(cmp.name)} ${fmtPct(theirs)}${pts(diff,diff>=0?'ahead':'behind')}`);
     note.textContent=`The lines add up month-to-month moves from ${monthLabel(rangeMonths[0])}. `
-      +(hasW?'My portfolio counts each stock by its share (Portfolio Weights); the faint Your stocks line counts each equally. ':'Each of your stocks counts equally (the app keeps no amounts). ')
+      +(hasW?'My portfolio counts each stock by its share (Portfolio Weights). ':'Each of your stocks counts equally (the app keeps no amounts). ')
       +`Dividends or buying more can make a stock's move differ a little from its price. ${cmp.name}: iShares Core MSCI World, in €.`;
   }else if(hasW){
     const mine=latest?weightedPortfolioPct(latest,data):null, was=prev?weightedPortfolioPct(prev,data):null;
     const d=mine!==null&&was!==null?parseFloat((mine-was).toFixed(2)):null;
     document.getElementById('chartTitle').textContent='My Portfolio Over Time';
     big.textContent=fmtPct(mine); big.className='chart-big '+signCls(mine);
-    sub.innerHTML=`${monthLabel(latest)}, return since purchase${prev?pts(d,'vs '+monthLabel(prev)):''}`
-      +`<br>Average of your stocks <span class="${signCls(latVal)}">${fmtPct(latVal)}</span>`;
+    sub.innerHTML=`${monthLabel(latest)}, return since purchase${prev?pts(d,'vs '+monthLabel(prev)):''}`;
   }else{
     document.getElementById('chartTitle').textContent='Average Return Over Time';
     big.textContent=fmtPct(latVal); big.className='chart-big '+signCls(latVal);
@@ -948,7 +946,6 @@ function renderOverview(){
   const css=getComputedStyle(document.documentElement), col=n=>css.getPropertyValue(n).trim();
   const main=hasW?weighted:vals, last=main.length-1;
   const datasets=[{label:hasW?'My portfolio':cmp?'Your stocks':'Average',data:main,borderColor:col('--blue'),backgroundColor:col('--blue-fill'),borderWidth:2.5,pointRadius:main.map((_,i)=>i===last?6:2.5),pointBorderWidth:main.map((_,i)=>i===last?2.5:0),pointBorderColor:col('--card'),pointBackgroundColor:col('--blue'),fill:!cmp,tension:0.3,spanGaps:true}];
-  if(hasW)datasets.push({label:cmp?'Your stocks':'Average',data:vals,borderColor:col('--text2'),borderWidth:1.5,pointRadius:0,pointHitRadius:8,fill:false,tension:0.3,spanGaps:true});
   if(cmp?.market)datasets.push({label:cmp.name,data:cmp.market,borderColor:col('--text2'),borderDash:[5,4],borderWidth:2,pointRadius:0,pointHitRadius:8,fill:false,tension:0.3,spanGaps:true});
   if(totalChart) totalChart.destroy();
   const ctx=document.getElementById('totalChart').getContext('2d');
