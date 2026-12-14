@@ -181,6 +181,16 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .weight-field .add-inp{width:80px;}
 .weights-total{font-weight:600;border-bottom:none;}
 .portfolio-row{font-weight:600;}
+.alloc-list{display:flex;flex-direction:column;}
+.alloc-row{display:grid;grid-template-columns:minmax(0,9.5em) 1fr 4.2em;align-items:center;gap:10px;padding:7px 0;background:none;border:none;border-bottom:1px solid var(--border);color:var(--text);font:inherit;font-size:14px;text-align:left;cursor:pointer;width:100%;}
+.alloc-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.alloc-track{position:relative;height:12px;background:var(--card2);border-radius:4px;}
+.alloc-bar{position:absolute;left:0;top:0;bottom:0;background:var(--blue);border-radius:4px;min-width:3px;}
+.alloc-row.over .alloc-bar{background:var(--gold);}
+.alloc-limit{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px dashed var(--text2);}
+.alloc-pct{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;}
+.alloc-warn{border:1px solid var(--gold);border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:13px;line-height:1.45;}
+.weight-limit{border-bottom:none;margin-top:4px;}
 .portfolio-row+.recap-count{margin-top:14px;}
 .stock-group{font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text2);margin:14px 0 2px;}
 .stock-group:first-child{margin-top:0;}
@@ -377,6 +387,10 @@ body.sp-open{overflow:hidden;}
       </div>
       <button type="button" class="form-btn recap-open" id="yearOpen" onclick="showYearReview()" hidden></button>
     </div>
+    <div class="card" data-section="alloc">
+      <div class="card-title" id="allocTitle">Allocation</div>
+      <div id="allocBody"></div>
+    </div>
   </div>
 
   <!-- NEWS -->
@@ -460,6 +474,7 @@ body.sp-open{overflow:hidden;}
       <div id="weightsList"></div>
       <div class="perf-row weights-total"><span>Total</span><span id="weightsTotal">0%</span></div>
       <p class="estimate-note" id="weightsNote"></p>
+      <label class="weight-row weight-limit"><span>⚠️ Warn when one stock is over<span class="perf-sub">Shown under Allocation on the Overview. Leave empty for no warning.</span></span><span class="weight-field"><input class="add-inp" type="text" inputmode="decimal" id="concLimit" placeholder="off" aria-label="Concentration limit in %">%</span></label>
       <div class="drive-actions">
         <button class="form-btn" onclick="saveWeightsForm()">Save weights</button>
         <button class="form-btn" id="clearWeightsButton" onclick="clearWeightsForm()">Clear</button>
@@ -684,7 +699,8 @@ function snoozeReminder(){
 const WEIGHTS_KEY='pt_weights';
 function validWeights(w){
   return !!w&&typeof w==='object'&&/^\d{4}-\d{2}$/.test(w.month)&&!!w.pct&&typeof w.pct==='object'&&!Array.isArray(w.pct)
-    &&Object.values(w.pct).every(v=>typeof v==='number'&&Number.isFinite(v)&&v>=0);
+    &&Object.values(w.pct).every(v=>typeof v==='number'&&Number.isFinite(v)&&v>=0)
+    &&(w.limit===undefined||w.limit===null||(typeof w.limit==='number'&&w.limit>0&&w.limit<=100));
 }
 function getWeights(){ try{const w=JSON.parse(localStorage.getItem(WEIGHTS_KEY)||'null');return validWeights(w)?w:null;}catch(e){return null;} }
 function saveWeights(w){
@@ -945,7 +961,7 @@ function renderMonthSummary(months,data){
 const OVERVIEW_ORDER_KEY='pt_overview_order';
 const OVERVIEW_CLOSED_KEY='pt_overview_closed';
 // Year to date and Streaks became lines in Month in Review (#238); a saved order just drops them.
-const OVERVIEW_SECTIONS={chart:'Average return over time',months:'Month in review'};
+const OVERVIEW_SECTIONS={chart:'Average return over time',months:'Month in review',alloc:'Allocation'};
 const OVERVIEW_DEFAULT_ORDER=Object.keys(OVERVIEW_SECTIONS);
 function readStoredList(key){
   try{const v=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(v)?v:[];}catch(e){return [];}
@@ -1082,6 +1098,52 @@ function weightedEstimate(est){
   for(const r of est.rows){const w=shares[r.id];if(w){move+=w*r.move;covered+=w;}}
   return covered?{move:move/covered,covered}:null;
 }
+// ── ALLOCATION ───────────────────────────────────────────────────────
+// How the portfolio splits now: the weights followed to the latest month, then moved by each
+// holding's live price since. Ranked bars, largest first, on one scale; the concentration limit
+// (Portfolio Weights) is a line across them, and a stock past it is marked and named on top.
+const DEFAULT_CONC_LIMIT=30;
+function computeAllocation(est=computeEstimate()){
+  const latest=getMonths().at(-1), weights=getWeights();
+  const shares=latest&&weights?weightShares(latest,getData(),weights):null;
+  if(!shares)return null;
+  const fresh=est&&est.latest===latest&&Date.now()-new Date(est.newestAt).getTime()<=PRICES_STALE_MS;
+  const moves=fresh?Object.fromEntries(est.rows.map(r=>[r.id,r.move])):{};
+  const now=Object.entries(shares).map(([id,w])=>({id,v:w*(1+(moves[id]||0)/100)}));
+  const total=now.reduce((t,r)=>t+r.v,0);
+  const rows=now.map(r=>({id:r.id,share:r.v/total*100})).sort((a,b)=>b.share-a.share);
+  const limit=typeof weights.limit==='number'?weights.limit:null;
+  return {rows,limit,over:limit===null?[]:rows.filter(r=>r.share>limit),live:fresh,latest,newestAt:est?.newestAt};
+}
+function renderAllocation(est){
+  const body=document.getElementById('allocBody');
+  if(!body)return;
+  const a=computeAllocation(est);
+  document.getElementById('allocTitle').textContent=a?.over.length?'Allocation ⚠️':'Allocation';
+  if(!a){
+    body.innerHTML=`<div class="perf-empty">Set your Portfolio Weights to see how your portfolio splits.</div><button type="button" class="form-btn" style="width:100%;margin-top:10px" onclick="goToWeights()">Set weights</button>`;
+    return;
+  }
+  const top=Math.max(a.rows[0].share,a.limit||0);
+  const scale=v=>(v/top*100).toFixed(2)+'%';
+  const fmt=v=>(v>=10?v.toFixed(0):v.toFixed(1))+'%';
+  const warn=a.over.length?`<div class="alloc-warn" role="note">⚠️ ${a.over.map(r=>{const s=getStock(r.id);return `<b>${s.emoji} ${escHtml(s.name)}</b> is ${fmt(r.share)}`;}).join(', ')} of your portfolio: over your ${fmt(a.limit)} limit.</div>`:'';
+  const rows=a.rows.map(r=>{
+    const s=getStock(r.id), over=a.limit!==null&&r.share>a.limit;
+    return `<button type="button" class="alloc-row${over?' over':''}" onclick="openStock('${r.id}')" aria-label="${escHtml(s.name)} ${fmt(r.share)} of the portfolio${over?', over your limit':''}, open stock page">
+      <span class="alloc-name">${s.emoji} ${escHtml(s.name)}</span>
+      <span class="alloc-track"><span class="alloc-bar" style="width:${scale(r.share)}"></span>${a.limit!==null?`<span class="alloc-limit" style="left:${scale(a.limit)}"></span>`:''}</span>
+      <span class="alloc-pct">${over?'⚠️ ':''}${fmt(r.share)}</span></button>`;
+  }).join('');
+  const when=a.live?`Today, with live prices from ${new Date(a.newestAt).toLocaleString([], {day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}`:`At the end of ${monthLabel(a.latest)}`;
+  body.innerHTML=warn+`<div class="alloc-list">${rows}</div><p class="estimate-note">${when}. From your Portfolio Weights, followed by each stock's return.${a.limit!==null?` The line is your ${fmt(a.limit)} limit.`:' No concentration limit set.'}</p>`;
+}
+function goToWeights(){
+  const btn=document.querySelector('.tab-btn[onclick*="manage"]');
+  if(btn)switchTab('manage',btn);
+  openSetting('weights');
+  settingCard('weights')?.scrollIntoView({behavior:'smooth',block:'start'});
+}
 // A line at the top of Overview when a holding moved a lot since the latest month-end (#177).
 // The × hides it until prices.json brings newer prices; out-of-date prices don't show it.
 const MOVE_ALERT_PCT=8;
@@ -1137,6 +1199,7 @@ function renderEstimate(){
   document.getElementById('estimateTitle').textContent=latest?`Since end of ${monthLabel(latest)} · live prices`:'Since the latest month · live prices';
   const est=computeEstimate();
   renderMoveLine(est);
+  renderAllocation(est);
   if(!est){
     document.getElementById('estimateRows').innerHTML=`<div class="perf-empty">${latest?'Live prices aren\'t available yet.':'No data yet'}</div>`;
     document.getElementById('estimateNote').textContent='';
@@ -2077,6 +2140,7 @@ function renderWeightsForm(){
   document.getElementById('weightsNote').textContent=!weights?'Not set yet. They don\'t need to be exact: the total is scaled to 100% when you save.'
     :`Set for ${monthLabel(weights.month)}${weights.month!==latest?`, shown as they are at ${monthLabel(latest)}`:''}.`+(missing.length?` No weight yet: ${missing.join(', ')}.`:'');
   document.getElementById('clearWeightsButton').hidden=!weights;
+  document.getElementById('concLimit').value=!weights?DEFAULT_CONC_LIMIT:typeof weights.limit==='number'?parseFloat(weights.limit.toFixed(1)):'';
   updateWeightsTotal();
 }
 function readWeightInputs(){
@@ -2102,8 +2166,11 @@ function saveWeightsForm(){
   const {pct,bad,total}=readWeightInputs();
   if(bad){toast(`Enter a number for ${bad}`);return;}
   if(!(total>0)){toast('Enter a % for at least one stock');return;}
+  const lt=document.getElementById('concLimit').value.trim().replace(',','.');
+  const limit=lt?parseFloat(lt):null;
+  if(lt&&!(/^\d*\.?\d*$/.test(lt)&&limit>0&&limit<=100)){toast('Enter the warning limit as a % from 1 to 100, or leave it empty');return;}
   const scaled=Object.fromEntries(Object.entries(pct).map(([id,v])=>[id,parseFloat((v/total*100).toFixed(2))]));
-  saveWeights({month:latest,pct:scaled});
+  saveWeights({month:latest,pct:scaled,...(limit?{limit}:{})});
   renderWeightsForm();
   renderOverview();
   toast(Math.abs(total-100)>0.5?`✓ Weights saved (scaled from ${parseFloat(total.toFixed(1))}% to 100%)`:'✓ Weights saved');
