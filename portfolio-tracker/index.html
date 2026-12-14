@@ -176,6 +176,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .heat-detail b{color:var(--text);font-weight:600;}
 .heat-detail .pos{color:var(--green);font-weight:600;} .heat-detail .neg{color:var(--red);font-weight:600;}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+.weight-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--border);font-size:14px;}
+.weight-field{display:flex;align-items:center;gap:6px;color:var(--text2);}
+.weight-field .add-inp{width:80px;}
+.weights-total{font-weight:600;border-bottom:none;}
+.portfolio-row{font-weight:600;}
 .stock-group{font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text2);margin:14px 0 2px;}
 .stock-group:first-child{margin-top:0;}
 table{width:100%;border-collapse:collapse;font-size:13px;}
@@ -448,6 +453,18 @@ body.sp-open{overflow:hidden;}
       <div id="manageStockList"></div>
     </div>
 
+    <div class="card" data-setting="weights">
+      <div class="card-title">Portfolio Weights</div>
+      <p class="estimate-note" style="margin-top:0">About how much of your portfolio is in each stock, in %. The Overview then shows <b>My portfolio</b> beside the average, weighted by these. After each month they follow each stock's return, so set them again only after buying or selling.</p>
+      <div id="weightsList"></div>
+      <div class="perf-row weights-total"><span>Total</span><span id="weightsTotal">0%</span></div>
+      <p class="estimate-note" id="weightsNote"></p>
+      <div class="drive-actions">
+        <button class="form-btn" onclick="saveWeightsForm()">Save weights</button>
+        <button class="form-btn" id="clearWeightsButton" onclick="clearWeightsForm()">Clear</button>
+      </div>
+    </div>
+
     <div class="card" data-setting="drive">
       <div class="card-title">Google Drive Backup</div>
       <div class="drive-status" role="status" aria-live="polite">
@@ -659,11 +676,57 @@ function snoozeReminder(){
   renderReminder();
 }
 
+// ── PORTFOLIO WEIGHTS ────────────────────────────────────────────────
+// Each holding's share of the portfolio in %, as typed under Stocks for one month (the latest when
+// saved). Still no amounts, just the split. Other months follow each stock's own return from there,
+// so the split stays roughly right without being typed again after every month.
+const WEIGHTS_KEY='pt_weights';
+function validWeights(w){
+  return !!w&&typeof w==='object'&&/^\d{4}-\d{2}$/.test(w.month)&&!!w.pct&&typeof w.pct==='object'&&!Array.isArray(w.pct)
+    &&Object.values(w.pct).every(v=>typeof v==='number'&&Number.isFinite(v)&&v>=0);
+}
+function getWeights(){ try{const w=JSON.parse(localStorage.getItem(WEIGHTS_KEY)||'null');return validWeights(w)?w:null;}catch(e){return null;} }
+function saveWeights(w){
+  if(w)localStorage.setItem(WEIGHTS_KEY,JSON.stringify(w)); else localStorage.removeItem(WEIGHTS_KEY);
+  localStorage.setItem(DRIVE_PENDING_KEY,'1'); scheduleDriveSync();
+}
+// Each weighted holding's value at `month`, in the units of the weights: its share when they were
+// set, grown or shrunk by its own return since (or before). The % is the return since purchase,
+// so a holding's value goes with 1+p: value = w·(1+p(month))/(1+p(set month)). A stock with no
+// return in `month` (sold, or not bought yet) is left out.
+function weightedValues(month,data=getData(),weights=getWeights()){
+  if(!weights)return null;
+  const out={};
+  for(const [id,w] of Object.entries(weights.pct)){
+    const a=data[weights.month]?.[id]?.pct, p=data[month]?.[id]?.pct;
+    if(!(w>0)||typeof a!=='number'||typeof p!=='number'||1+a/100<=0.05||1+p/100<=0.05)continue;
+    out[id]={value:w*(1+p/100)/(1+a/100),pct:p};
+  }
+  return Object.keys(out).length?out:null;
+}
+// The whole portfolio's return since purchase at `month`: what it is worth over what it cost, a
+// holding's cost being its value/(1+p). Buying more or selling part of a stock since the weights
+// were set makes it approximate.
+function weightedPortfolioPct(month,data=getData(),weights=getWeights()){
+  const v=weightedValues(month,data,weights);
+  if(!v)return null;
+  let value=0,cost=0;
+  for(const h of Object.values(v)){value+=h.value;cost+=h.value/(1+h.pct/100);}
+  return cost>0?parseFloat(((value/cost-1)*100).toFixed(2)):null;
+}
+// Each holding's share of the portfolio at `month`, in %, adding up to 100.
+function weightShares(month,data=getData(),weights=getWeights()){
+  const v=weightedValues(month,data,weights);
+  if(!v)return null;
+  const total=Object.values(v).reduce((t,h)=>t+h.value,0);
+  return Object.fromEntries(Object.entries(v).map(([id,h])=>[id,h.value/total*100]));
+}
+
 // ── OVERVIEW ─────────────────────────────────────────────────────────
 var totalChart=null;
 var chartRange='all';
-// Simple (unweighted) average of that month's per-stock % returns. The app keeps no amounts, so a
-// weighted portfolio % isn't possible, and the sheet's % pages have no Total row to read instead.
+// Simple (unweighted) average of that month's per-stock % returns. The app keeps no amounts; with
+// weights set under Stocks, "My portfolio" (weightedPortfolioPct) is drawn beside it.
 function monthBlendedPct(month){
   const d=getData()[month];
   if(!d) return null;
@@ -747,11 +810,15 @@ function renderOverview(){
     document.getElementById('chartTitle').textContent='Average Return Over Time';
     big.textContent=fmtPct(latVal); big.className='chart-big '+signCls(latVal);
     sub.innerHTML=latest?`${monthLabel(latest)} average${change===null?'':` · <span class="${change>=0?'pos':'neg'}">${change>=0?'▲':'▼'} ${fmtPct(change)}</span> vs ${monthLabel(prev)}`}`:'No data yet';
+    const mine=latest?weightedPortfolioPct(latest,data):null;
+    if(mine!==null)sub.innerHTML+=`<br>My portfolio (weighted) <span class="${signCls(mine)}">${fmtPct(mine)}</span>`;
   }
+  const weighted=!cmp&&getWeights()?rangeMonths.map(m=>weightedPortfolioPct(m,data)):null;
   note.hidden=!cmp;
   const css=getComputedStyle(document.documentElement), col=n=>css.getPropertyValue(n).trim();
   const last=vals.length-1;
-  const datasets=[{label:'Your stocks',data:vals,borderColor:col('--blue'),backgroundColor:col('--blue-fill'),borderWidth:2.5,pointRadius:vals.map((_,i)=>i===last?6:2.5),pointBorderWidth:vals.map((_,i)=>i===last?2.5:0),pointBorderColor:col('--card'),pointBackgroundColor:col('--blue'),fill:!cmp,tension:0.3,spanGaps:true}];
+  const datasets=[{label:weighted?'Average':'Your stocks',data:vals,borderColor:col('--blue'),backgroundColor:col('--blue-fill'),borderWidth:2.5,pointRadius:vals.map((_,i)=>i===last?6:2.5),pointBorderWidth:vals.map((_,i)=>i===last?2.5:0),pointBorderColor:col('--card'),pointBackgroundColor:col('--blue'),fill:!cmp,tension:0.3,spanGaps:true}];
+  if(weighted&&weighted.some(v=>v!==null))datasets.push({label:'My portfolio',data:weighted,borderColor:col('--green'),borderWidth:2.5,pointRadius:0,pointHitRadius:8,fill:false,tension:0.3,spanGaps:true});
   if(cmp?.market)datasets.push({label:cmp.name,data:cmp.market,borderColor:col('--text2'),borderDash:[5,4],borderWidth:2,pointRadius:0,pointHitRadius:8,fill:false,tension:0.3,spanGaps:true});
   if(totalChart) totalChart.destroy();
   const ctx=document.getElementById('totalChart').getContext('2d');
@@ -973,6 +1040,15 @@ function computeEstimate(){
   rows.sort((a,b)=>b.move-a.move);
   return {latest,rows,missing,newestAt};
 }
+// The portfolio's move since the latest month-end: each holding's live move, by its share then.
+// `covered` is how much of the portfolio has a live price; the move is over that part.
+function weightedEstimate(est){
+  const shares=est?weightShares(est.latest):null;
+  if(!shares)return null;
+  let move=0,covered=0;
+  for(const r of est.rows){const w=shares[r.id];if(w){move+=w*r.move;covered+=w;}}
+  return covered?{move:move/covered,covered}:null;
+}
 // A line at the top of Overview when a holding moved a lot since the latest month-end (#177).
 // The × hides it until prices.json brings newer prices; out-of-date prices don't show it.
 const MOVE_ALERT_PCT=8;
@@ -1034,7 +1110,8 @@ function renderEstimate(){
     document.getElementById('estimateMissing').hidden=true;
     return;
   }
-  document.getElementById('estimateRows').innerHTML=est.rows.map(r=>{
+  const mine=weightedEstimate(est);
+  document.getElementById('estimateRows').innerHTML=(mine?`<div class="perf-row portfolio-row"><span>💼 My portfolio (weighted)${mine.covered<99.5?`<span class="perf-sub">The ${mine.covered.toFixed(0)}% of it with a live price</span>`:''}</span><span class="${mine.move>=0?'pos':'neg'}">${fmtPct(mine.move)}</span></div>`:'')+est.rows.map(r=>{
     const s=getStock(r.id);
     const cls=r.move>=0?'pos':'neg';
     const why=Math.abs(r.move)>MOVE_ALERT_PCT?whyMovedNews(r.id,est.latest):[];
@@ -1937,8 +2014,64 @@ function renderManage(){
   const html=Object.entries(groups).filter(([,list])=>list.length)
     .map(([k,list])=>`<div class="stock-group">${titles[k]} (${list.length})</div>${list.map(row).join('')}`).join('');
   document.getElementById('manageStockList').innerHTML=html||'<div style="color:var(--text2)">No stocks yet</div>';
+  renderWeightsForm();
   renderDriveStatus();
   renderSheetStatus();
+}
+
+// Portfolio Weights: one % field per stock held in the latest month, filled with today's share
+// when weights are set (so they read as they are now, and saving sets them for the latest month).
+function renderWeightsForm(){
+  const list=document.getElementById('weightsList');
+  if(!list)return;
+  const months=getMonths(), data=getData(), latest=months.at(-1), weights=getWeights();
+  const held=getAllStocks().filter(s=>stockStatus(s.id,months,data).kind==='held');
+  const shares=latest?weightShares(latest,data,weights)||{}:{};
+  list.innerHTML=held.length?held.map(s=>{
+    const v=shares[s.id];
+    return `<label class="weight-row"><span>${s.emoji} ${escHtml(s.name)}</span><span class="weight-field"><input class="add-inp" type="text" inputmode="decimal" data-weight="${s.id}" value="${v===undefined?'':parseFloat(v.toFixed(1))}" placeholder="0" oninput="updateWeightsTotal()" aria-label="${escHtml(s.name)} share of portfolio in %">%</span></label>`;
+  }).join(''):'<div style="color:var(--text2)">No stocks held in the latest month yet</div>';
+  const missing=weights?held.filter(s=>shares[s.id]===undefined).map(s=>s.name):[];
+  document.getElementById('weightsNote').textContent=!weights?'Not set yet. They don\'t need to be exact: the total is scaled to 100% when you save.'
+    :`Set for ${monthLabel(weights.month)}${weights.month!==latest?`, shown as they are at ${monthLabel(latest)}`:''}.`+(missing.length?` No weight yet: ${missing.join(', ')}.`:'');
+  document.getElementById('clearWeightsButton').hidden=!weights;
+  updateWeightsTotal();
+}
+function readWeightInputs(){
+  const out={}; let bad=null;
+  document.querySelectorAll('#weightsList [data-weight]').forEach(el=>{
+    const t=el.value.trim().replace(',','.');
+    if(!t)return;
+    const n=parseFloat(t);
+    if(!Number.isFinite(n)||n<0||!/^\d*\.?\d*$/.test(t)){bad??=getStock(el.dataset.weight).name;return;}
+    if(n>0)out[el.dataset.weight]=n;
+  });
+  return {pct:out,bad,total:Object.values(out).reduce((a,b)=>a+b,0)};
+}
+function updateWeightsTotal(){
+  const {total,bad}=readWeightInputs(), el=document.getElementById('weightsTotal');
+  if(!el)return;
+  el.textContent=bad?'—':parseFloat(total.toFixed(1))+'%';
+  el.className=!bad&&total>0&&Math.abs(total-100)>0.5?'neg':'';
+}
+function saveWeightsForm(){
+  const latest=getMonths().at(-1);
+  if(!latest){toast('Import a month first');return;}
+  const {pct,bad,total}=readWeightInputs();
+  if(bad){toast(`Enter a number for ${bad}`);return;}
+  if(!(total>0)){toast('Enter a % for at least one stock');return;}
+  const scaled=Object.fromEntries(Object.entries(pct).map(([id,v])=>[id,parseFloat((v/total*100).toFixed(2))]));
+  saveWeights({month:latest,pct:scaled});
+  renderWeightsForm();
+  renderOverview();
+  toast(Math.abs(total-100)>0.5?`✓ Weights saved (scaled from ${parseFloat(total.toFixed(1))}% to 100%)`:'✓ Weights saved');
+}
+function clearWeightsForm(){
+  if(!confirm('Clear the portfolio weights? The Overview goes back to the average only.'))return;
+  saveWeights(null);
+  renderWeightsForm();
+  renderOverview();
+  toast('Weights cleared');
 }
 
 function addNewStock(){
@@ -2125,6 +2258,7 @@ function validatePortfolioBackup(backup){
       if(!v||typeof v!=='object'||(v.pct!==null&&v.pct!==undefined&&typeof v.pct!=='number'))throw new Error(`The backup contains an invalid entry for ${id} in ${month}.`);
     }
   }
+  if(backup.data.weights!==undefined&&!validWeights(backup.data.weights))throw new Error('The backup contains invalid portfolio weights.');
   const notes=backup.data.notes;
   if(notes!==undefined&&(!notes||typeof notes!=='object'||Array.isArray(notes)||Object.values(notes).some(v=>typeof v!=='string')))throw new Error('The backup contains invalid notes.');
   for(const s of customStocks){
@@ -2133,13 +2267,15 @@ function validatePortfolioBackup(backup){
   return backup;
 }
 function buildPortfolioBackup(){
-  return {format:'portfolio-tracker-backup',version:2,createdAt:new Date().toISOString(),data:{months:getData(),customStocks:getCustomStocks(),notes:getNotes()}};
+  return {format:'portfolio-tracker-backup',version:2,createdAt:new Date().toISOString(),data:{months:getData(),customStocks:getCustomStocks(),notes:getNotes(),...(getWeights()?{weights:getWeights()}:{})}};
 }
 function backupToLocalRecords(backup){
   validatePortfolioBackup(backup);
   const records={pt_data:JSON.stringify(stripEuroValues(backup.data.months)),pt_custom_stocks:JSON.stringify(backup.data.customStocks)};
   // notes came later (#213): an older backup without them leaves this phone's notes alone
   if(backup.data.notes)records[NOTES_KEY]=JSON.stringify(backup.data.notes);
+  // weights came later too: an older backup leaves this phone's weights alone
+  if(backup.data.weights)records[WEIGHTS_KEY]=JSON.stringify(backup.data.weights);
   return records;
 }
 async function readDriveBackup(fileId){
@@ -2152,7 +2288,7 @@ async function readDriveBackup(fileId){
   return backup;
 }
 function replaceLocalPortfolioData(records){
-  const keys=['pt_data','pt_custom_stocks',NOTES_KEY];
+  const keys=['pt_data','pt_custom_stocks',NOTES_KEY,WEIGHTS_KEY];
   const previous=Object.fromEntries(keys.map(key=>[key,localStorage.getItem(key)]));
   try{
     Object.entries(records).forEach(([key,value])=>localStorage.setItem(key,value));
