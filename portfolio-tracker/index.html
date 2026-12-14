@@ -182,6 +182,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .weights-total{font-weight:600;border-bottom:none;}
 .portfolio-row{font-weight:600;}
 .alloc-list{display:flex;flex-direction:column;}
+.alloc-toggle{margin-bottom:10px;}
+.alloc-group{cursor:default;grid-template-columns:minmax(0,11em) 1fr 4.2em;}
+.alloc-group .alloc-name{white-space:normal;}
+.alloc-group .perf-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.group-picks{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+.group-pick{font:inherit;font-size:12px;font-weight:400;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:4px 6px;max-width:100%;}
 .alloc-row{display:grid;grid-template-columns:minmax(0,9.5em) 1fr 4.2em;align-items:center;gap:10px;padding:7px 0;background:none;border:none;border-bottom:1px solid var(--border);color:var(--text);font:inherit;font-size:14px;text-align:left;cursor:pointer;width:100%;}
 .alloc-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .alloc-track{position:relative;height:12px;background:var(--card2);border-radius:4px;}
@@ -389,6 +395,11 @@ body.sp-open{overflow:hidden;}
     </div>
     <div class="card" data-section="alloc">
       <div class="card-title" id="allocTitle">Allocation</div>
+      <div class="toggle-group alloc-toggle" id="allocViewToggle" role="group" aria-label="Group by">
+        <button class="toggle-btn" data-view="stock" onclick="setAllocView('stock')">Stocks</button>
+        <button class="toggle-btn" data-view="region" onclick="setAllocView('region')">Region</button>
+        <button class="toggle-btn" data-view="type" onclick="setAllocView('type')">Type</button>
+      </div>
       <div id="allocBody"></div>
     </div>
   </div>
@@ -566,33 +577,58 @@ body.sp-open{overflow:hidden;}
 <script>
 // ── STOCKS ──────────────────────────────────────────────────────────
 const STOCKS = [
-  {id:'core_sp',    name:'Core S&P',          emoji:'🇺🇸'},
-  {id:'core_msci',  name:'Core MSCI',          emoji:'🌍'},
-  {id:'msci_small', name:'MSCI Small Cap',     emoji:'📦'},
-  {id:'msci_exusa', name:'MSCI Ex USA',        emoji:'🌐'},
-  {id:'msci_eu',    name:'MSCI Europe',        emoji:'🇪🇺'},
-  {id:'msci_cn',    name:'MSCI China',         emoji:'🇨🇳'},
-  {id:'dig_sec',    name:'Digital Security',   emoji:'🔒'},
-  {id:'gold',       name:'Physical Gold',      emoji:'🥇'},
-  {id:'bitcoin',    name:'Bitcoin',            emoji:'₿'},
-  {id:'dow',        name:'Dow Jones',          emoji:'📈'},
-  {id:'dw',         name:'Deutsche Wohnen',    emoji:'🏠'},
-  {id:'netflix',    name:'Netflix',            emoji:'🎬'},
-  {id:'lulu',       name:'Lululemon',          emoji:'🧘'},
-  {id:'global_re',  name:'Global Real Estate', emoji:'🏢'},
-  {id:'pfizer',     name:'Pfizer',             emoji:'💊'},
-  {id:'vodafone',   name:'Vodafone',           emoji:'📡'},
-  {id:'interest',   name:'Interest',           emoji:'🏦'},
+  {id:'core_sp',    name:'Core S&P',          emoji:'🇺🇸', region:'us', type:'fund'},
+  {id:'core_msci',  name:'Core MSCI',          emoji:'🌍', region:'global', type:'fund'},
+  {id:'msci_small', name:'MSCI Small Cap',     emoji:'📦', region:'global', type:'fund'},
+  {id:'msci_exusa', name:'MSCI Ex USA',        emoji:'🌐', region:'exus', type:'fund'},
+  {id:'msci_eu',    name:'MSCI Europe',        emoji:'🇪🇺', region:'europe', type:'fund'},
+  {id:'msci_cn',    name:'MSCI China',         emoji:'🇨🇳', region:'china', type:'fund'},
+  {id:'dig_sec',    name:'Digital Security',   emoji:'🔒', region:'global', type:'fund'},
+  {id:'gold',       name:'Physical Gold',      emoji:'🥇', region:'none', type:'gold'},
+  {id:'bitcoin',    name:'Bitcoin',            emoji:'₿', region:'none', type:'crypto'},
+  {id:'dow',        name:'Dow Jones',          emoji:'📈', region:'us', type:'fund'},
+  {id:'dw',         name:'Deutsche Wohnen',    emoji:'🏠', region:'europe', type:'share'},
+  {id:'netflix',    name:'Netflix',            emoji:'🎬', region:'us', type:'share'},
+  {id:'lulu',       name:'Lululemon',          emoji:'🧘', region:'us', type:'share'},
+  {id:'global_re',  name:'Global Real Estate', emoji:'🏢', region:'global', type:'fund'},
+  {id:'pfizer',     name:'Pfizer',             emoji:'💊', region:'us', type:'share'},
+  {id:'vodafone',   name:'Vodafone',           emoji:'📡', region:'europe', type:'share'},
+  {id:'interest',   name:'Interest',           emoji:'🏦', region:'none', type:'cash'},
   // watch list (#233): followed before they are bought; once a month's import gives one a value
   // it is simply held. The news and price job follows them through news-sources.json.
-  {id:'hc_world',   name:'World Health Care',  emoji:'🩺', watch:true},
-  {id:'eq_world',   name:'World Equal Weight', emoji:'⚖️', watch:true},
-  {id:'em_xchina',  name:'EM ex China',        emoji:'🌏', watch:true},
-  {id:'sp_util',    name:'S&P 500 Utilities',  emoji:'💡', watch:true},
+  {id:'hc_world',   name:'World Health Care',  emoji:'🩺', region:'global', type:'fund', watch:true},
+  {id:'eq_world',   name:'World Equal Weight', emoji:'⚖️', region:'global', type:'fund', watch:true},
+  {id:'em_xchina',  name:'EM ex China',        emoji:'🌏', region:'em', type:'fund', watch:true},
+  {id:'sp_util',    name:'S&P 500 Utilities',  emoji:'💡', region:'us', type:'fund', watch:true},
 ];
 // A watch-list stock that has no value yet in any month.
 function isWatching(id,months=getMonths(),data=getData()){
   return !!getStock(id).watch&&stockStatus(id,months,data).kind==='none';
+}
+
+// ── REGION AND TYPE ──────────────────────────────────────────────────
+// For Allocation's Region and Type views. Built-in stocks come with both; any stock's can be
+// changed under Settings > Current Stocks (kept in GROUPS_KEY, backed up with the rest). A world fund
+// is Global as a whole, though most of it is in the US.
+const REGIONS={us:'🇺🇸 US',europe:'🇪🇺 Europe',china:'🇨🇳 China',em:'🌏 Emerging markets',global:'🌍 Global',exus:'🌐 Global ex US',none:'No region'};
+const TYPES={fund:'📊 Funds',share:'🏢 Company shares',gold:'🥇 Gold',crypto:'₿ Crypto',cash:'🏦 Cash'};
+const GROUPS_KEY='pt_groups';
+function validGroups(g){
+  return !!g&&typeof g==='object'&&!Array.isArray(g)&&Object.values(g).every(v=>v&&typeof v==='object'
+    &&(v.region===undefined||v.region in REGIONS)&&(v.type===undefined||v.type in TYPES));
+}
+function getGroupEdits(){ try{const g=JSON.parse(localStorage.getItem(GROUPS_KEY)||'{}');return validGroups(g)?g:{};}catch(e){return {};} }
+function stockGroup(id,kind){
+  const own=getGroupEdits()[id]?.[kind];
+  return own||getStock(id)[kind]||null;
+}
+function setStockGroup(id,kind,value){
+  const g=getGroupEdits(), was=getStock(id)[kind]||'';
+  g[id]={...(g[id]||{})};
+  if(!value||value===was)delete g[id][kind]; else g[id][kind]=value;
+  if(!Object.keys(g[id]).length)delete g[id];
+  localStorage.setItem(GROUPS_KEY,JSON.stringify(g)); localStorage.setItem(DRIVE_PENDING_KEY,'1'); scheduleDriveSync();
+  renderAllocation(computeEstimate());
 }
 
 // ── STORAGE ──────────────────────────────────────────────────────────
@@ -693,7 +729,7 @@ function snoozeReminder(){
 }
 
 // ── PORTFOLIO WEIGHTS ────────────────────────────────────────────────
-// Each holding's share of the portfolio in %, as typed under Stocks for one month (the latest when
+// Each holding's share of the portfolio in %, as typed under Settings for one month (the latest when
 // saved). Still no amounts, just the split. Other months follow each stock's own return from there,
 // so the split stays roughly right without being typed again after every month.
 const WEIGHTS_KEY='pt_weights';
@@ -764,7 +800,7 @@ function portfolioRow(value,sub){
 var totalChart=null;
 var chartRange='all';
 // Simple (unweighted) average of that month's per-stock % returns. The app keeps no amounts; with
-// weights set under Stocks, "My portfolio" (weightedPortfolioPct) is drawn beside it.
+// weights set under Settings, "My portfolio" (weightedPortfolioPct) is drawn beside it.
 function monthBlendedPct(month){
   const d=getData()[month];
   if(!d) return null;
@@ -1124,28 +1160,56 @@ function computeAllocation(est=computeEstimate()){
   const limit=typeof weights.limit==='number'?weights.limit:null;
   return {rows,limit,over:limit===null?[]:rows.filter(r=>r.share>limit),live:fresh,latest,newestAt:est?.newestAt};
 }
+// Stocks, Region or Type: which bars Allocation shows, remembered on this device. Region and Type
+// add up the stocks' shares; the concentration limit is per stock, so its line is in Stocks only.
+const ALLOC_VIEW_KEY='pt_alloc_view';
+function getAllocView(){ let v=null; try{v=localStorage.getItem(ALLOC_VIEW_KEY);}catch(e){} return ['region','type'].includes(v)?v:'stock'; }
+function setAllocView(v){ try{localStorage.setItem(ALLOC_VIEW_KEY,v);}catch(e){} renderAllocation(computeEstimate()); }
+function groupAllocation(rows,kind){
+  const names=kind==='region'?REGIONS:TYPES, by={};
+  for(const r of rows){
+    const k=stockGroup(r.id,kind)||'unset';
+    (by[k]??={key:k,name:names[k]||'Not set',share:0,ids:[]});
+    by[k].share+=r.share; by[k].ids.push(r.id);
+  }
+  return Object.values(by).sort((a,b)=>b.share-a.share);
+}
 function renderAllocation(est){
   const body=document.getElementById('allocBody');
   if(!body)return;
-  const a=computeAllocation(est);
+  const a=computeAllocation(est), view=getAllocView();
   document.getElementById('allocTitle').textContent=a?.over.length?'Allocation ⚠️':'Allocation';
+  const toggle=document.getElementById('allocViewToggle');
+  toggle.hidden=!a;
+  toggle.querySelectorAll('.toggle-btn').forEach(b=>{b.classList.toggle('active',b.dataset.view===view);b.setAttribute('aria-pressed',String(b.dataset.view===view));});
   if(!a){
     body.innerHTML=`<div class="perf-empty">Set your Portfolio Weights to see how your portfolio splits.</div><button type="button" class="form-btn" style="width:100%;margin-top:10px" onclick="goToWeights()">Set weights</button>`;
     return;
   }
-  const top=Math.max(a.rows[0].share,a.limit||0);
+  const groups=view==='stock'?null:groupAllocation(a.rows,view);
+  const limit=groups?null:a.limit;
+  const top=Math.max((groups||a.rows)[0].share,limit||0);
   const scale=v=>(v/top*100).toFixed(2)+'%';
   const fmt=v=>(v>=10?v.toFixed(0):v.toFixed(1))+'%';
   const warn=a.over.length?`<div class="alloc-warn" role="note">⚠️ ${a.over.map(r=>{const s=getStock(r.id);return `<b>${s.emoji} ${escHtml(s.name)}</b> is ${fmt(r.share)}`;}).join(', ')} of your portfolio: over your ${fmt(a.limit)} limit.</div>`:'';
-  const rows=a.rows.map(r=>{
+  const groupRows=groups&&groups.map(g=>{
+    const who=g.ids.map(id=>getStock(id).name);
+    return `<div class="alloc-row alloc-group" role="group" aria-label="${escHtml(g.name.replace(/^\S+ /,''))} ${fmt(g.share)}: ${escHtml(who.join(', '))}">
+      <span class="alloc-name">${escHtml(g.name)}<span class="perf-sub">${escHtml(who.join(', '))}</span></span>
+      <span class="alloc-track"><span class="alloc-bar" style="width:${scale(g.share)}"></span></span>
+      <span class="alloc-pct">${fmt(g.share)}</span></div>`;
+  }).join('');
+  const rows=groupRows||a.rows.map(r=>{
     const s=getStock(r.id), over=a.limit!==null&&r.share>a.limit;
     return `<button type="button" class="alloc-row${over?' over':''}" onclick="openStock('${r.id}')" aria-label="${escHtml(s.name)} ${fmt(r.share)} of the portfolio${over?', over your limit':''}, open stock page">
       <span class="alloc-name">${s.emoji} ${escHtml(s.name)}</span>
-      <span class="alloc-track"><span class="alloc-bar" style="width:${scale(r.share)}"></span>${a.limit!==null?`<span class="alloc-limit" style="left:${scale(a.limit)}"></span>`:''}</span>
+      <span class="alloc-track"><span class="alloc-bar" style="width:${scale(r.share)}"></span>${limit!==null?`<span class="alloc-limit" style="left:${scale(limit)}"></span>`:''}</span>
       <span class="alloc-pct">${over?'⚠️ ':''}${fmt(r.share)}</span></button>`;
   }).join('');
   const when=a.live?`Today, with live prices from ${new Date(a.newestAt).toLocaleString([], {day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}`:`At the end of ${monthLabel(a.latest)}`;
-  body.innerHTML=warn+`<div class="alloc-list">${rows}</div><p class="estimate-note">${when}. From your Portfolio Weights, followed by each stock's return.${a.limit!==null?` The line is your ${fmt(a.limit)} limit.`:' No concentration limit set.'}</p>`;
+  body.innerHTML=warn+`<div class="alloc-list">${rows}</div><p class="estimate-note">${when}. From your Portfolio Weights, followed by each stock's return.`
+    +(groups?` Each stock's ${view} can be changed under Settings › Current Stocks.${view==='region'?' A world fund counts as Global, though most of it is in the US.':''}`
+      :a.limit!==null?` The line is your ${fmt(a.limit)} limit.`:' No concentration limit set.')+`</p>`;
 }
 function goToWeights(){
   const btn=document.querySelector('.tab-btn[onclick*="manage"]');
@@ -2121,7 +2185,7 @@ function renderManage(){
   getAllStocks().forEach(s=>{const st=stockStatus(s.id,months,data);groups[st.kind==='none'&&s.watch?'watch':st.kind].push({s,st});});
   const row=({s,st})=>`<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)">
       <span style="font-size:20px">${s.emoji}</span>
-      <span style="flex:1;font-size:14px;font-weight:500">${escHtml(s.name)}${st.kind==='sold'?`<span class="perf-sub">Sold · last value ${monthLabel(st.last)}</span>`:''}</span>
+      <span style="flex:1;font-size:14px;font-weight:500;min-width:0">${escHtml(s.name)}${st.kind==='sold'?`<span class="perf-sub">Sold · last value ${monthLabel(st.last)}</span>`:''}${groupPickers(s.id)}</span>
       ${customIds.has(s.id)?`<button onclick="removeStock('${s.id}')" style="background:none;border:none;color:var(--red);cursor:pointer;font-size:14px">🗑️ Remove</button>`:'<span style="font-size:11px;color:var(--text2)">built-in</span>'}
     </div>`;
   const titles={held:'Held',sold:'Sold',watch:'👀 Watching',none:'No data yet'};
@@ -2190,6 +2254,16 @@ function clearWeightsForm(){
   renderWeightsForm();
   renderOverview();
   toast('Weights cleared');
+}
+
+function groupPickers(id){
+  const pick=(kind,names,label)=>{
+    const now=stockGroup(id,kind)||'';
+    return `<select class="group-pick" aria-label="${label} of ${escHtml(getStock(id).name)}" onchange="setStockGroup('${id}','${kind}',this.value)">`
+      +(now?'':`<option value="" selected>${label}: not set</option>`)
+      +Object.entries(names).map(([k,n])=>`<option value="${k}"${k===now?' selected':''}>${escHtml(n)}</option>`).join('')+`</select>`;
+  };
+  return `<span class="group-picks">${pick('region',REGIONS,'Region')}${pick('type',TYPES,'Type')}</span>`;
 }
 
 function addNewStock(){
@@ -2377,6 +2451,7 @@ function validatePortfolioBackup(backup){
     }
   }
   if(backup.data.weights!==undefined&&!validWeights(backup.data.weights))throw new Error('The backup contains invalid portfolio weights.');
+  if(backup.data.groups!==undefined&&!validGroups(backup.data.groups))throw new Error('The backup contains invalid regions or types.');
   const notes=backup.data.notes;
   if(notes!==undefined&&(!notes||typeof notes!=='object'||Array.isArray(notes)||Object.values(notes).some(v=>typeof v!=='string')))throw new Error('The backup contains invalid notes.');
   for(const s of customStocks){
@@ -2385,7 +2460,7 @@ function validatePortfolioBackup(backup){
   return backup;
 }
 function buildPortfolioBackup(){
-  return {format:'portfolio-tracker-backup',version:2,createdAt:new Date().toISOString(),data:{months:getData(),customStocks:getCustomStocks(),notes:getNotes(),...(getWeights()?{weights:getWeights()}:{})}};
+  return {format:'portfolio-tracker-backup',version:2,createdAt:new Date().toISOString(),data:{months:getData(),customStocks:getCustomStocks(),notes:getNotes(),...(getWeights()?{weights:getWeights()}:{}),...(Object.keys(getGroupEdits()).length?{groups:getGroupEdits()}:{})}};
 }
 function backupToLocalRecords(backup){
   validatePortfolioBackup(backup);
@@ -2394,6 +2469,7 @@ function backupToLocalRecords(backup){
   if(backup.data.notes)records[NOTES_KEY]=JSON.stringify(backup.data.notes);
   // weights came later too: an older backup leaves this phone's weights alone
   if(backup.data.weights)records[WEIGHTS_KEY]=JSON.stringify(backup.data.weights);
+  if(backup.data.groups)records[GROUPS_KEY]=JSON.stringify(backup.data.groups);
   return records;
 }
 async function readDriveBackup(fileId){
@@ -2406,7 +2482,7 @@ async function readDriveBackup(fileId){
   return backup;
 }
 function replaceLocalPortfolioData(records){
-  const keys=['pt_data','pt_custom_stocks',NOTES_KEY,WEIGHTS_KEY];
+  const keys=['pt_data','pt_custom_stocks',NOTES_KEY,WEIGHTS_KEY,GROUPS_KEY];
   const previous=Object.fromEntries(keys.map(key=>[key,localStorage.getItem(key)]));
   try{
     Object.entries(records).forEach(([key,value])=>localStorage.setItem(key,value));
