@@ -183,7 +183,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .portfolio-row{font-weight:600;}
 .alloc-list{display:flex;flex-direction:column;}
 .alloc-toggle{margin-bottom:10px;}
-.alloc-group{cursor:default;grid-template-columns:minmax(0,11em) 1fr 4.2em;}
+.alloc-group{grid-template-columns:minmax(0,11em) 1fr 4.8em;}
+.alloc-chev{color:var(--text2);font-weight:400;}
+.group-stats{margin:14px 0 4px;}
+.group-list .alloc-name .perf-sub{white-space:normal;overflow:visible;text-overflow:clip;}
 .alloc-group .alloc-name{white-space:normal;}
 .alloc-group .perf-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .group-picks{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
@@ -808,12 +811,12 @@ function weightShares(month,data=getData(),weights=weightsFor(month)){
 // value-weighted move of the holdings in both months, chained. A stock bought or sold in between
 // joins or leaves at that step. Each step starts from the split saved for its first month (or the
 // nearest one). null when no step has a holding in both of its months.
-function weightedChain(from,to,months=getMonths(),data=getData(),weights){
+function weightedChain(from,to,months=getMonths(),data=getData(),weights,only){
   if(!getWeights()&&!weights)return null;
   const span=months.filter(m=>m>=from&&m<=to);
   let growth=1,steps=0;
   for(let i=1;i<span.length;i++){
-    const w=weights||weightsFor(span[i-1]);
+    const w=onlyWeights(weights||weightsFor(span[i-1]),only);
     const a=weightedValues(span[i-1],data,w), b=weightedValues(span[i],data,w);
     if(!a||!b)continue;
     let x=0,y=0;
@@ -821,6 +824,11 @@ function weightedChain(from,to,months=getMonths(),data=getData(),weights){
     if(x>0){growth*=y/x;steps++;}
   }
   return steps?parseFloat(((growth-1)*100).toFixed(2)):null;
+}
+// The weights narrowed to some stocks (a region or type), or as they are without `only`.
+function onlyWeights(w,only){
+  if(!w||!only)return w;
+  return {month:w.month,pct:Object.fromEntries(Object.entries(w.pct).filter(([id])=>only.has(id)))};
 }
 // A recap's "My portfolio" row: the weighted figure, with what it is in small print.
 function portfolioRow(value,sub){
@@ -1241,10 +1249,10 @@ function renderAllocation(est){
   const next=a.under.length?`<div class="alloc-next">💡 Furthest below target: ${a.under.slice(0,2).map(r=>`${name(r.id)} (${ptsText(-r.diff)} under)`).join(', ')}. Your next money could go there.</div>`:'';
   const groupRows=groups&&groups.map(g=>{
     const who=g.ids.map(id=>getStock(id).name);
-    return `<div class="alloc-row alloc-group" role="group" aria-label="${escHtml(g.name.replace(/^\S+ /,''))} ${fmt(g.share)}: ${escHtml(who.join(', '))}">
+    return `<button type="button" class="alloc-row alloc-group" onclick="openGroup('${view}','${g.key}')" aria-label="${escHtml(g.name.replace(/^\S+ /,''))} ${fmt(g.share)}: ${escHtml(who.join(', '))}. Open">
       <span class="alloc-name">${escHtml(g.name)}<span class="perf-sub">${escHtml(who.join(', '))}</span></span>
       <span class="alloc-track"><span class="alloc-bar" style="width:${scale(g.share)}"></span></span>
-      <span class="alloc-pct">${fmt(g.share)}</span></div>`;
+      <span class="alloc-pct">${fmt(g.share)} <span class="alloc-chev" aria-hidden="true">›</span></span></button>`;
   }).join('');
   const rows=groupRows||a.rows.map(r=>{
     const s=getStock(r.id), over=r.status==='over'||r.status==='overLimit';
@@ -1261,6 +1269,56 @@ function renderAllocation(est){
   body.innerHTML=warn+next+`<div class="alloc-list">${rows}</div><p class="estimate-note">${when}. From your Portfolio Weights, followed by each stock's return.`
     +(groups?` Each stock's ${view} can be changed under Settings › Current Stocks.${view==='region'?' A world fund counts as Global, though most of it is in the US.':''}`
       :marks?` In the bars, ${marks}.`:' No targets or limit set.')+`</p>`;
+}
+// ── REGION / TYPE PAGE ───────────────────────────────────────────────
+// Opened from a Region or Type row of Allocation: that part of the portfolio at a glance (its
+// share, its weighted return since purchase, last month, since month end, this year) and the
+// stocks in it, largest first; a stock opens its own page.
+function openGroup(kind,key){
+  const a=computeAllocation();
+  if(!a)return;
+  const months=getMonths(), data=getData(), latest=months.at(-1), prev=months.at(-2);
+  const g=groupAllocation(a.rows,kind).find(x=>x.key===key);
+  if(!g)return;
+  const only=new Set(g.ids), rows=a.rows.filter(r=>only.has(r.id));
+  const fmt=v=>(v>=10?v.toFixed(0):v.toFixed(1))+'%';
+  const pct=v=>v===null||v===undefined?'—':`<span class="${v>=0?'pos':'neg'}">${fmtPct(v)}</span>`;
+  // since purchase: value over cost for just these stocks; the moves chained the same way
+  const since=latest?weightedPortfolioPct(latest,data,onlyWeights(weightsFor(latest),only)):null;
+  const lastMonth=prev?weightedChain(prev,latest,months,data,undefined,only):null;
+  const y=computeYtd(months,data);
+  const from=y?(months.includes(y.dec)?y.dec:months.find(m=>m.startsWith(y.year))):null;
+  const thisYear=from&&from<latest?weightedChain(from,latest,months,data,undefined,only):null;
+  const est=computeEstimate(), shares=latest?weightShares(latest):null;
+  let live=null;
+  if(est&&shares&&Date.now()-new Date(est.newestAt).getTime()<=PRICES_STALE_MS){
+    let m=0,c=0; for(const r of est.rows)if(only.has(r.id)&&shares[r.id]){m+=shares[r.id]*r.move;c+=shares[r.id];}
+    if(c)live=m/c;
+  }
+  const top=Math.max(...rows.map(r=>Math.max(r.share,r.target||0)));
+  const scale=v=>(v/top*100).toFixed(2)+'%';
+  const list=rows.map(r=>{
+    const s=getStock(r.id), over=r.status==='over'||r.status==='overLimit', said=targetText(r);
+    const inGroup=r.share/g.share*100;
+    return `<button type="button" class="alloc-row${over?' over':''}" onclick="openStock('${r.id}')" aria-label="${escHtml(s.name)} ${fmt(r.share)} of the portfolio, ${fmt(inGroup)} of ${escHtml(g.name.replace(/^\S+ /,''))}${said?', '+said:''}, open stock page">
+      <span class="alloc-name">${s.emoji} ${escHtml(s.name)}<span class="perf-sub">${fmt(inGroup)} of this${said?' · '+said:''}</span></span>
+      <span class="alloc-track"><span class="alloc-bar" style="width:${scale(r.share)}"></span>${r.target!==null?`<span class="alloc-target" style="left:${scale(r.target)}"></span>`:''}</span>
+      <span class="alloc-pct">${over?'⚠️ ':''}${fmt(r.share)}</span></button>`;
+  }).join('');
+  const stat=(label,value,sub)=>`<div class="sp-stat"><div class="sp-stat-lbl">${label}</div><div class="sp-stat-val">${value}</div>${sub?`<div class="sp-stat-sub">${sub}</div>`:''}</div>`;
+  openRecapPage(`    <h2 class="sp-name" id="recapTitle">${escHtml(g.name)}</h2>
+    <div class="recap-avg">${fmt(g.share)}</div>
+    <div class="recap-sub">of your portfolio · ${g.ids.length} stock${g.ids.length>1?'s':''} · ${a.live?'today, with live prices':`at the end of ${monthLabel(a.latest)}`}</div>
+    <div class="sp-stats group-stats">
+      ${stat('Return since purchase',pct(since),latest?monthLabel(latest):'')}
+      ${stat('Last month',pct(lastMonth),prev?`${monthLabel(prev)} → ${monthLabel(latest)}`:'')}
+      ${stat('Since month end',pct(live),live===null?'no live prices':'live prices')}
+      ${stat('This year',pct(thisYear),y?`${y.year} so far`:'')}
+    </div>
+    <div class="recap-lbl">In this ${kind==='region'?'region':'type'}</div>
+    <div class="alloc-list group-list">${list}</div>
+    <p class="estimate-note">Each figure counts the stocks by their share (Portfolio Weights). The % on the right is each stock's share of your whole portfolio. A stock's ${kind} can be changed under Settings › Current Stocks.${kind==='region'&&key==='global'?' A world fund counts as Global, though most of it is in the US.':''}</p>
+  `);
 }
 function ptsText(d){const v=Math.abs(d);return `${v>=10?v.toFixed(0):v.toFixed(1)} pts`;}
 // "target 10% · 3.2 pts under" / "on target (10%)" / "over your limit"; '' with nothing to say
