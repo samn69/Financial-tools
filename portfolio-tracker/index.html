@@ -256,6 +256,16 @@ body.modal-open{overflow:hidden;}
 .sp-live .pos,.sp-stat .pos{color:var(--green);} .sp-live .neg,.sp-stat .neg{color:var(--red);}
 .sp-notes{width:100%;min-height:96px;resize:vertical;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--card2);color:var(--text);font:inherit;font-size:16px;line-height:1.45;}
 .sp-notes:focus{outline:2px solid var(--blue);outline-offset:1px;}
+.reason-text{font-size:16px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;}
+.reason-lbl{display:block;font-size:12px;font-weight:600;color:var(--text2);margin:14px 0 4px;}
+.card-title + .reason-lbl{margin-top:0;}
+.reason-card .sp-notes{min-height:72px;}
+.reason-actions{display:flex;gap:8px;margin-top:14px;}
+.reason-actions .form-btn{min-width:72px;}
+.reason-drop{border-color:var(--gold);}
+.reason-alert{font-size:15px;font-weight:600;line-height:1.45;margin-bottom:14px;}
+.reason-alert .neg{color:var(--red);}
+.reason-ask{font-size:13px;color:var(--text2);line-height:1.5;margin-top:14px;padding-top:12px;border-top:1px solid var(--border);}
 .sp-notes-state{font-size:11px;color:var(--text2);margin-top:6px;min-height:14px;}
 .sp-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
 .sp-stat{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:12px;}
@@ -579,7 +589,8 @@ body.sp-open{overflow:hidden;}
     <div class="card"><div class="card-title">At a Glance</div><div class="sp-stats" id="spStats"></div><div class="sp-event" id="spEvent" hidden></div><div class="sp-event" id="spDiv" hidden></div></div>
     <div class="card"><div class="card-title">Moves Together</div><div id="spTogether"></div><p class="estimate-note">Compares the monthly ups and downs of your stocks. Holdings that move together spread your risk less.</p></div>
     <div class="card"><div class="card-title">In the News</div><div id="spNews"></div></div>
-    <div class="card"><div class="card-title"><label for="spNotes">My Notes</label></div><textarea class="sp-notes" id="spNotes" maxlength="2000" placeholder="Why you bought it, when you'd sell, anything to remember…" oninput="onStockNotesInput()" onblur="flushStockNotes()"></textarea><div class="sp-notes-state" id="spNotesState"></div></div>
+    <div class="card reason-card" id="spReason"></div>
+    <div class="card" id="spNotesCard"><div class="card-title"><label for="spNotes">My Notes</label></div><textarea class="sp-notes" id="spNotes" maxlength="2000" placeholder="Anything else to remember…" oninput="onStockNotesInput()" onblur="flushStockNotes()"></textarea><div class="sp-notes-state" id="spNotesState"></div></div>
     <div class="card"><div class="card-title">Month by Month</div><div id="spMonths"></div><p class="estimate-note">Tap a month to change or delete its value.</p></div>
   </div>
 </div>
@@ -1872,6 +1883,7 @@ document.addEventListener('click',e=>{
 var stockPageId=null, stockChart=null, stockPageFrom=null;
 function openStock(id){
   stockPageFrom=document.activeElement;
+  keepReasonDraft();
   stockPageId=id;
   stockCompare='';
   const page=document.getElementById('stockPage');
@@ -1882,6 +1894,7 @@ function openStock(id){
   if(!newsPayload)fetch('news.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(p=>{if(p&&!newsPayload){newsPayload=p;if(stockPageId)renderStockPage();}}).catch(()=>{});
 }
 function closeStock(){
+  keepReasonDraft();
   document.getElementById('stockPage').hidden=true;
   if(document.getElementById('recapPage')?.hidden!==false)document.body.classList.remove('sp-open');
   stockPageId=null;
@@ -1978,6 +1991,66 @@ function renderStockNotes(id){
   if(document.activeElement!==el)el.value=getNotes()[id]||'';
   document.getElementById('spNotesState').textContent='';
 }
+// Why you bought a stock and what would make you sell, in your own words; part of the backup.
+// The card sits above My Notes. After a fall of more than MOVE_ALERT_PCT since month end (live
+// prices) it moves above the chart, so you read it before deciding anything.
+const REASONS_KEY='pt_reasons';
+let reasonForm=null; // the stock whose form is open
+function validReasons(r){
+  return !!r&&typeof r==='object'&&!Array.isArray(r)&&Object.values(r).every(v=>v&&typeof v==='object'&&typeof v.why==='string'&&typeof v.sell==='string');
+}
+function getReasons(){ try{const r=JSON.parse(localStorage.getItem(REASONS_KEY)||'{}');return validReasons(r)?r:{};}catch(e){return {};} }
+function storeReasonForm(){
+  const all=getReasons(), was=all[reasonForm]||{why:'',sell:''};
+  const why=document.getElementById('reasonWhy').value.trim(), sell=document.getElementById('reasonSell').value.trim();
+  if(why===was.why&&sell===was.sell)return;
+  if(why||sell)all[reasonForm]={why,sell}; else delete all[reasonForm];
+  localStorage.setItem(REASONS_KEY,JSON.stringify(all));
+  localStorage.setItem(DRIVE_PENDING_KEY,'1'); scheduleDriveSync();
+}
+function saveReason(){
+  try{storeReasonForm();}catch(e){toast('Could not save on this phone');return;}
+  reasonForm=null; renderReason(stockPageId);
+}
+// leaving the page without tapping Save keeps what was typed
+function keepReasonDraft(){
+  if(!reasonForm)return;
+  try{storeReasonForm();}catch(e){toast('Could not save on this phone');}
+  reasonForm=null;
+}
+function editReason(on){
+  reasonForm=null; renderReason(stockPageId,on);
+  if(on)document.getElementById('reasonWhy').focus();
+}
+function reasonDrop(id){
+  const est=computeEstimate();
+  if(!est||Date.now()-new Date(est.newestAt).getTime()>PRICES_STALE_MS)return null;
+  const move=est.rows.find(r=>r.id===id)?.move;
+  return move<-MOVE_ALERT_PCT?{move,latest:est.latest}:null;
+}
+function renderReason(id,edit=false){
+  if(reasonForm===id)return; // being filled in: a refresh of the page leaves it alone
+  const el=document.getElementById('spReason'), r=getReasons()[id], drop=r?reasonDrop(id):null;
+  const title=isWatching(id)?'Why I\'d Buy This':'Why I Bought This';
+  if(drop)document.getElementById('stockChart').closest('.card').before(el); else document.getElementById('spNotesCard').before(el);
+  el.classList.toggle('reason-drop',!!drop);
+  el.hidden=!r&&stockStatus(id).kind==='sold';
+  if(edit||!r){
+    el.innerHTML=`<div class="card-title">${title}</div>
+      <label class="reason-lbl" for="reasonWhy">My reason</label><textarea class="sp-notes" id="reasonWhy" maxlength="500" placeholder="One or two sentences"></textarea>
+      <label class="reason-lbl" for="reasonSell">I'd sell if…</label><textarea class="sp-notes" id="reasonSell" maxlength="500" placeholder="What would have to change, not just the price"></textarea>
+      <div class="reason-actions"><button type="button" class="form-btn confirm" onclick="saveReason()">Save</button>${r?'<button type="button" class="form-btn" onclick="editReason(false)">Cancel</button>':''}</div>`;
+    document.getElementById('reasonWhy').value=r?.why||''; document.getElementById('reasonSell').value=r?.sell||'';
+    reasonForm=id;
+    return;
+  }
+  el.innerHTML=(drop?`<div class="reason-alert">Down <span class="neg">${Math.abs(drop.move).toFixed(1)}%</span> since the end of ${monthLabel(drop.latest)}. Here's what you wrote:</div>`:'')
+    +`<div class="card-title">${title}</div>`
+    +(r.why?`<div class="reason-text">${escHtml(r.why)}</div>`:'')
+    +(r.sell?`<span class="reason-lbl">I'd sell if…</span><div class="reason-text">${escHtml(r.sell)}</div>`:'')
+    +(drop?'<div class="reason-ask">Is your reason still true, or has something really changed?</div>':'')
+    +'<div class="reason-actions"><button type="button" class="form-btn" onclick="editReason(true)">Edit</button></div>';
+}
 // "Jul 2026 · now 4.20 pts below" (#224): how far the latest value is under its highest return.
 function fromBestText(peak,last,sold){
   const below=parseFloat((peak.pct-last.pct).toFixed(2));
@@ -2052,6 +2125,7 @@ function renderStockPage(){
     return `<button type="button" class="perf-row perf-link" onclick="editHistoryEntry('${pt.m}','${id}')" aria-label="${monthLabel(pt.m)} ${fmtPct(pt.pct)}, edit"><span>${monthLabel(pt.m)}${d===null?'':`<span class="perf-sub">${d>=0?'▲':'▼'} ${Math.abs(d).toFixed(2)} pts vs ${monthLabel(prev.m)}</span>`}</span><span class="${pt.pct>=0?'pos':'neg'}">${fmtPct(pt.pct)}</span></button>`;
   }).join(''):'<div class="perf-empty">No values yet.</div>';
   renderStockNotes(id);
+  renderReason(id);
   renderWatchPage(id,months,data);
 }
 // A watch-list stock you don't own yet (#233): no return since purchase, so the page shows its
@@ -2065,10 +2139,9 @@ function renderWatchPage(id,months,data){
   glance.hidden=watching&&document.getElementById('spEvent').hidden&&document.getElementById('spDiv').hidden;
   document.getElementById('spTogether').closest('.card').hidden=watching;
   document.getElementById('spMonths').closest('.card').hidden=watching;
-  if(!watching){document.getElementById('spNotes').placeholder='Why you bought it, when you\'d sell, anything to remember…';return;}
+  if(!watching)return;
   const s=getStock(id), p=pricesData?.holdings?.[id];
   document.getElementById('spName').innerHTML=`<span>${s.emoji}</span><span>${escHtml(s.name)}</span><span class="watch-tag">👀 Watching</span>`;
-  document.getElementById('spNotes').placeholder='Why you\'d buy it, at what price, anything to remember…';
   const big=document.getElementById('spLatest'), sub=document.getElementById('spSub'), live=document.getElementById('spLive'), note=document.getElementById('spCompareNote');
   const ends=Object.keys(p?.monthEnd||{}).sort().slice(-(WATCH_MONTHS+1));
   if(stockChart){stockChart.destroy();stockChart=null;}
@@ -2600,6 +2673,7 @@ function validatePortfolioBackup(backup){
   }
   if(backup.data.weights!==undefined&&!validWeights(backup.data.weights))throw new Error('The backup contains invalid portfolio weights.');
   if(backup.data.groups!==undefined&&!validGroups(backup.data.groups))throw new Error('The backup contains invalid regions or types.');
+  if(backup.data.reasons!==undefined&&!validReasons(backup.data.reasons))throw new Error('The backup contains invalid reasons for buying.');
   const notes=backup.data.notes;
   if(notes!==undefined&&(!notes||typeof notes!=='object'||Array.isArray(notes)||Object.values(notes).some(v=>typeof v!=='string')))throw new Error('The backup contains invalid notes.');
   for(const s of customStocks){
@@ -2608,13 +2682,14 @@ function validatePortfolioBackup(backup){
   return backup;
 }
 function buildPortfolioBackup(){
-  return {format:'portfolio-tracker-backup',version:2,createdAt:new Date().toISOString(),data:{months:getData(),customStocks:getCustomStocks(),notes:getNotes(),...(getWeights()?{weights:getWeights()}:{}),...(Object.keys(getGroupEdits()).length?{groups:getGroupEdits()}:{})}};
+  return {format:'portfolio-tracker-backup',version:2,createdAt:new Date().toISOString(),data:{months:getData(),customStocks:getCustomStocks(),notes:getNotes(),reasons:getReasons(),...(getWeights()?{weights:getWeights()}:{}),...(Object.keys(getGroupEdits()).length?{groups:getGroupEdits()}:{})}};
 }
 function backupToLocalRecords(backup){
   validatePortfolioBackup(backup);
   const records={pt_data:JSON.stringify(stripEuroValues(backup.data.months)),pt_custom_stocks:JSON.stringify(backup.data.customStocks)};
   // notes came later (#213): an older backup without them leaves this phone's notes alone
   if(backup.data.notes)records[NOTES_KEY]=JSON.stringify(backup.data.notes);
+  if(backup.data.reasons)records[REASONS_KEY]=JSON.stringify(backup.data.reasons);
   // weights came later too: an older backup leaves this phone's weights alone
   if(backup.data.weights)records[WEIGHTS_KEY]=JSON.stringify(backup.data.weights);
   if(backup.data.groups)records[GROUPS_KEY]=JSON.stringify(backup.data.groups);
@@ -2630,7 +2705,7 @@ async function readDriveBackup(fileId){
   return backup;
 }
 function replaceLocalPortfolioData(records){
-  const keys=['pt_data','pt_custom_stocks',NOTES_KEY,WEIGHTS_KEY,GROUPS_KEY];
+  const keys=['pt_data','pt_custom_stocks',NOTES_KEY,REASONS_KEY,WEIGHTS_KEY,GROUPS_KEY];
   const previous=Object.fromEntries(keys.map(key=>[key,localStorage.getItem(key)]));
   try{
     Object.entries(records).forEach(([key,value])=>localStorage.setItem(key,value));
