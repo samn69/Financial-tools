@@ -1,6 +1,30 @@
 {
-  "generatedAt": "2026-12-19T23:00:44.555Z",
+  "generatedAt": "2026-12-20T04:58:16.019Z",
   "market": [
+    {
+      "title": "SpaceX is rewriting the rules of the space industry. Which stocks could benefit?",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQR2p6QTBpNWZ0Szd2all0VFc0RGlYM2hMb25xY2tTWFNTX1gySnFPVVBsMEd0aVpGREo5N2JfM2g2elhVd0xWNEpya25wU01vaW8zYzRKd0U5aTJVZnE4ODdLbDFOUF9PNWl3eG5pZGNfVmR5bUI5RXR6Q29ld2NjZjRhSUNwOVZnaTRWNDlIN05YQ0pIZjU1ekdteFUxQVFPejlCdg?oc=5",
+      "source": "Yahoo Finance",
+      "pubDate": "Sun, 20 Dec 2026 03:44:00 GMT"
+    },
+    {
+      "title": "Wall Street’s China Stock Bets Go Awry After 20% Market Rout",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOaERFY0hHeTdpVWUxczRBYW9CUklnTVJGOF9jYV9qYVE5T0xSZVVmemV1emRQb1pFbUc4RlRlRWEwRmc2ZFc1ZURjeXVwZURCU1ZiZjU5Rl92MHk4ZE9GazN5YWczSzZCeFU5MHdNazdibUdCcHEyaXdkUTFkMzJhUG1PZkNycExXLVR4cXByaktGSmR0N21kdHNvdzY2LXowbUZlUkxsWThGMkhsYUdJ?oc=5",
+      "source": "Bloomberg.com",
+      "pubDate": "Sun, 20 Dec 2026 00:00:00 GMT"
+    },
+    {
+      "title": "Palantir's Stock Is Back Where It Started 2026. Its Business Isn't.",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQTkYxeXlPZGYybHpLbnNaTW9MbG1OZHBweFpuMFlaR1lIV1VsMk9pNml4UkhOeDRHRzdWY0t5ZTk3b2xHSkNoRVZfOWhKdlN3SGxuWkJzQzItd1VpakhSVGoyRFJlUmRYN2xWVTI3NmlVSVpscDdfWUt3bWUxQUllWHZqYVhaXzV3bG1nN2tiWDl6MmE4ZHRwVFpLNEZYcFAw?oc=5",
+      "source": "Yahoo Finance",
+      "pubDate": "Sat, 19 Dec 2026 23:24:02 GMT"
+    },
+    {
+      "title": "Better AI Stock for 2027: Nvidia vs. Anthropic",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOZGFmNF95MnZiQll4WDJaeFJEQkxKVUg0VmVxTTh1cDZvVWNQUkZjdFdpeEZnUjFTdWdMUkxXczM4T2dMUlo4cnFHRlhQYU10ZHNkMllBNmQ5b1VycVN0NEpwTktPUWxTc21kOWpGMVlZUXRsZFU0UmRwdHJqY1hjY2h1U1Njb2RRVzhrb1l1bklJc3gxNTlF?oc=5",
+      "source": "Yahoo Finance",
+      "pubDate": "Sat, 19 Dec 2026 23:05:01 GMT"
+    },
     {
       "title": "Warren Buffett Said in 1999 That the Stock Market Was Unlikely to Repeat Its Previous 17 Years. History Says He Was Right.",
       "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQUWRlSno3UUhTeGxIeFZGWkduWUlMQTZPcVRkc3hHWVVNdGd1TFd4QVNtWlhSY183bWlTb3BveFAyaGZueDJSaWhzb3JLTFpEMWo0akw2bGZNODJ6d20tLXloUkphN1RFX0RyNERNU00xZlhvVVB2Q082bFp4aUpNa2s0TEd0TEpwUEYzNml4SmM5bHlHUm5zZklBQQ?oc=5",
@@ -20,34 +44,10 @@
       "pubDate": "Sat, 19 Dec 2026 20:17:00 GMT"
     },
     {
-      "title": "32 Years Ago, Warren Buffett Explained Why He Wouldn't Buy Nike Stock. That Logic Still Holds Today.",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPM2g3MDVIT19DV0RVLTZuVm1sY1BoSDdRd2U4d0J2RDMzdENoYXVxbm9CWDZXRkd2Y1dQM29pQnJxdWNvcFM2NkI5aFlqREdJVkVkN3VyeEplQlA0TXBCUUdFeWdOYUN1WnFvTmtjdFVuMGNTcU9vY1NiMWhHam9faXB5Z3VSaEpseUYyem1lN2w4ZmRYdDZv?oc=5",
+      "title": "A 55-year-old pulled his retirement fund from the market in 2022 — the cost of staying in cash is staggering",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxORUVzYnlINmhIUENsZnJHczdNMWYyNS15czRmRnZQUjNNWTFJWWhVQWxGZEkxVE8xVGVOWl9OTVRLX0FjeUVRZzQ4QndTWXBsVjlVMTdjc21MU28wamp5VGdlNWEyeEc0OG9fYUhJSXBRSkJ4cmtGN2FIeTJXUkpSTWd2V2VGUkhUQlNRSEdQUTNsdkdKLUc0Y1Rn?oc=5",
       "source": "Yahoo Finance",
-      "pubDate": "Sat, 19 Dec 2026 19:22:01 GMT"
-    },
-    {
-      "title": "The S&P 500 and Dow Just Had a Surprise Holiday Correction. Here Are 3 Blue Chip Stocks Built for Times Like These.",
-      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPMlhFaF9xbThTMjZwdjFYcXpmLWNya0pOcUpKb0ZXZm1hejF3SDh4UzJleGJZNlhrTzNKel80UDFQdmQtQ1VhT0xXQVZFQXl4S01xQXBJaEVRUUU2bzh1VGRlUWdmUDI3ZG45azFBZzUyWU5jNHFQeW9MQ2lQdEl3UnRnbktxOElPa1dB?oc=5",
-      "source": "Yahoo Finance",
-      "pubDate": "Sat, 19 Dec 2026 18:40:01 GMT"
-    },
-    {
-      "title": "China Could Win the AI Race as US Stocks Face Greater Risk in 2027",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQUVR6X18tbUhEZXU1ZzBQNHhzeVRDQkM3R1p5alM3RHdGZ3BnMUdvWHc4bmhMeUJLRXZON08ySVFRclJYOW40YWt6Skk0M1F3Y3JjSmVuUDNrVGxWNi1rMXRQVXhPWk9CVm1Hd2ZMMlctV3BQTVRGdExsRjdPcURnZ2VYTmw1WnNvQ2lRQ1NTbUY?oc=5",
-      "source": "Yahoo Finance",
-      "pubDate": "Sat, 19 Dec 2026 18:20:49 GMT"
-    },
-    {
-      "title": "From market rout to rally: How we navigated Wall Street's wild week in stocks",
-      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNNGhjdU5oQTRHLUtnU1lwajdRYU40WFNVSGlzZUJsRkM1bEFVUndBRk94R3ljbk1ZQjdwT0xoRTNYeEFmTXl2bi1oZUZCV0lJMzVocFVZeEoxN1ViOS14Mi1HRGVvaTFSeUJ5Q0EwSm9VNXkzRjlVZTNSWExlWkRlRVFIcjNjbEF0dFRxM2RZaWdmYTRVTE9PSUd1VXM2VW9XOUJSZGNPLU85enh0VmVWTGhUeEdDcEMwVUhwUGlLenlXYWF1?oc=5",
-      "source": "CNBC",
-      "pubDate": "Sat, 19 Dec 2026 18:19:58 GMT"
-    },
-    {
-      "title": "The Market Says Memory Profits Won’t “Look Anything Like” Today’s, per Goldman’s Ben Snider. Micron’s 2028 Contracts Disagree",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQdW1xam9QaldmWVczbVpWc2ltTm1OclI0LXY4RzNUR0dCUk9KcTlPTU9rU2xRUXJZWHVPVTQtaUdJaTVYWTVua2ZJRHBTU2VwWkdLMHZlRlFFc1JqQkpQT1p5VDU3SHFka0RKN1hTTEFnOWNmTmdXeGpoRUNDOUdJVUhONGR4b0RfbWNNakdLbEFWY2p1WGphU2t6NA?oc=5",
-      "source": "Yahoo Finance",
-      "pubDate": "Sat, 19 Dec 2026 18:07:09 GMT"
+      "pubDate": "Sat, 19 Dec 2026 19:30:00 GMT"
     }
   ],
   "holdings": {
@@ -59,16 +59,16 @@
         "pubDate": "Sat, 19 Dec 2026 14:17:14 GMT"
       },
       {
-        "title": "Prediction: The S&P 500 Will Rise by 19.2% in 2027, According to 9 Wall Street Banks",
-        "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOZVFMdWtrUTJRUjRKSm5Rb0FCWDR3MFJtMG5kUUxRSWk1N3NVZTNSb29jWG9mb2ZxTjhybU40RTlVNHhURVFIWDZTOS0xcExIeE5ZNmlyYWpUQUR5SkF1QkUySTBXT2FEWGMxcGFfdGZ0dVpGRzJwVmd3dXlvZ01KYVhCWXByZXBkVFlXMnlGcXpEeHE3ZVZTX0p1ek5tY29vSUR4Z2FyVWRCUFNxV0E?oc=5",
-        "source": "The Motley Fool",
-        "pubDate": "Sat, 19 Dec 2026 12:31:01 GMT"
-      },
-      {
         "title": "5 Wall Street Banks See the S&P 500 at 8,700+ in 2027 — and History Backs Them Up",
         "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPalluNFRZYUhPSUN5d2Jhdy1JVlhmQkRyYmxqWXpvYk9NSnp0amVuYUxuR0w2SmtNeUsxdnBDaTQzai14d0F0Z2paTlpZQ3JVaF9jRlVFMzdZNllFQlEzbDh4Zzc3MVMtQmp2OFllREdhR1A5Q3RYUU5DaGgtMkgxTGVQMjUtQ25td1VSeFNINXNTZw?oc=5",
         "source": "Yahoo Finance",
         "pubDate": "Sat, 19 Dec 2026 10:20:02 GMT"
+      },
+      {
+        "title": "S&P 500 On Track For Grim Milestone Last Seen In 1941. 98 Years Of Market History Says Here’s What Happens Next",
+        "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNUVhiU3Z2ems1SHVzcW1ZR1JQdGdicG5vRmdOYW9vOS1HRWk1eU5xVHZ0YkdQa1hvb3I5MmRwNVNIZUdyYzM0V0NEN1Y3UWNuOEZhUkxoZEFmT3B1RHJoUm5QRU9Ua2JjeTZxSXdBMVV5RXpMd3lrRXJoTk5EWW1EdXJYcUtrOV96NTNKUHlHbHUwSUNpeUE?oc=5",
+        "source": "Yahoo Finance",
+        "pubDate": "Sat, 19 Dec 2026 09:49:56 GMT"
       }
     ],
     "core_msci": [
@@ -143,7 +143,7 @@
         "title": "HANG SENG INDEX (.HSI) | Stock Price & Latest News",
         "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1uU09fUFA4bmRIUVNkSzVMcDJwbU1SRzlfS1FVa3JaRWpsck45eTBiM2EzaVl2STc0NTdQdk9RMlE4X29FMXVFSTk1OGJoSW9CMkpSZkhR?oc=5",
         "source": "Reuters",
-        "pubDate": "Wed, 16 Dec 2026 11:38:27 GMT"
+        "pubDate": "Thu, 17 Dec 2026 11:50:44 GMT"
       },
       {
         "title": "Watch Nvidia Faces China Curbs, Goldman Sees 30% Upside for China Stocks",
@@ -160,16 +160,16 @@
         "pubDate": "Sat, 19 Dec 2026 19:31:00 GMT"
       },
       {
+        "title": "Fortinet Stocks Jump 8.76% as Cybersecurity Rally Broadens",
+        "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNMkJ2WmFNSW5sOWZpUlRDSTBFQkxYSG1zbXE5OGRldkJJdlc0NWJ6UGliYUFfQkNCRmk3YU1fVlZ0clJhX3JVVWtvVzVxcGhFVmppWUZEX1pna2xpaUtFNV9SbFJHb2hvdnl4TWt5aGdNTGxqV2hLNFhKTnp0MEVqNnRUcUFQckhURDJMbHNPUmZhWUdq?oc=5",
+        "source": "Yahoo Finance",
+        "pubDate": "Fri, 18 Dec 2026 17:57:06 GMT"
+      },
+      {
         "title": "3 Cybersecurity Stocks Investors May Be Searching After The Binance Hack",
         "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOY3ZEOTRJSkhjS1JZUjBuM0JuMFdsRC1oMGpUT0pxWkVJTHIycW5mbkkzZjYzV0xHUmhnbHd0ZklTUHREaWN4bTRBMEJLb29yQkxOX3ltSE8xVDlLQ0RCQkwzdmEwUUF4eFRwMl9zTzZFYXZhbnJ4Uk1IOTBmWEZRdnNOZDcxMEM0Y05GblR0TFUtNnhtWlhPM1lmYTRWUDFsRUE?oc=5",
         "source": "Yahoo Finance",
         "pubDate": "Fri, 18 Dec 2026 09:14:50 GMT"
-      },
-      {
-        "title": "Cybersecurity stocks could see another huge year in 2027 — and these three are favored picks",
-        "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQdmctcVY0a0ROdTlROXlNdnZ1UXNiZnByOXVja2otNzBqbjdYNndMT1NKeGZOYzRvdzU4eVBWTXo0dERNLTBaYVNXc0VXWTd4aEVRZldBcXpHYmotOTNMc25ma1ByWENtMHBzalNUS1BPeEFIUjZoM21lUV9YSUhnX1BtMjA3UFFJdVZ5WXVVam5VYjlVWjB4TnV2SHBJWS0talhBQ1FFM0cxMVh4aFJYeU5aYWVvLXRtNkdmQjlyWkdCTFZRcXlqQzNvZ2dLdw?oc=5",
-        "source": "MarketWatch",
-        "pubDate": "Thu, 17 Dec 2026 19:15:00 GMT"
       }
     ],
     "gold": [
@@ -246,10 +246,10 @@
         "pubDate": "Fri, 11 Dec 2026 08:00:00 GMT"
       },
       {
-        "title": "Lululemon investors brace for prolonged turnaround despite new CEO's overhaul roadmap",
-        "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPM0RZQW1XY1JteTFYeWtoaW5ZVnNMNExNbEJFRmFFT1FYMzY4MW9tYjVGekl0MmQ2VmJOOE82YTluMHlyaTFaM2I2RVB5cHJvZUo2N01iV2hZQUY1U2Iwd3g4Z3hLZkNZRmVkQjdtajl3Um9XTllSOFo5RGdqOGV3eURCVnozRHpJOVdqZzN1TS1pR21Vdk4tbU1lNzRoU0lnVUZwWWFjdlVxbUhEdXZOZ0s1STJiOGE1NTQzYXAxWUxzQmQ5NERQcEtMTmI5cEVqTUFHdDZMbWs?oc=5",
-        "source": "Reuters",
-        "pubDate": "Wed, 09 Dec 2026 08:00:00 GMT"
+        "title": "Lululemon says it will exit footwear category, reports declining sales",
+        "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1OMWtvZU1rUnRGTEZBQjNuOWVwYkpzOU50eFFCeUtDcVBJT0hReV9KZUV3X3F6eTR3X20yQTcwZG5qRmItdms4ejc2cHc2Q0Y3MjhON0NXbm5UcGMxM21wbFZjU3BERHFIa1dLUzVPZFVkYV82LVlZ0gF8QVVfeXFMTlRMSnZia3NoZm5RbHJSMk4xZkVBWXFRLXJ6eU13YW1FRndMYWlqQVdZSXh5RnMtRkFwa292cG0xQXlGQy0xeUN4ZjZUS2lRZ1kwVUxXa05XSGk5OTRSSGFzZXJwa3RfR29BYmVndU9Kdm9Na083RWl3cWk3Mw?oc=5",
+        "source": "CNBC",
+        "pubDate": "Tue, 08 Dec 2026 08:00:00 GMT"
       }
     ],
     "global_re": [
@@ -280,16 +280,16 @@
         "pubDate": "Fri, 18 Dec 2026 19:13:32 GMT"
       },
       {
+        "title": "NEWSLETTER: Pfizer drug helps halt disease progression in relapsed multiple myeloma patients",
+        "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQelVqYkhaWEs0TnhEZ0g3VVRmODg2NnB4QWlUc1padFhEa0Y2aTlPeTBaOVpoLVc3MllZNlIzZ05pZk05eXJMOXRyWllZM0RpM3RZSVJncGRBU1A4YldvUi0yZzFsbVNWbDB4Vm0tUVdvZDJCZlljMjQ1cXl3OUlwTjViRS1xNGhKYzRXT1dKR3U2Vy11YkF0aDZuSnJ2OVVZN1M2UXBLQVZfWkc4RlRBQmQ3UTF1VzdDUktUQnI2cXFNb0ZubE5yUUVpdFZYSHlDN0l1YVRzOXNUY1ZTbldiZndZZw?oc=5",
+        "source": "Reuters",
+        "pubDate": "Fri, 18 Dec 2026 08:00:00 GMT"
+      },
+      {
         "title": "Novavax Stock Has The Bull Case Changed After Pfizer Expanded Matrix M License",
         "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNTFMtNkdRNlZrVmdoZll2OG1yS2xKSXpXUnJLZVRJMkdyZVdlZm1ETFQySWNEQ1V0RGh2YmZrRXI2OUVXWmdnR1FlNHhJbWQ0enRIZElSRVZfdEZKdThpVHF0UHZqcmt5S3Z6T05CVXgwb3JfQUxCVWVzakRRS2drcktpVUFJWkZmUmV6VUFaQnloTGZ1S3MxOGNqdUI?oc=5",
         "source": "Yahoo Finance",
         "pubDate": "Fri, 18 Dec 2026 00:18:00 GMT"
-      },
-      {
-        "title": "Pfizer Down 9% After Issuing Dull 2027 Outlook: How to Play the Stock",
-        "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQUWNtZEY0WW8tSWlwVlhyNkFERFp2RDdIMUt0dWNqMlhkWWROZU1MYzZweHREbW9ZTU0xS2gtbTRuUmdPeVlBckdrVGYwdjhQY0gzYmRWc2hjbTEtRVBXVk9vY3dRRmp5TkRYdFdvc0NGcmRxdmxGb2lxSU5BTGhSSFFrZlFjQWxrQTk1cTItbkQ?oc=5",
-        "source": "Yahoo Finance",
-        "pubDate": "Thu, 17 Dec 2026 15:10:00 GMT"
       }
     ],
     "vodafone": [
@@ -374,6 +374,12 @@
     ],
     "sp_util": [
       {
+        "title": "3 Utility Stocks for Germany’s Power Gap Including Uniper Stock",
+        "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQUXRMTmw3ZEdfZklLdlZVaDJtRDRkdkVBa0dhRkZmQWtRSndyN1hyZG9ReWZpWURRSkI3MW5yNmJVWGlvZ3JWa3B0cndIMks1dkFwNlV3M1g4VHc5Tm1qMFdkR2lGbWhKdDU3ZnpFclNrbTg5ZG9SMjVEa1J2cjlkRUlpZmM5dw?oc=5",
+        "source": "Yahoo Finance Singapore",
+        "pubDate": "Sun, 20 Dec 2026 02:08:00 GMT"
+      },
+      {
         "title": "3 Japanese Utility Stocks Worth A Closer Look After The Bank Of Japan Rate Hike",
         "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOMWpPYXJJRGtwYlhBSTdqbzdfSXNTdWlwUThiOFJvcmhGVW05LUdOb3A0Yl9NWVNSNGpEVE9PcjRLN01hVGlKZTdISnVSTEdNMlB3NUQ3Qm1nemNDNHNkUENNa0lIYlpDWlR0eUtGWXV5bDRYemNvZnpRVXVJQ0g1cnU5MUlMRmUxX2lia0p2TnRuQQ?oc=5",
         "source": "Yahoo Finance",
@@ -384,12 +390,6 @@
         "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE92QzlVdU00YVdGMzd3TXlhajg4Q2hXcF9iSG1fSEVpeVFJREg1a3BNZGpqUnptd3FLZVA3Ti1uMjBfY3ptY1dHRDhhRFRPaXhiaHREMUlvRlNUSHZRQWZUdw?oc=5",
         "source": "Yahoo Finance UK",
         "pubDate": "Fri, 18 Dec 2026 22:17:03 GMT"
-      },
-      {
-        "title": "iShares MSCI World Utilities Sector Advanced UCITS ETF USD (Acc) (WUTS.AS) company profile and facts",
-        "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5RSzFZaHBTWjhaenJ5VFBPdFdvWnBHN0VscVlLbktoOVcteXlHU3VfMDRiWkJFZGFrSGVqYWlZYTRhSTlnOEJTNm93VjJSMmZHYkxQY0tTQ2wzOFo4YmRMbg?oc=5",
-        "source": "Yahoo Finance UK",
-        "pubDate": "Fri, 18 Dec 2026 09:03:40 GMT"
       }
     ]
   }
