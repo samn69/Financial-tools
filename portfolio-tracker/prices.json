@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T19:19:22.215Z",
+  "generatedAt": "2026-12-23T00:29:40.592Z",
   "currency": "EUR",
   "holdings": {
     "core_sp": {
@@ -529,10 +529,10 @@
     },
     "bitcoin": {
       "symbol": "BTC-EUR",
-      "price": 42180.37,
-      "priceAt": "2026-12-22T19:19:10.000Z",
+      "price": 44451.65,
+      "priceAt": "2026-12-23T00:29:34.000Z",
       "prevClose": 42025.2969,
-      "weekClose": 41111.4492,
+      "weekClose": 41220.6914,
       "monthEnd": {
         "2021-12": 40712.7188,
         "2022-01": 34270.418,
@@ -667,10 +667,10 @@
     },
     "lulu": {
       "symbol": "LULU",
-      "price": 85.0056,
-      "priceAt": "2026-12-22T19:19:09.000Z",
-      "prevClose": 84.209,
-      "weekClose": 84.202,
+      "price": 85.6783,
+      "priceAt": "2026-12-22T21:00:01.000Z",
+      "prevClose": 84.004,
+      "weekClose": 84.0735,
       "monthEnd": {
         "2021-12": 345.6504,
         "2022-01": 299.2726,
