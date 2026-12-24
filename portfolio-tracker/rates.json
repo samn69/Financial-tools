@@ -1,0 +1,25 @@
+{
+  "checkedAt": "2026-12-24T15:50:13.985Z",
+  "usRate": {
+    "value": "4.00–4.25",
+    "since": "2026-12-10",
+    "prev": "3.75–4.00"
+  },
+  "euRate": {
+    "value": "2.75",
+    "since": "2026-12-23",
+    "prev": "2.50"
+  },
+  "usCpi": {
+    "value": 3.7,
+    "month": "2026-11",
+    "prev": 3.7,
+    "prevMonth": "2026-09"
+  },
+  "euCpi": {
+    "value": 3.7,
+    "month": "2026-11",
+    "prev": 4,
+    "prevMonth": "2026-10"
+  }
+}
