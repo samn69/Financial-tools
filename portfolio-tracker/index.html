@@ -253,6 +253,7 @@ body.modal-open{overflow:hidden;}
 .sp-inner{max-width:900px;margin:0 auto;padding:12px calc(16px + var(--safe-r)) calc(24px + var(--safe-b)) calc(16px + var(--safe-l));}
 .sp-name{font-size:22px;font-weight:700;margin:4px 0 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
 .chart-now b{font-weight:700;}
+.recap .perf-row+.recap-count{margin-top:14px;}
 .sp-live{font-size:13px;color:var(--text2);margin:-4px 0 10px;}
 .sp-live .pos,.sp-stat .pos{color:var(--green);} .sp-live .neg,.sp-stat .neg{color:var(--red);}
 .sp-notes{width:100%;min-height:96px;resize:vertical;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--card2);color:var(--text);font:inherit;font-size:16px;line-height:1.45;}
@@ -2329,7 +2330,8 @@ function computeRecap(months,data){
     return typeof v?.pct==='number'&&before.length>=RECAP_HIGH_MIN&&v.pct>Math.max(...before);
   }).map(([id])=>id);
   const avg=monthBlendedPct(latest), avgPrev=monthBlendedPct(prev);
-  return {latest,prev,avg,avgChange:avg!==null&&avgPrev!==null?parseFloat((avg-avgPrev).toFixed(2)):null,
+  const avgMove=moves.length?parseFloat((moves.reduce((t,m)=>t+m.d,0)/moves.length).toFixed(2)):null;
+  return {latest,prev,avg,avgMove,avgChange:avg!==null&&avgPrev!==null?parseFloat((avg-avgPrev).toFixed(2)):null,
     up:moves.filter(m=>m.d>0).length,down:moves.filter(m=>m.d<0).length,flat:moves.filter(m=>m.d===0).length,
     best:moves[0]&&moves[0].d>0?moves[0]:null,worst:moves.at(-1)&&moves.at(-1).d<0?moves.at(-1):null,
     streaks:computeStreaks(months,data),highs};
@@ -2343,10 +2345,15 @@ function showMonthRecap(){
   if(!r)return;
   const pts=d=>`<span class="${d>=0?'pos':'neg'}">${d>=0?'▲':'▼'} ${Math.abs(d).toFixed(2)} pts</span>`;
   const move=d=>`<span class="${d>=0?'pos':'neg'}">${moveText(d)}</span>`;
+  const pct=v=>`<span class="${v>=0?'pos':'neg'}">${fmtPct(v)}</span>`;
+  // with weights set, My portfolio's move over the month is the big number and the average a row
+  const mine=weightedChain(r.prev,r.latest), all=weightedPortfolioPct(r.latest);
   openRecapPage(`    <h2 class="sp-name" id="recapTitle">📋 ${monthLabel(r.latest)} Recap</h2>
-    <div class="recap-avg ${r.avg>=0?'pos':'neg'}">${fmtPct(r.avg)}</div>
-    <div class="recap-sub">Average return${r.avgChange===null?'':` · ${pts(r.avgChange)} vs ${monthLabel(r.prev)}`}</div>
-    ${(()=>{const m=weightedChain(r.prev,r.latest);if(m===null)return '';const all=weightedPortfolioPct(r.latest);return portfolioRow(m,`Its move over ${monthLabel(r.latest)}${all===null?'':` · ${fmtPct(all)} since purchase`}`);})()}
+    ${mine===null?`<div class="recap-avg ${r.avg>=0?'pos':'neg'}">${fmtPct(r.avg)}</div>
+    <div class="recap-sub">Average return${r.avgChange===null?'':` · ${pts(r.avgChange)} vs ${monthLabel(r.prev)}`}</div>`
+    :`<div class="recap-avg ${mine>=0?'pos':'neg'}">${fmtPct(mine)}</div>
+    <div class="recap-sub">💼 My portfolio in ${monthLabel(r.latest)}${all===null?'':`<br>${fmtPct(all)} gain on what you paid`}</div>
+    ${r.avgMove===null?'':`<div class="perf-row"><span>Average of your stocks<span class="perf-sub">Every stock counted equally, in ${monthLabel(r.latest)}</span></span>${pct(r.avgMove)}</div>`}`}
     <div class="recap-count"><div><b class="pos">${r.up}</b>went up</div><div><b class="neg">${r.down}</b>went down</div>${r.flat?`<div><b>${r.flat}</b>unchanged</div>`:''}</div>
     ${r.best?`<div class="recap-lbl">Best</div>${recapRow(r.best.id,move(r.best.d))}`:''}
     ${r.worst?`<div class="recap-lbl">Worst</div>${recapRow(r.worst.id,move(r.worst.d))}`:''}
@@ -2361,8 +2368,8 @@ function yearSoFarRecap(){
   if(!y||!y.rows.length)return '';
   const pct=v=>`<span class="${v>=0?'pos':'neg'}">${fmtPct(v)}</span>`;
   const top=y.rows[0], bottom=y.rows.length>1?y.rows.at(-1):null;
-  return `<div class="recap-lbl">${y.year} so far</div><div class="perf-row"><span>Average of your stocks</span>${pct(y.avg)}</div>`
-    +(y.mine===null?'':portfolioRow(y.mine,''))
+  return `<div class="recap-lbl">${y.year} so far</div>`+(y.mine===null?'':portfolioRow(y.mine,''))
+    +`<div class="perf-row"><span>Average of your stocks</span>${pct(y.avg)}</div>`
     +recapRow(top.id,pct(top.ytd))+(bottom?recapRow(bottom.id,pct(bottom.ytd)):'');
 }
 let recapFrom=null;
