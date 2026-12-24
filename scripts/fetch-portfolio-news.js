@@ -16,11 +16,13 @@ const FINANCE_SITES = ['reuters.com', 'cnbc.com', 'marketwatch.com', 'finance.ya
   'thestreet.com', 'businessinsider.com', 'kitco.com', 'coindesk.com', 'etf.com', 'zacks.com'];
 const SITE_FILTER = '(' + FINANCE_SITES.map(site => `site:${site}`).join(' OR ') + ')';
 const RECENT = 'when:7d';
+// Google doesn't always keep to RECENT, so quiet topics can show older articles, up to this age.
+const MAX_AGE_DAYS = 90;
 const HOLDING_ITEMS_LIMIT = 3;
 const MARKET_ITEMS_LIMIT = 8;
 
 // Quote pages, data pages and fund-filing notices that Google News lists as articles.
-const NOT_NEWS = /\b(stock )?quotes?\b|price, news|charts?, data (and|&) news|\) financials\b|historical prices|options chain|stock price & latest|principal protected|stock forecasts?\b|in real time|\bETF overview\b|net asset value|seasonal returns|technical data|price data|latest stock news|news and headlines|\b(sells|buys) \$[\d.,]+ (thousand|million|billion) of\b/i;
+const NOT_NEWS = /\b(stock )?quotes?\b|price, news|charts?, data (and|&) news|\) financials\b|historical prices|options chain|\([A-Z0-9]+\.[A-Z]{1,2}\)( |$)|^[A-Z0-9]+ \| |price targets & recommendations|stock price & latest|principal protected|stock forecasts?\b|in real time|\bETF overview\b|net asset value|seasonal returns|technical data|price data|latest stock news|news and headlines|\b(sells|buys) \$[\d.,]+ (thousand|million|billion) of\b/i;
 
 // True when the headline names one of the words, as a whole word (so "LULU" doesn't match "lulled").
 function mentions(title, words) {
@@ -98,7 +100,8 @@ async function fetchRss(query) {
 async function fetchForSource(entry, limit, previous) {
   try {
     const items = await fetchRss(`(${entry.query}) ${SITE_FILTER} ${RECENT}`);
-    return items.filter(item => mentions(item.title, entry.match) && !NOT_NEWS.test(item.title)).slice(0, limit);
+    const oldest = Date.now() - MAX_AGE_DAYS * 86400000;
+    return items.filter(item => !(new Date(item.pubDate) < oldest) && mentions(item.title, entry.match) && !NOT_NEWS.test(item.title)).slice(0, limit);
   } catch (error) {
     console.warn(`[warn] news fetch failed for "${entry.name || entry.query}": ${error.message}, keeping the last headlines`);
     return Array.isArray(previous) ? previous : [];
