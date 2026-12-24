@@ -252,6 +252,7 @@ body.modal-open{overflow:hidden;}
 .sp-back{background:none;border:none;color:var(--blue);font:inherit;font-size:16px;font-weight:600;padding:6px 0;cursor:pointer;}
 .sp-inner{max-width:900px;margin:0 auto;padding:12px calc(16px + var(--safe-r)) calc(24px + var(--safe-b)) calc(16px + var(--safe-l));}
 .sp-name{font-size:22px;font-weight:700;margin:4px 0 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.chart-now b{font-weight:700;}
 .sp-live{font-size:13px;color:var(--text2);margin:-4px 0 10px;}
 .sp-live .pos,.sp-stat .pos{color:var(--green);} .sp-live .neg,.sp-stat .neg{color:var(--red);}
 .sp-notes{width:100%;min-height:96px;resize:vertical;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--card2);color:var(--text);font:inherit;font-size:16px;line-height:1.45;}
@@ -392,6 +393,7 @@ body.sp-open{overflow:hidden;}
       <div class="chart-head">
         <div class="chart-big" id="chartLatest">—</div>
         <div class="chart-sub" id="chartLatestSub"></div>
+        <div class="chart-sub chart-now" id="chartNow" hidden></div>
       </div>
       <div class="chart-toggles">
         <div class="toggle-group" id="chartRangeToggle">
@@ -975,6 +977,7 @@ function renderOverview(){
     sub.innerHTML=latest?`${monthLabel(latest)} average${change===null?'':` · <span class="${change>=0?'pos':'neg'}">${change>=0?'▲':'▼'} ${fmtPct(change)}</span> vs ${monthLabel(prev)}`}`:'No data yet';
   }
   note.hidden=!cmp;
+  renderMonthSoFar();
   const css=getComputedStyle(document.documentElement), col=n=>css.getPropertyValue(n).trim();
   const main=hasW?weighted:vals, last=main.length-1;
   const datasets=[{label:hasW?'My portfolio':cmp?'Your stocks':'Average',data:main,borderColor:col('--blue'),backgroundColor:col('--blue-fill'),borderWidth:2.5,pointRadius:main.map((_,i)=>i===last?6:2.5),pointBorderWidth:main.map((_,i)=>i===last?2.5:0),pointBorderColor:col('--card'),pointBackgroundColor:col('--blue'),fill:!market,tension:0.3,spanGaps:true}];
@@ -1196,6 +1199,7 @@ async function loadPrices(){
   }catch(e){pricesData=null;}
   renderEstimate();
   if(chartMode==='market')renderOverview(); // the market line needs prices.json
+  renderMonthSoFar();
   // the monthly moves come from the month-end prices
   renderMonthSummary(getMonths(),getData());
   if(document.getElementById('tab-history').classList.contains('active')){
@@ -1231,6 +1235,18 @@ function weightedEstimate(est){
   let move=0,covered=0;
   for(const r of est.rows){const w=shares[r.id];if(w){move+=w*r.move;covered+=w;}}
   return covered?{move:move/covered,covered}:null;
+}
+// "December so far: +2.11%" under the chart's big number, which stops at the latest month: the
+// same live move as in Month in Review. "Since end of Nov 2026" when the prices are further on than
+// the month after. Not on vs Market, whose number is a comparison.
+function renderMonthSoFar(){
+  const el=document.getElementById('chartNow'), est=computeEstimate();
+  const move=!est?null:getWeights()?weightedEstimate(est)?.move??null:est.rows.reduce((t,r)=>t+r.move,0)/est.rows.length;
+  el.hidden=move===null||chartMode==='market';
+  if(el.hidden)return;
+  const at=new Date(est.newestAt), [y,m]=est.latest.split('-').map(Number);
+  const next=(at.getFullYear()-y)*12+at.getMonth()+1-m===1;
+  el.innerHTML=`${next?at.toLocaleDateString('en-US',{month:'long'})+' so far':'Since end of '+monthLabel(est.latest)}: <b class="${move>=0?'pos':'neg'}">${fmtPct(move)}</b>`;
 }
 // ── ALLOCATION ───────────────────────────────────────────────────────
 // How the portfolio splits now: the weights followed to the latest month, then moved by each
