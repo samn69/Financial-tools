@@ -20,7 +20,7 @@ const HOLDING_ITEMS_LIMIT = 3;
 const MARKET_ITEMS_LIMIT = 8;
 
 // Quote pages, data pages and fund-filing notices that Google News lists as articles.
-const NOT_NEWS = /\b(stock )?quotes?\b|price, news|charts?, data and news|stock forecasts?\b|in real time|\bETF overview\b|net asset value|seasonal returns|technical data|price data|latest stock news|news and headlines|\b(sells|buys) \$[\d.,]+ (thousand|million|billion) of\b/i;
+const NOT_NEWS = /\b(stock )?quotes?\b|price, news|charts?, data (and|&) news|\) financials\b|historical prices|options chain|stock price & latest|principal protected|stock forecasts?\b|in real time|\bETF overview\b|net asset value|seasonal returns|technical data|price data|latest stock news|news and headlines|\b(sells|buys) \$[\d.,]+ (thousand|million|billion) of\b/i;
 
 // True when the headline names one of the words, as a whole word (so "LULU" doesn't match "lulled").
 function mentions(title, words) {
@@ -94,23 +94,26 @@ async function fetchRss(query) {
   }
 }
 
-async function fetchForSource(entry, limit) {
+// `previous`: the headlines from the last run, kept when this search fails.
+async function fetchForSource(entry, limit, previous) {
   try {
     const items = await fetchRss(`(${entry.query}) ${SITE_FILTER} ${RECENT}`);
     return items.filter(item => mentions(item.title, entry.match) && !NOT_NEWS.test(item.title)).slice(0, limit);
   } catch (error) {
-    console.warn(`[warn] news fetch failed for "${entry.name || entry.query}": ${error.message}`);
-    return [];
+    console.warn(`[warn] news fetch failed for "${entry.name || entry.query}": ${error.message}, keeping the last headlines`);
+    return Array.isArray(previous) ? previous : [];
   }
 }
 
 async function main() {
   const sources = JSON.parse(fs.readFileSync(SOURCES_PATH, 'utf8'));
+  let old = {};
+  try { old = JSON.parse(fs.readFileSync(OUTPUT_PATH, 'utf8')); } catch (error) { /* first run */ }
   const holdings = {};
   for (const entry of sources) {
-    holdings[entry.id] = await fetchForSource(entry, HOLDING_ITEMS_LIMIT);
+    holdings[entry.id] = await fetchForSource(entry, HOLDING_ITEMS_LIMIT, old.holdings?.[entry.id]);
   }
-  const market = await fetchForSource({ name: 'market', query: MARKET_QUERY, match: MARKET_MATCH }, MARKET_ITEMS_LIMIT);
+  const market = await fetchForSource({ name: 'market', query: MARKET_QUERY, match: MARKET_MATCH }, MARKET_ITEMS_LIMIT, old.market);
   const payload = { generatedAt: new Date().toISOString(), market, holdings };
   fs.writeFileSync(OUTPUT_PATH, JSON.stringify(payload, null, 2) + '\n');
   console.log(`Wrote ${OUTPUT_PATH}: market=${market.length}, holdings=${Object.entries(holdings).map(([id, items]) => `${id}:${items.length}`).join(', ')}`);
