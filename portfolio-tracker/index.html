@@ -904,6 +904,14 @@ function monthTickLabel(value,index,ticks){
   const step=Math.ceil(n/fit);
   return (n-1-index)%step===0?this.getLabelForValue(value):'';
 }
+// Last 12M: the latest month and the same month a year earlier, so 12 months of growth fit in
+// between (or from the first month there is, when the data is younger than that).
+function last12Months(months){
+  const latest=months.at(-1);
+  if(!latest)return months;
+  const from=`${+latest.slice(0,4)-1}${latest.slice(4)}`;
+  return months.filter(m=>m>=from);
+}
 function renderOverview(){
   renderHeader();
   renderEstimate();
@@ -917,10 +925,12 @@ function renderOverview(){
   const change=latVal!==null&&prevVal!==null?parseFloat((latVal-prevVal).toFixed(2)):null;
 
   // Chart
-  const rangeMonths=chartRange==='12m'?months.slice(-12):months;
+  const rangeMonths=chartRange==='12m'?last12Months(months):months;
   const labels=rangeMonths.map(monthLabel);
   const market=chartMode==='market';
-  const cmp=market&&rangeMonths.length?computeMarketCompare(rangeMonths,data):null;
+  // Last 12M shows the growth over those months, from 0%; All Time the return since purchase
+  const growth=!market&&chartRange==='12m'&&rangeMonths.length>1;
+  const cmp=(market&&rangeMonths.length)||growth?computeMarketCompare(rangeMonths,data):null;
   const vals=cmp?cmp.yours:rangeMonths.map(m=>monthBlendedPct(m));
   const big=document.getElementById('chartLatest'), sub=document.getElementById('chartLatestSub'), note=document.getElementById('chartNote');
   const signCls=v=>v===null?'':v>=0?'pos':'neg';
@@ -930,7 +940,13 @@ function renderOverview(){
   const hasW=!!weighted&&weighted.some(v=>v!==null);
   const pts=(d,vs)=>d===null?'':` · <span class="${signCls(d)} nowrap">${d>=0?'▲':'▼'} ${Math.abs(d).toFixed(2)} pts ${vs}</span>`;
   document.querySelector('#chartModeToggle [data-mode="avg"]').textContent=hasW?'Portfolio':'Average';
-  if(cmp){
+  if(growth){
+    const now=(hasW?cmp.mine:cmp.yours).at(-1);
+    document.getElementById('chartTitle').textContent=hasW?'My Portfolio, Last 12 Months':'Average Growth, Last 12 Months';
+    big.textContent=fmtPct(now); big.className='chart-big '+signCls(now);
+    sub.textContent=`Growth from ${monthLabel(rangeMonths[0])} to ${monthLabel(latest)}`;
+    note.textContent=`The line starts at 0% in ${monthLabel(rangeMonths[0])}. A stock you bought or sold on the way counts only for the months you held it.`;
+  }else if(cmp){
     const theirs=cmp.market?cmp.market.at(-1):null, equal=cmp.yours.at(-1), mine=hasW?cmp.mine.at(-1):equal;
     const lead=hasW?'My portfolio':'Your stocks';
     document.getElementById('chartTitle').textContent=`${hasW?'My Portfolio':'Your Stocks'} vs ${cmp.name}`;
@@ -947,7 +963,7 @@ function renderOverview(){
     const d=mine!==null&&was!==null?parseFloat((mine-was).toFixed(2)):null;
     document.getElementById('chartTitle').textContent='My Portfolio Over Time';
     big.textContent=fmtPct(mine); big.className='chart-big '+signCls(mine);
-    sub.innerHTML=`${monthLabel(latest)}, return since purchase${prev?pts(d,'vs '+monthLabel(prev)):''}`;
+    sub.innerHTML=`${monthLabel(latest)}, gain on what you paid${prev?pts(d,'vs '+monthLabel(prev)):''}`;
   }else{
     document.getElementById('chartTitle').textContent='Average Return Over Time';
     big.textContent=fmtPct(latVal); big.className='chart-big '+signCls(latVal);
@@ -956,8 +972,8 @@ function renderOverview(){
   note.hidden=!cmp;
   const css=getComputedStyle(document.documentElement), col=n=>css.getPropertyValue(n).trim();
   const main=hasW?weighted:vals, last=main.length-1;
-  const datasets=[{label:hasW?'My portfolio':cmp?'Your stocks':'Average',data:main,borderColor:col('--blue'),backgroundColor:col('--blue-fill'),borderWidth:2.5,pointRadius:main.map((_,i)=>i===last?6:2.5),pointBorderWidth:main.map((_,i)=>i===last?2.5:0),pointBorderColor:col('--card'),pointBackgroundColor:col('--blue'),fill:!cmp,tension:0.3,spanGaps:true}];
-  if(cmp?.market)datasets.push({label:cmp.name,data:cmp.market,borderColor:col('--text2'),borderDash:[5,4],borderWidth:2,pointRadius:0,pointHitRadius:8,fill:false,tension:0.3,spanGaps:true});
+  const datasets=[{label:hasW?'My portfolio':cmp?'Your stocks':'Average',data:main,borderColor:col('--blue'),backgroundColor:col('--blue-fill'),borderWidth:2.5,pointRadius:main.map((_,i)=>i===last?6:2.5),pointBorderWidth:main.map((_,i)=>i===last?2.5:0),pointBorderColor:col('--card'),pointBackgroundColor:col('--blue'),fill:!market,tension:0.3,spanGaps:true}];
+  if(market&&cmp?.market)datasets.push({label:cmp.name,data:cmp.market,borderColor:col('--text2'),borderDash:[5,4],borderWidth:2,pointRadius:0,pointHitRadius:8,fill:false,tension:0.3,spanGaps:true});
   if(totalChart) totalChart.destroy();
   const ctx=document.getElementById('totalChart').getContext('2d');
   totalChart=new Chart(ctx,{type:'line',data:{labels,datasets},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:datasets.length>1,labels:{color:col('--text2'),boxWidth:14,boxHeight:2,font:{size:11}}},tooltip:{callbacks:{label:ctx=>(datasets.length>1?ctx.dataset.label+': ':'')+(ctx.parsed.y===null?'—':ctx.parsed.y.toFixed(2)+'%')}}},scales:{x:{grid:{color:col('--grid')},ticks:{color:col('--text2'),font:{size:10},autoSkip:false,maxRotation:0,callback:monthTickLabel}},y:{grid:{color:col('--grid')},ticks:{color:col('--text2'),font:{size:10},callback:v=>v+'%'}}}}});
