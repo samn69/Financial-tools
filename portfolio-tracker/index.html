@@ -220,8 +220,11 @@ tbody td{padding:9px 10px;border-bottom:1px solid var(--border);}
 tbody tr:last-child td{border-bottom:none;}
 .num-col{text-align:right !important;white-space:nowrap;}
 .hist-row{cursor:pointer;}
-.month-row th{padding:18px 10px 6px;text-align:left;font-size:13px;font-weight:700;color:var(--text);border-bottom:1px solid var(--border);}
-tbody tr.month-row:first-child th{padding-top:6px;}
+.month-row th{padding:0;border-bottom:1px solid var(--border);}
+.month-fold{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:0 10px;border:none;background:none;color:var(--text);font:inherit;font-size:14px;font-weight:700;text-align:left;cursor:pointer;}
+.month-fold:focus-visible{outline:2px solid var(--blue);outline-offset:-2px;}
+.month-count{margin-left:auto;font-size:12px;font-weight:400;color:var(--text2);}
+.month-fold[aria-expanded="true"] .section-chev{transform:rotate(90deg);}
 .pos-td{color:var(--green);font-weight:600;}
 .neg-td{color:var(--red);font-weight:600;}
 .badge{display:inline-block;padding:3px 9px;border-radius:20px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;}
@@ -1844,17 +1847,29 @@ function deleteHistoryEntry(month,id,btn){
 }
 
 // ── HISTORY ───────────────────────────────────────────────────────────
+// Months fold open/shut from their heading; only the latest starts open. What the user opened or
+// shut stays that way until the app is closed.
+const histOpen={};
+function toggleHistMonth(m){
+  const head=document.querySelector(`#histBody .month-fold[data-month="${m}"]`);
+  const open=head.getAttribute('aria-expanded')!=='true';
+  histOpen[m]=open;
+  head.setAttribute('aria-expanded',String(open));
+  document.querySelectorAll(`#histBody .hist-row[data-month="${m}"]`).forEach(row=>{row.hidden=!open;});
+}
 function renderHistory(){
   const months=getMonths(); const data=getData();
   renderHistFilterOptions(document.getElementById('histFilterInput')?.value||'');
   // all stocks, grouped under a heading per month (#144); one stock has its own page (#197)
-  const cell=(m,id,v,label)=>`<tr class="hist-row" onclick="editHistoryEntry('${m}','${id}')"><td>${label}</td><td class="num-col"><span class="badge ${v.pct>=0?'badge-pos':'badge-neg'}">${fmtPct(v.pct)}</span></td></tr>`;
+  const latest=months.at(-1);
+  const cell=(m,id,v,label)=>`<tr class="hist-row" data-month="${m}" ${histOpen[m]??m===latest?'':'hidden'} onclick="editHistoryEntry('${m}','${id}')"><td>${label}</td><td class="num-col"><span class="badge ${v.pct>=0?'badge-pos':'badge-neg'}">${fmtPct(v.pct)}</span></td></tr>`;
   let rows='';
   months.slice().reverse().forEach(m=>{
     const d=data[m]; if(!d) return;
     const entries=Object.entries(d).filter(([,v])=>typeof v?.pct==='number').sort((a,b)=>b[1].pct-a[1].pct);
     if(!entries.length) return;
-    rows+=`<tr class="month-row"><th colspan="2" scope="colgroup">${monthLabel(m)}</th></tr>`;
+    const open=histOpen[m]??m===latest;
+    rows+=`<tr class="month-row"><th colspan="2" scope="colgroup"><button type="button" class="month-fold" data-month="${m}" aria-expanded="${open}" onclick="toggleHistMonth('${m}')"><span>${monthLabel(m)}</span><span class="month-count">${entries.length} stock${entries.length===1?'':'s'}</span><span class="section-chev" aria-hidden="true">›</span></button></th></tr>`;
     entries.forEach(([id,v])=>{const s=getStock(id);rows+=cell(m,id,v,`${s.emoji} ${escHtml(s.name)}`);});
   });
   document.getElementById('histBody').innerHTML=rows||'<tr><td colspan="2" style="text-align:center;padding:20px;color:var(--text2)">No data</td></tr>';
