@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T11:28:27.895Z",
+  "generatedAt": "2026-12-24T15:51:33.081Z",
   "currency": "EUR",
   "holdings": {
     "core_sp": {
@@ -529,8 +529,8 @@
     },
     "bitcoin": {
       "symbol": "BTC-EUR",
-      "price": 45118.81,
-      "priceAt": "2026-12-24T11:28:21.000Z",
+      "price": 46071.82,
+      "priceAt": "2026-12-24T15:51:21.000Z",
       "prevClose": 44034.9023,
       "weekClose": 41725.6719,
       "monthEnd": {
@@ -667,10 +667,10 @@
     },
     "lulu": {
       "symbol": "LULU",
-      "price": 89.3245,
-      "priceAt": "2026-12-23T21:00:01.000Z",
-      "prevClose": 85.6865,
-      "weekClose": 84.8039,
+      "price": 89.2354,
+      "priceAt": "2026-12-24T15:51:03.000Z",
+      "prevClose": 89.1995,
+      "weekClose": 86.5562,
       "monthEnd": {
         "2021-12": 345.6504,
         "2022-01": 299.2726,
@@ -736,10 +736,10 @@
     },
     "global_re": {
       "symbol": "TRET.AS",
-      "price": 44.117,
-      "priceAt": "2026-12-24T10:54:35.000Z",
+      "price": 43.891,
+      "priceAt": "2026-12-24T13:00:11.000Z",
       "dividends": {
-        "yield": 3.08,
+        "yield": 3.1,
         "count": 4,
         "last": "2026-12-02"
       },
@@ -813,7 +813,7 @@
       "price": 24.655,
       "priceAt": "2026-12-23T16:35:40.000Z",
       "dividends": {
-        "yield": 6.53,
+        "yield": 6.51,
         "count": 4,
         "last": "2026-11-06"
       },
