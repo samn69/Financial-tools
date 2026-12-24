@@ -426,6 +426,11 @@ body.sp-open{overflow:hidden;}
       </div>
       <div id="allocBody"></div>
     </div>
+    <div class="card" data-section="rates">
+      <div class="card-title">Rates &amp; Inflation</div>
+      <div class="sp-stats" id="ratesGrid"></div>
+      <p class="estimate-note" id="ratesNote"></p>
+    </div>
   </div>
 
   <!-- NEWS -->
@@ -1083,7 +1088,7 @@ function renderMonthSummary(months,data){
 const OVERVIEW_ORDER_KEY='pt_overview_order';
 const OVERVIEW_CLOSED_KEY='pt_overview_closed';
 // Year to date and Streaks became lines in Month in Review (#238); a saved order just drops them.
-const OVERVIEW_SECTIONS={chart:'Return over time',months:'Month in review',alloc:'Allocation'};
+const OVERVIEW_SECTIONS={chart:'Return over time',months:'Month in review',alloc:'Allocation',rates:'Rates & inflation'};
 const OVERVIEW_DEFAULT_ORDER=Object.keys(OVERVIEW_SECTIONS);
 function readStoredList(key){
   try{const v=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(v)?v:[];}catch(e){return [];}
@@ -1461,7 +1466,7 @@ function renderEstimate(){
   missing.textContent=est.missing.length?'No live price: '+est.missing.map(id=>getStock(id).name).join(', ')+'.':'';
 }
 document.addEventListener('visibilitychange',()=>{
-  if(document.visibilityState==='visible'&&Date.now()-pricesLoadedAt>PRICES_RELOAD_MS)loadPrices();
+  if(document.visibilityState==='visible'&&Date.now()-pricesLoadedAt>PRICES_RELOAD_MS){loadPrices();loadRates();}
 });
 
 // ── EARNINGS DATES (#203) ────────────────────────────────────────────
@@ -1681,6 +1686,25 @@ function renderNewsHoldings(){
   const mine=shown.filter(id=>!watched.has(id)).map(groupHtml).join(''), watching=shown.filter(id=>watched.has(id)).map(groupHtml).join('');
   holdingsEl.innerHTML=(mine||watching?mine+(watching?`<div class="news-section-title news-watch-title">👀 Watching</div>${watching}`:''):'')
     ||'<div class="news-empty">No portfolio news yet. Check back after the next scheduled update.</div>';
+}
+// ── RATES & INFLATION ────────────────────────────────────────────────
+// rates.json (written by the scheduled job from the Fed, ECB, BLS and Eurostat): the two interest
+// rates with the day each took effect, the two yearly inflation rates with their month, and the
+// figure before each. Up or down isn't good or bad here, so the arrows have no colour.
+async function loadRates(){
+  let r=null;
+  try{const res=await fetch('rates.json',{cache:'no-store'});r=res.ok?await res.json():null;}catch(e){}
+  const date=d=>new Date(d.length===10?d+'T12:00:00':d).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+  const tile=(label,x,when)=>{
+    if(!x)return spStat(label,'—','','No figure yet');
+    const now=parseFloat(x.value), was=parseFloat(x.prev), fmt=v=>escHtml(typeof v==='number'?v.toFixed(1):v)+'%';
+    const change=x.prev===undefined?'':now===was?`= same as ${x.prevMonth?monthLabel(x.prevMonth):'before'}`:`${now>was?'▲ up':'▼ down'} from ${fmt(x.prev)}`;
+    return spStat(label,fmt(x.value),'',[change,when(x)].filter(Boolean).join('<br>'));
+  };
+  const since=x=>x.since?`since ${date(x.since)}`:'', month=x=>`in ${monthLabel(x.month)}`;
+  document.getElementById('ratesGrid').innerHTML=tile('🇺🇸 US interest rate',r?.usRate,since)+tile('🇪🇺 Europe interest rate',r?.euRate,since)
+    +tile('🇺🇸 US inflation',r?.usCpi,month)+tile('🇪🇺 Europe inflation',r?.euCpi,month);
+  document.getElementById('ratesNote').textContent='Updates by itself. Inflation is how much prices rose in a year.'+(r?.checkedAt?` Last checked ${date(r.checkedAt)}.`:'');
 }
 // Pinned news (pinned.json) is written by hand; the scheduled update only fills in a waiting CPI figure.
 // Each item hides itself the day after its 'until' date.
@@ -3451,6 +3475,7 @@ initDriveBackup();
 loadPrices();
 loadNews();
 loadEvents();
+loadRates();
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
