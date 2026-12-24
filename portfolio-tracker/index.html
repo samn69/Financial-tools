@@ -827,7 +827,8 @@ function weightShares(month,data=getData(),weights=weightsFor(month)){
   return Object.fromEntries(Object.entries(v).map(([id,h])=>[id,h.value/total*100]));
 }
 // How the weighted portfolio grew from `from` to `to`, in %: month by month, each step the
-// value-weighted move of the holdings in both months, chained. A stock bought or sold in between
+// value-weighted move (moveBetween: by price, so buying more doesn't lower it) of the holdings
+// in both months, chained. A stock bought or sold in between
 // joins or leaves at that step. Each step starts from the split saved for its first month (or the
 // nearest one). null when no step has a holding in both of its months.
 function weightedChain(from,to,months=getMonths(),data=getData(),weights,only){
@@ -836,10 +837,13 @@ function weightedChain(from,to,months=getMonths(),data=getData(),weights,only){
   let growth=1,steps=0;
   for(let i=1;i<span.length;i++){
     const w=onlyWeights(weights||weightsFor(span[i-1]),only);
-    const a=weightedValues(span[i-1],data,w), b=weightedValues(span[i],data,w);
-    if(!a||!b)continue;
+    const a=weightedValues(span[i-1],data,w);
+    if(!a)continue;
     let x=0,y=0;
-    for(const id of Object.keys(b))if(a[id]){x+=a[id].value;y+=b[id].value;}
+    for(const id of Object.keys(a)){
+      const d=moveBetween(id,span[i-1],span[i],data);
+      if(d!==null){x+=a[id].value;y+=a[id].value*(1+d/100);}
+    }
     if(x>0){growth*=y/x;steps++;}
   }
   return steps?parseFloat(((growth-1)*100).toFixed(2)):null;
@@ -882,13 +886,7 @@ function computeMarketCompare(rangeMonths,data){
   const yours=[]; let growth=1;
   rangeMonths.forEach((m,i)=>{
     if(i===0){yours.push(0);return;}
-    const before=data[rangeMonths[i-1]]||{}, now=data[m]||{};
-    const moves=[];
-    for(const [id,v] of Object.entries(now)){
-      const a=before[id]?.pct, b=v?.pct;
-      if(typeof a!=='number'||typeof b!=='number'||1+a/100<=0.05)continue; // skip a near-total loss: the ratio would explode
-      moves.push((1+b/100)/(1+a/100)-1);
-    }
+    const moves=Object.keys(data[m]||{}).map(id=>moveBetween(id,rangeMonths[i-1],m,data)).filter(d=>d!==null).map(d=>d/100);
     if(moves.length)growth*=1+moves.reduce((x,y)=>x+y,0)/moves.length;
     yours.push(parseFloat(((growth-1)*100).toFixed(2)));
   });
@@ -965,7 +963,7 @@ function renderOverview(){
       :` · ${escHtml(cmp.name)} ${fmtPct(theirs)}${pts(diff,diff>=0?'ahead':'behind')}`);
     note.textContent=`The lines add up month-to-month moves from ${monthLabel(rangeMonths[0])}. `
       +(hasW?'My portfolio counts each stock by its share (Portfolio Weights). ':'Each of your stocks counts equally (the app keeps no amounts). ')
-      +`Dividends or buying more can make a stock's move differ a little from its price. ${cmp.name}: iShares Core MSCI World, in €.`;
+      +`Moves are by month-end price, so buying more doesn't change them. Dividends aren't counted. ${cmp.name}: iShares Core MSCI World, in €.`;
   }else if(hasW){
     const mine=latest?weightedPortfolioPct(latest,data):null, was=prev?weightedPortfolioPct(prev,data):null;
     const d=mine!==null&&was!==null?parseFloat((mine-was).toFixed(2)):null;
@@ -990,8 +988,8 @@ function renderOverview(){
 }
 // ── YEAR TO DATE (#188) ──────────────────────────────────────────────
 // Each stock held in the latest month: how its value changed since December of the year before
-// (or since its first month this year). The sheet's % is the return since purchase, so the change
-// between two months is (1+now)/(1+then)−1. Buying more in between shifts it a little.
+// (or since its first month this year). By price where there is one, else from the
+// return since purchase (moveBetween).
 function computeYtd(months,data){
   const latest=months.at(-1);
   if(!latest)return null;
@@ -1002,8 +1000,8 @@ function computeYtd(months,data){
     const base=typeof data[dec]?.[id]?.pct==='number'?dec
       :months.find(m=>m.startsWith(year)&&m<latest&&typeof data[m]?.[id]?.pct==='number');
     if(!base)continue;
-    const ytd=((1+v.pct/100)/(1+data[base][id].pct/100)-1)*100;
-    rows.push({id,base,ytd:parseFloat(ytd.toFixed(2))});
+    const ytd=monthMove(id,base,latest,data);
+    if(ytd!==null)rows.push({id,base,ytd});
   }
   rows.sort((a,b)=>b.ytd-a.ytd);
   const avg=rows.length?parseFloat((rows.reduce((t,r)=>t+r.ytd,0)/rows.length).toFixed(2)):null;
@@ -1022,13 +1020,17 @@ const STREAK_MIN=3;
 // stocks, offline) it comes from the return since purchase, (1+now)/(1+then)−1, never from
 // subtracting the two: that overstates the move of a stock with a big gain. null when the stock
 // has no value in one of the months.
-function monthMove(id,prev,month,data){
+function moveBetween(id,prev,month,data){
   const from=data[prev]?.[id]?.pct, to=data[month]?.[id]?.pct;
   if(typeof from!=='number'||typeof to!=='number')return null;
   const ends=pricesData?.holdings?.[id]?.monthEnd, a=ends?.[prev], b=ends?.[month];
-  if(a>0&&b>0)return parseFloat(((b/a-1)*100).toFixed(2));
+  if(a>0&&b>0)return (b/a-1)*100;
   if(1+from/100<=0.05)return null; // a near-total loss: the ratio would explode
-  return parseFloat((((1+to/100)/(1+from/100)-1)*100).toFixed(2));
+  return ((1+to/100)/(1+from/100)-1)*100;
+}
+function monthMove(id,prev,month,data){
+  const d=moveBetween(id,prev,month,data);
+  return d===null?null:parseFloat(d.toFixed(2));
 }
 const moveText=d=>`${d>=0?'▲':'▼'} ${Math.abs(d).toFixed(2)}%`;
 // How many months in a row, up to the latest month, the stock's return went the same way.
@@ -1199,7 +1201,7 @@ async function loadPrices(){
     pricesData=res.ok?await res.json():null;
   }catch(e){pricesData=null;}
   renderEstimate();
-  if(chartMode==='market')renderOverview(); // the market line needs prices.json
+  if(chartMode==='market'||chartRange==='12m')renderOverview(); // these lines come from prices.json
   renderMonthSoFar();
   // the monthly moves come from the month-end prices
   renderMonthSummary(getMonths(),getData());
@@ -2257,8 +2259,8 @@ function renderWatchPage(id,months,data){
 }
 // its % return month by month (moved here from History's one-stock view, #178)
 // Compare with (#225, #226): the market (MSCI World from prices.json) or another stock. Both
-// lines then show the % change since the first month they share: a stock's from its own return
-// since purchase, (1+now)/(1+then)-1, the market's from its month-end prices.
+// lines then show the % change since the first month they share: a stock's by moveBetween, the
+// market's from its month-end prices.
 let stockCompare='';
 function setStockCompare(v){stockCompare=v;if(stockPageId)renderStockPage();}
 function compareSeries(id,target,span,data){
@@ -2268,8 +2270,8 @@ function compareSeries(id,target,span,data){
   if(!base)return null;
   const from=span.slice(span.indexOf(base));
   const r=v=>v===null?null:parseFloat(v.toFixed(2));
-  const mine=from.map(m=>own(m)===null?null:r(((1+own(m)/100)/(1+own(base)/100)-1)*100));
-  const theirs=from.map(m=>other(m)===null?null:r(target==='market'?(other(m)/other(base)-1)*100:((1+other(m)/100)/(1+other(base)/100)-1)*100));
+  const mine=from.map(m=>own(m)===null?null:r(moveBetween(id,base,m,data)));
+  const theirs=from.map(m=>other(m)===null?null:r(target==='market'?(other(m)/other(base)-1)*100:moveBetween(target,base,m,data)));
   return {base,months:from,mine,theirs,name:target==='market'?(pricesData?.benchmark?.name||'the market'):getStock(target).name};
 }
 function renderStockCompareChoice(id,months,data){
@@ -2301,7 +2303,7 @@ function renderStockChart(points,months,data,id){
     const end=i=>{for(let k=i.length-1;k>=0;k--)if(i[k]!==null)return i[k];return null;};
     const a=end(cmp.mine), b=end(cmp.theirs);
     note.hidden=false;
-    note.innerHTML=`Since ${monthLabel(cmp.base)}: <b>${escHtml(getStock(id).name)}</b> <span class="${a>=0?'pos':'neg'}">${fmtPct(a)}</span> · ${escHtml(cmp.name)} <span class="${b>=0?'pos':'neg'}">${fmtPct(b)}</span>. Both lines start at 0 in ${monthLabel(cmp.base)}${stockCompare==='market'?'':'; buying more of a stock can shift its line a little'}.`;
+    note.innerHTML=`Since ${monthLabel(cmp.base)}: <b>${escHtml(getStock(id).name)}</b> <span class="${a>=0?'pos':'neg'}">${fmtPct(a)}</span> · ${escHtml(cmp.name)} <span class="${b>=0?'pos':'neg'}">${fmtPct(b)}</span>. Both lines start at 0 in ${monthLabel(cmp.base)}.`;
   }
   const lastI=vals.length-1;
   datasets=[{label:getStock(id).name,data:vals,borderColor:col('--blue'),backgroundColor:col('--blue-fill'),borderWidth:2.5,pointRadius:vals.map((_,i)=>i===lastI?5:2),pointBorderWidth:vals.map((_,i)=>i===lastI?2:0),pointBorderColor:col('--card'),pointBackgroundColor:col('--blue'),fill:!cmp,tension:0.3,spanGaps:true}];
@@ -2314,7 +2316,7 @@ function renderStockChart(points,months,data,id){
 
 // ── MONTH RECAP (#215) ───────────────────────────────────────────────
 // Pops up once when an import adds a new latest month; "📋 Month recap" under Month in Review
-// opens it again. Moves are points of return vs the month before, like the compare card.
+// opens it again. Moves are in % (monthMove).
 const RECAP_HIGH_MIN=3; // months before it, for "highest return yet"
 function computeRecap(months,data){
   const latest=months.at(-1), prev=months.at(-2);
@@ -2399,7 +2401,7 @@ function renderRecapButton(){
 
 // ── YEAR IN REVIEW (#221) ────────────────────────────────────────────
 // For a year whose December is in the data. The year's figures follow Year to Date: each
-// stock's (1 + Dec) / (1 + Dec of the year before) - 1, averaged; months and streaks use the
+// stock's move since December of the year before, averaged; months and streaks use the
 // monthly moves in % (monthMove).
 function latestReviewYear(){
   const months=getMonths();
