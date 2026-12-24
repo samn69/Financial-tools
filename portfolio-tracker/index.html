@@ -460,7 +460,7 @@ body.sp-open{overflow:hidden;}
     <div class="card" id="heatCard">
       <div class="card-title">Monthly Moves</div>
       <div class="heat-wrap" id="heatWrap"></div>
-      <p class="heat-detail" id="heatDetail">Tap a square to see the numbers. Green = the return went up that month, red = down.</p>
+      <p class="heat-detail" id="heatDetail">Tap a square to see the numbers. Green = it went up that month, red = down, in %.</p>
     </div>
     <div class="card">
       <div class="card-title">All Months</div>
@@ -591,7 +591,7 @@ body.sp-open{overflow:hidden;}
     <div class="card"><div class="card-title">In the News</div><div id="spNews"></div></div>
     <div class="card reason-card" id="spReason"></div>
     <div class="card" id="spNotesCard"><div class="card-title"><label for="spNotes">My Notes</label></div><textarea class="sp-notes" id="spNotes" maxlength="2000" placeholder="Anything else to remember…" oninput="onStockNotesInput()" onblur="flushStockNotes()"></textarea><div class="sp-notes-state" id="spNotesState"></div></div>
-    <div class="card"><div class="card-title">Month by Month</div><div id="spMonths"></div><p class="estimate-note">Tap a month to change or delete its value.</p></div>
+    <div class="card"><div class="card-title">Month by Month</div><div id="spMonths"></div><p class="estimate-note">The arrow is how much the stock moved that month. On the right is your return since purchase. Tap a month to change or delete its value.</p></div>
   </div>
 </div>
 <!-- RECAP PAGE (#240): the month recap and Year in Review, opened like a stock page -->
@@ -1008,13 +1008,27 @@ function computeYtd(months,data){
 // STREAK_MIN months in a row up to the latest month. A month without a value ends the streak;
 // an unchanged month ends it too.
 const STREAK_MIN=3;
+// How much a stock moved from one month to the next, in %: its price from month end to month end
+// (prices.json, in EUR), which buying more doesn't change. Without prices (sold long ago, own
+// stocks, offline) it comes from the return since purchase, (1+now)/(1+then)−1, never from
+// subtracting the two: that overstates the move of a stock with a big gain. null when the stock
+// has no value in one of the months.
+function monthMove(id,prev,month,data){
+  const from=data[prev]?.[id]?.pct, to=data[month]?.[id]?.pct;
+  if(typeof from!=='number'||typeof to!=='number')return null;
+  const ends=pricesData?.holdings?.[id]?.monthEnd, a=ends?.[prev], b=ends?.[month];
+  if(a>0&&b>0)return parseFloat(((b/a-1)*100).toFixed(2));
+  if(1+from/100<=0.05)return null; // a near-total loss: the ratio would explode
+  return parseFloat((((1+to/100)/(1+from/100)-1)*100).toFixed(2));
+}
+const moveText=d=>`${d>=0?'▲':'▼'} ${Math.abs(d).toFixed(2)}%`;
 // How many months in a row, up to the latest month, the stock's return went the same way.
 function stockStreak(id,months,data){
   let dir=0,len=0,start=null;
   for(let i=months.length-1;i>0;i--){
-    const to=data[months[i]]?.[id]?.pct, from=data[months[i-1]]?.[id]?.pct;
-    if(typeof to!=='number'||typeof from!=='number'||to===from)break;
-    const d=to>from?1:-1;
+    const move=monthMove(id,months[i-1],months[i],data);
+    if(!move)break;
+    const d=Math.sign(move);
     if(dir&&d!==dir)break;
     dir=d;len++;start=months[i];
   }
@@ -1055,10 +1069,9 @@ function renderMonthSummary(months,data){
   const r=computeRecap(months,data);
   el.hidden=!r;
   if(!r)return;
-  const pts=d=>`${d>=0?'▲':'▼'} ${Math.abs(d).toFixed(2)}`;
   const name=id=>{const s=getStock(id);return `${s.emoji} ${escHtml(s.name)}`;};
   el.innerHTML=`<span class="month-sum-lbl">${monthLabel(r.latest)} vs ${monthLabel(r.prev)}:</span> <span class="pos">${r.up} up</span> · <span class="neg">${r.down} down</span>${r.flat?` · ${r.flat} unchanged`:''}`
-    +(r.best||r.worst?'<br>':'')+[r.best?`best <span class="nowrap">${name(r.best.id)} <span class="pos">${pts(r.best.d)}</span></span>`:'',r.worst?`worst <span class="nowrap">${name(r.worst.id)} <span class="neg">${pts(r.worst.d)}</span></span>`:''].filter(Boolean).join(' · ')
+    +(r.best||r.worst?'<br>':'')+[r.best?`best <span class="nowrap">${name(r.best.id)} <span class="pos">${moveText(r.best.d)}</span></span>`:'',r.worst?`worst <span class="nowrap">${name(r.worst.id)} <span class="neg">${moveText(r.worst.d)}</span></span>`:''].filter(Boolean).join(' · ')
     +yearSoFarLine(months,data)+streakLine(months,data)
     +'<span class="month-sum-more">📋 Full recap ›</span>';
   el.setAttribute('aria-label',`${monthLabel(r.latest)}: ${r.up} up, ${r.down} down. Open the full recap`);
@@ -1178,6 +1191,13 @@ async function loadPrices(){
   }catch(e){pricesData=null;}
   renderEstimate();
   if(chartMode==='market')renderOverview(); // the market line needs prices.json
+  // the monthly moves come from the month-end prices
+  renderMonthSummary(getMonths(),getData());
+  if(document.getElementById('tab-history').classList.contains('active')){
+    const wrap=document.getElementById('heatWrap'), at=wrap.scrollLeft;
+    renderHeatmap(getMonths(),getData()); wrap.scrollLeft=at;
+  }
+  if(stockPageId)renderStockPage();
   renderNewsToday(); // the summary line on News needs only prices
   if(newsPayload)renderNewsHoldings(); // moves per stock on the News tab
 }
@@ -1815,13 +1835,13 @@ function heatMoves(months,data){
     const i=months.indexOf(m), prev=months[i-1];
     const to=data[m]?.[id]?.pct, from=prev?data[prev]?.[id]?.pct:undefined;
     if(typeof to!=='number'||typeof from!=='number')return {m,prev,to:typeof to==='number'?to:null,move:null};
-    return {m,prev,from,to,move:parseFloat((to-from).toFixed(2))};
+    return {m,prev,from,to,move:monthMove(id,prev,m,data)};
   })}));
   return {span,rows};
 }
 function heatColour(move){
   if(move===null)return '';
-  const strength=Math.round(12+Math.min(Math.abs(move)/10,1)*48); // 12%…60% of the colour, full at ±10 pts
+  const strength=Math.round(12+Math.min(Math.abs(move)/10,1)*48); // 12%…60% of the colour, full at ±10%
   return `background:color-mix(in srgb, var(${move>=0?'--green':'--red'}) ${strength}%, var(--card2))`;
 }
 var heatSel=null;
@@ -1834,7 +1854,7 @@ function renderHeatmap(months,data){
   const head=`<tr><th class="heat-stock" scope="col"><span class="sr-only">Stock</span></th>${span.map(m=>{const [y,mo]=m.split('-');return `<th scope="col" title="${monthLabel(m)}">${monthLabel(m).slice(0,3)}${mo==='01'||m===span[0]?`<br>${y.slice(2)}`:'<br>&nbsp;'}</th>`;}).join('')}</tr>`;
   const body=rows.map(r=>{const s=getStock(r.id);return `<tr><th class="heat-stock" scope="row" title="${escHtml(s.name)}"><button type="button" class="heat-name" onclick="openStock('${r.id}')">${s.emoji} ${escHtml(s.name)}</button></th>${r.cells.map(c=>{
     const label=c.move===null?'':(c.move>0?'+':c.move<0?'−':'')+(Math.abs(c.move)>=10?Math.round(Math.abs(c.move)):Math.abs(c.move).toFixed(1));
-    const aria=c.move===null?`${s.name} ${monthLabel(c.m)}: no move`:`${s.name} ${monthLabel(c.m)}: ${fmtPct(c.move).replace('%','')} points`;
+    const aria=c.move===null?`${s.name} ${monthLabel(c.m)}: no move`:`${s.name} ${monthLabel(c.m)}: ${fmtPct(c.move)}`;
     return `<td><button type="button" class="heat-cell" data-id="${r.id}" data-m="${c.m}" style="${heatColour(c.move)}" ${c.move===null?'disabled':''} aria-label="${escHtml(aria)}" onclick="selectHeatCell('${r.id}','${c.m}')">${label}</button></td>`;}).join('')}</tr>`;}).join('');
   wrap.innerHTML=`<table class="heat"><thead>${head}</thead><tbody>${body}</tbody></table>`;
   wrap.scrollLeft=wrap.scrollWidth; // newest month in view
@@ -1849,9 +1869,9 @@ function showHeatDetail(rows){
   document.querySelectorAll('#heatWrap .heat-cell').forEach(b=>b.classList.toggle('sel',!!heatSel&&b.dataset.id===heatSel.id&&b.dataset.m===heatSel.m));
   const el=document.getElementById('heatDetail');
   const c=heatSel&&rows.find(r=>r.id===heatSel.id)?.cells.find(c=>c.m===heatSel.m);
-  if(!c){el.textContent='Tap a square to see the numbers. Green = the return went up that month, red = down.';return;}
+  if(!c){el.textContent='Tap a square to see the numbers. Green = it went up that month, red = down, in %.';return;}
   const s=getStock(heatSel.id);
-  el.innerHTML=`<b>${s.emoji} ${escHtml(s.name)} · ${monthLabel(c.m)}</b>: <span class="${c.move>=0?'pos':'neg'}">${c.move>=0?'▲':'▼'} ${Math.abs(c.move).toFixed(2)} pts</span> (${fmtPct(c.from)} → ${fmtPct(c.to)})`;
+  el.innerHTML=`<b>${s.emoji} ${escHtml(s.name)} · ${monthLabel(c.m)}</b>: <span class="${c.move>=0?'pos':'neg'}">${moveText(c.move)}</span><br>Your return since purchase: ${fmtPct(c.from)} → ${fmtPct(c.to)}`;
 }
 function renderHistFilterOptions(query){
   const months=getMonths(); const data=getData();
@@ -1921,12 +1941,12 @@ function closeStock(){
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&stockPageId&&!document.querySelector('.pt-modal-overlay')){closeStock();escapeHandled=e;} // handled: the recap under it stays
 });
-// Its month-to-month moves, in points of return (like the heatmap and streaks).
+// Its month-to-month moves, in % (like the heatmap and streaks).
 function stockMoves(id,months,data){
   const moves=[];
   for(let i=1;i<months.length;i++){
-    const to=data[months[i]]?.[id]?.pct, from=data[months[i-1]]?.[id]?.pct;
-    if(typeof to==='number'&&typeof from==='number')moves.push({m:months[i],d:parseFloat((to-from).toFixed(2))});
+    const d=monthMove(id,months[i-1],months[i],data);
+    if(d!==null)moves.push({m:months[i],d});
   }
   return moves;
 }
@@ -2118,14 +2138,13 @@ function renderStockPage(){
   const peak=points.length?points.reduce((a,b)=>b.pct>a.pct?b:a):null;
   const streak=st.kind==='held'?stockStreak(id,months,data):{len:0};
   const ytd=computeYtd(months,data)?.rows.find(r=>r.id===id);
-  const pts=v=>`${v>=0?'▲':'▼'} ${Math.abs(v).toFixed(2)} pts`;
   document.getElementById('spStats').innerHTML=[
-    spStat('Best month',best?pts(best.d):'—',best?(best.d>=0?'pos':'neg'):'',best?monthLabel(best.m):''),
-    spStat('Worst month',worst?pts(worst.d):'—',worst?(worst.d>=0?'pos':'neg'):'',worst?monthLabel(worst.m):''),
+    spStat('Best month',best?moveText(best.d):'—',best?(best.d>=0?'pos':'neg'):'',best?monthLabel(best.m):''),
+    spStat('Worst month',worst?moveText(worst.d):'—',worst?(worst.d>=0?'pos':'neg'):'',worst?monthLabel(worst.m):''),
     spStat('Streak',streak.len?`${streak.dir>0?'⬆':'⬇'} ${streak.len} month${streak.len>1?'s':''}`:'—',streak.len?(streak.dir>0?'pos':'neg'):'',streak.len?`since ${monthLabel(streak.start)}`:''),
     spStat('This year',ytd?fmtPct(ytd.ytd):'—',ytd?(ytd.ytd>=0?'pos':'neg'):'',ytd?(ytd.base.endsWith('-12')?`since Dec ${ytd.base.slice(0,4)}`:`since ${monthLabel(ytd.base)}`):''),
     spStat('Up months',moves.length?`${moves.filter(x=>x.d>0).length} of ${moves.length}`:'—','',moves.length?'months it went up':''),
-    spStat('Typical swing',swing?`± ${swing.avg.toFixed(2)} pts`:'—','',swing?.word||''),
+    spStat('Typical swing',swing?`± ${swing.avg.toFixed(2)}%`:'—','',swing?.word||''),
     spStat('Highest return',peak?fmtPct(peak.pct):'—',peak?(peak.pct>=0?'pos':'neg'):'',peak?fromBestText(peak,last,st.kind==='sold'):''),
     spStat('Tracked',`${points.length} month${points.length===1?'':'s'}`,'',points.length?`since ${monthLabel(points[0].m)}`:''),
   ].join('');
@@ -2137,8 +2156,8 @@ function renderStockPage(){
     +`<button type="button" class="form-btn sp-more" onclick="closeStock();openStockNews('${id}')">📰 Open in News</button>`;
   // month by month, newest first; tap to edit
   document.getElementById('spMonths').innerHTML=points.length?points.slice().reverse().map((pt,i,arr)=>{
-    const prev=arr[i+1], d=prev?parseFloat((pt.pct-prev.pct).toFixed(2)):null;
-    return `<button type="button" class="perf-row perf-link" onclick="editHistoryEntry('${pt.m}','${id}')" aria-label="${monthLabel(pt.m)} ${fmtPct(pt.pct)}, edit"><span>${monthLabel(pt.m)}${d===null?'':`<span class="perf-sub">${d>=0?'▲':'▼'} ${Math.abs(d).toFixed(2)} pts vs ${monthLabel(prev.m)}</span>`}</span><span class="${pt.pct>=0?'pos':'neg'}">${fmtPct(pt.pct)}</span></button>`;
+    const prev=arr[i+1], d=prev?monthMove(id,prev.m,pt.m,data):null;
+    return `<button type="button" class="perf-row perf-link" onclick="editHistoryEntry('${pt.m}','${id}')" aria-label="${monthLabel(pt.m)} ${fmtPct(pt.pct)}, edit"><span>${monthLabel(pt.m)}${d===null?'':`<span class="perf-sub">${moveText(d)} ${months.indexOf(pt.m)-months.indexOf(prev.m)===1?'that month':`since ${monthLabel(prev.m)}`}</span>`}</span><span class="${pt.pct>=0?'pos':'neg'}">${fmtPct(pt.pct)}</span></button>`;
   }).join(''):'<div class="perf-empty">No values yet.</div>';
   renderStockNotes(id);
   renderReason(id);
@@ -2260,9 +2279,9 @@ function computeRecap(months,data){
   const latest=months.at(-1), prev=months.at(-2);
   if(!latest||!prev)return null;
   const moves=[];
-  for(const [id,v] of Object.entries(data[latest]||{})){
-    const was=data[prev]?.[id]?.pct;
-    if(typeof v?.pct==='number'&&typeof was==='number')moves.push({id,d:parseFloat((v.pct-was).toFixed(2))});
+  for(const id of Object.keys(data[latest]||{})){
+    const d=monthMove(id,prev,latest,data);
+    if(d!==null)moves.push({id,d});
   }
   moves.sort((a,b)=>b.d-a.d);
   const highs=Object.entries(data[latest]||{}).filter(([id,v])=>{
@@ -2283,13 +2302,14 @@ function showMonthRecap(){
   const r=computeRecap(getMonths(),getData());
   if(!r)return;
   const pts=d=>`<span class="${d>=0?'pos':'neg'}">${d>=0?'▲':'▼'} ${Math.abs(d).toFixed(2)} pts</span>`;
+  const move=d=>`<span class="${d>=0?'pos':'neg'}">${moveText(d)}</span>`;
   openRecapPage(`    <h2 class="sp-name" id="recapTitle">📋 ${monthLabel(r.latest)} Recap</h2>
     <div class="recap-avg ${r.avg>=0?'pos':'neg'}">${fmtPct(r.avg)}</div>
     <div class="recap-sub">Average return${r.avgChange===null?'':` · ${pts(r.avgChange)} vs ${monthLabel(r.prev)}`}</div>
     ${(()=>{const m=weightedChain(r.prev,r.latest);if(m===null)return '';const all=weightedPortfolioPct(r.latest);return portfolioRow(m,`Its move over ${monthLabel(r.latest)}${all===null?'':` · ${fmtPct(all)} since purchase`}`);})()}
     <div class="recap-count"><div><b class="pos">${r.up}</b>went up</div><div><b class="neg">${r.down}</b>went down</div>${r.flat?`<div><b>${r.flat}</b>unchanged</div>`:''}</div>
-    ${r.best?`<div class="recap-lbl">Best</div>${recapRow(r.best.id,pts(r.best.d))}`:''}
-    ${r.worst?`<div class="recap-lbl">Worst</div>${recapRow(r.worst.id,pts(r.worst.d))}`:''}
+    ${r.best?`<div class="recap-lbl">Best</div>${recapRow(r.best.id,move(r.best.d))}`:''}
+    ${r.worst?`<div class="recap-lbl">Worst</div>${recapRow(r.worst.id,move(r.worst.d))}`:''}
     ${yearSoFarRecap()}
     ${r.streaks.length?`<div class="recap-lbl">On a streak</div>${r.streaks.map(st=>recapRow(st.id,`<span class="${st.dir>0?'pos':'neg'}">${st.dir>0?'⬆':'⬇'} ${st.len} months</span>`)).join('')}`:''}
     ${r.highs.length?`<div class="recap-lbl">Highest return yet</div>${r.highs.map(id=>recapRow(id,`<span class="pos">${fmtPct(getData()[r.latest][id].pct)}</span>`)).join('')}`:''}
@@ -2333,7 +2353,7 @@ function renderRecapButton(){
 // ── YEAR IN REVIEW (#221) ────────────────────────────────────────────
 // For a year whose December is in the data. The year's figures follow Year to Date: each
 // stock's (1 + Dec) / (1 + Dec of the year before) - 1, averaged; months and streaks use the
-// points-of-return moves of the compare card.
+// monthly moves in % (monthMove).
 function latestReviewYear(){
   const months=getMonths();
   const decs=months.filter(m=>m.endsWith('-12')&&months.some(o=>o<m&&o>=`${+m.slice(0,4)-1}-12`));
@@ -2348,8 +2368,8 @@ function computeYearReview(year,months,data){
   const bench=pricesData?.benchmark?.monthEnd||{};
   const bBase=bench[`${+year-1}-12`]?`${+year-1}-12`:inYear.find(m=>bench[m]);
   const market=bBase&&bench[`${year}-12`]&&bBase!==`${year}-12`?parseFloat(((bench[`${year}-12`]/bench[bBase]-1)*100).toFixed(2)):null;
-  // months: how the average moved
-  const avgMoves=inYear.map(m=>{const i=upTo.indexOf(m);if(!i)return null;const a=monthBlendedPct(m),b=monthBlendedPct(upTo[i-1]);return a===null||b===null?null:{m,d:parseFloat((a-b).toFixed(2))};}).filter(Boolean);
+  // months: the average of the stocks' own moves
+  const avgMoves=inYear.map(m=>{const i=upTo.indexOf(m);if(!i)return null;const ds=Object.keys(data[m]||{}).map(id=>monthMove(id,upTo[i-1],m,data)).filter(d=>d!==null);return ds.length?{m,d:parseFloat((ds.reduce((a,b)=>a+b,0)/ds.length).toFixed(2))}:null;}).filter(Boolean);
   const best=avgMoves.length?avgMoves.reduce((a,b)=>b.d>a.d?b:a):null, worst=avgMoves.length?avgMoves.reduce((a,b)=>b.d<a.d?b:a):null;
   // the longest run of same-way moves inside the year, over all stocks
   let streak=null;
@@ -2366,7 +2386,7 @@ function computeYearReview(year,months,data){
 function showYearReview(year=latestReviewYear()){
   const r=year&&computeYearReview(year,getMonths(),getData());
   if(!r)return;
-  const pts=d=>`<span class="${d>=0?'pos':'neg'}">${d>=0?'▲':'▼'} ${Math.abs(d).toFixed(2)} pts</span>`;
+  const move=d=>`<span class="${d>=0?'pos':'neg'}">${moveText(d)}</span>`;
   const pct=v=>`<span class="${v>=0?'pos':'neg'}">${fmtPct(v)}</span>`;
   const rows=r.ytd.rows, top=rows[0], bottom=rows.length>1?rows.at(-1):null;
   const diff=r.market===null||r.ytd.avg===null?null:parseFloat((r.ytd.avg-r.market).toFixed(2));
@@ -2383,8 +2403,8 @@ function showYearReview(year=latestReviewYear()){
     <div class="recap-count"><div><b class="pos">${r.up}</b>month${r.up===1?'':'s'} up</div><div><b class="neg">${r.down}</b>month${r.down===1?'':'s'} down</div>${r.total-r.up-r.down?`<div><b>${r.total-r.up-r.down}</b>unchanged</div>`:''}</div>
     ${top?`<div class="recap-lbl">Best stock of the year</div>${recapRow(top.id,pct(top.ytd))}`:''}
     ${bottom?`<div class="recap-lbl">Worst stock of the year</div>${recapRow(bottom.id,pct(bottom.ytd))}`:''}
-    ${r.best?`<div class="recap-lbl">Best month</div><div class="perf-row"><span>${monthLabel(r.best.m)}</span>${pts(r.best.d)}</div>`:''}
-    ${r.worst&&r.worst.m!==r.best?.m?`<div class="recap-lbl">${r.worst.d<0?'Worst':'Weakest'} month</div><div class="perf-row"><span>${monthLabel(r.worst.m)}</span>${pts(r.worst.d)}</div>`:''}
+    ${r.best?`<div class="recap-lbl">Best month</div><div class="perf-row"><span>${monthLabel(r.best.m)}</span>${move(r.best.d)}</div>`:''}
+    ${r.worst&&r.worst.m!==r.best?.m?`<div class="recap-lbl">${r.worst.d<0?'Worst':'Weakest'} month</div><div class="perf-row"><span>${monthLabel(r.worst.m)}</span>${move(r.worst.d)}</div>`:''}
     ${r.streak?`<div class="recap-lbl">Longest streak</div>${recapRow(r.streak.id,`<span class="${r.streak.dir>0?'pos':'neg'}">${r.streak.dir>0?'⬆':'⬇'} ${r.streak.len} months</span>`)}`:''}
     ${getMonths().at(-1)===`${r.year}-12`?`<button type="button" class="form-btn recap-open" onclick="showMonthRecap()">📋 December recap</button>`:''}
   `);
