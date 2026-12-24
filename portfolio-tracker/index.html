@@ -103,6 +103,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .news-item:hover .news-title{color:var(--blue);}
 .news-title{font-size:13px;line-height:1.4;}
 .news-meta{font-size:11px;color:var(--text2);margin-top:3px;}
+.news-more{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0;border:none;background:none;color:var(--blue);font:inherit;font-size:13px;font-weight:600;cursor:pointer;}
 .news-filter{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 12px;padding:0 16px 2px;}
 .news-filter::-webkit-scrollbar{display:none;}
 .news-chip{flex:0 0 auto;display:flex;align-items:center;gap:5px;min-height:34px;padding:6px 12px;border:1px solid var(--border);border-radius:17px;background:var(--card2);color:var(--text);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap;}
@@ -1634,6 +1635,12 @@ function newsItemHtml(item){
     <div class="news-meta">${escHtml(item.source||'')}${item.pubDate?' · '+newsTimeAgo(item.pubDate):''}</div>
   </a>`;
 }
+const newsOpen=new Set(); // stocks whose headlines are all shown, until the app is closed
+function toggleNewsMore(id){
+  if(!newsOpen.delete(id))newsOpen.add(id);
+  renderNewsHoldings();
+  document.querySelector(`.news-more[data-id="${id}"]`)?.focus({preventScroll:true});
+}
 function setNewsFilter(id){newsFilter=id;renderNewsHoldings();}
 // From a stock on Overview or History: News, Portfolio view, filtered to that stock (#176)
 function openStockNews(id){
@@ -1699,10 +1706,18 @@ function renderNewsHoldings(){
   }
   const shown=newsFilter==='all'?ids:[newsFilter];
   const watched=new Set(shown.filter(id=>isWatching(id)));
+  // in the full list each stock shows its newest headline, the rest behind "Show more"
+  const groupItems=id=>{
+    const items=holdings[id];
+    if(newsFilter!=='all'||items.length<2)return items.map(newsItemHtml).join('');
+    const open=newsOpen.has(id), rest=items.slice(1), n=rest.length;
+    return newsItemHtml(items[0])+(open?rest.map(newsItemHtml).join(''):'')
+      +`<button type="button" class="news-more" data-id="${id}" aria-expanded="${open}" aria-label="${open?'Show less':`Show ${n} more`} about ${escHtml(getStock(id).name)}" onclick="toggleNewsMore('${id}')">${open?'Show less':`Show ${n} more`}${!open&&rest.some(isNewsNew)?'<span class="news-chip-dot"></span>':''}</button>`;
+  };
   const groupHtml=id=>{
     const s=getStock(id), mv=dayMove(id);
     const move=mv?`<span class="news-move ${mv.move>=0?'pos':'neg'}">${fmtPct(mv.move)} <span class="news-move-when">${mv.when}</span></span>`:'';
-    return `<div class="news-group"><div class="news-group-hdr"><button type="button" class="news-stock-link" onclick="openStock('${id}')">${s.emoji} ${escHtml(s.name)} ›</button>${move}</div>${holdings[id].map(newsItemHtml).join('')}</div>`;
+    return `<div class="news-group"><div class="news-group-hdr"><button type="button" class="news-stock-link" onclick="openStock('${id}')">${s.emoji} ${escHtml(s.name)} ›</button>${move}</div>${groupItems(id)}</div>`;
   };
   // watch-list stocks under their own heading, after what you own (#233)
   const mine=shown.filter(id=>!watched.has(id)).map(groupHtml).join(''), watching=shown.filter(id=>watched.has(id)).map(groupHtml).join('');
