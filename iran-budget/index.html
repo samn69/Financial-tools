@@ -70,7 +70,9 @@
     .balance-unit{font-size:12px;color:var(--text2);margin-top:2px;}
     /* swipe a row left to reveal Edit / Delete; tapping a row opens Edit */
     .swipe-row{position:relative;overflow:hidden;margin:0 -16px;border-bottom:0.5px solid var(--border);}
-    .swipe-row:last-child{border-bottom:none;}
+    .swipe-row:last-child,.swipe-row:has(+ .day-head){border-bottom:none;}
+    .day-head{padding:14px 0 6px;font-size:13px;font-weight:700;color:var(--text2);border-bottom:0.5px solid var(--border);}
+    .day-head:first-child{padding-top:0;}
     .tx-item{position:relative;z-index:1;display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--card);touch-action:pan-y;transition:transform 0.2s ease-out;}
     .swipe-row.dragging .tx-item{transition:none;user-select:none;-webkit-user-select:none;}
     .swipe-actions{position:absolute;top:0;right:0;bottom:0;display:flex;direction:ltr;}
@@ -84,7 +86,6 @@
     .tx-icon.sell_dollar{background:var(--gold-soft);color:var(--gold);}.tx-icon.bank_toman{background:var(--purple-soft);color:var(--purple);}.tx-icon.bank_dollar{background:var(--cyan-soft);color:var(--cyan);}
     .tx-info{flex:1;min-width:0;}
     .tx-cat{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-    .tx-date{font-size:11px;color:var(--text2);margin-top:2px;}
     .tx-note{font-size:11px;color:var(--text2);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
     .tx-amount{text-align:left;flex-shrink:0;}
     .tx-amount .amt{font-size:14px;font-weight:700;}
@@ -96,9 +97,17 @@
     .edit-btns .modal-btn.delete{background:none;border:1.5px solid var(--red);color:var(--red);}
 
     /* TYPE BUTTONS — clear active state */
-    .type-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px;}
+    /* compact, so Save is visible without scrolling: three types, then the two bank ones */
+    #tab-add .card{padding:14px 16px;}
+    #tab-add .inp-group{margin-bottom:9px;}
+    #tab-add .inp-lbl{margin-bottom:3px;font-size:12px;}
+    #tab-add .inp{padding-top:9px;padding-bottom:9px;}
+    #tab-add .inp-hint:empty,#tab-add .inp-words:empty{display:none;}
+    #tab-add .note-suggest{margin-top:5px;}
+    .type-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:12px;}
+    .type-grid .type-btn{grid-column:span 2;padding:9px 2px;border-radius:11px;font-size:12px;}
+    #btn-bank_toman,#btn-bank_dollar{grid-column:span 3;}
     .type-btn{padding:12px 8px;border-radius:14px;border:2px solid var(--border);background:var(--bg);font-size:13px;font-weight:600;cursor:pointer;font-family:'Vazirmatn',sans-serif;text-align:center;color:var(--text2);transition:all 0.15s;position:relative;}
-    .type-btn.full{grid-column:1/-1;}
     /* ACTIVE STATES — strong colors, no ambiguity */
     .type-btn.active-expense{border-color:var(--red-fill);background:var(--red-fill);color:#fff;box-shadow:0 4px 12px rgba(192,57,43,0.35);}
     .type-btn.active-buy{border-color:var(--blue-fill);background:var(--blue-fill);color:#fff;box-shadow:0 4px 12px rgba(29,111,165,0.35);}
@@ -144,7 +153,21 @@
     .export-btn{width:100%;padding:14px;border-radius:12px;border:none;background:var(--green-fill);color:white;font-size:15px;font-weight:700;cursor:pointer;font-family:'Vazirmatn',sans-serif;margin-bottom:10px;display:flex;align-items:center;justify-content:center;gap:8px;}
     .export-btn:active{opacity:0.85;}
     .danger-btn{background:none;border:1.5px solid var(--red);color:var(--red);}
+    /* settings sections, folded until tapped */
+    .fold{padding:0 16px;}
+    .fold summary{display:flex;align-items:center;gap:10px;padding:16px 0;font-size:15px;font-weight:600;cursor:pointer;list-style:none;}
+    .fold summary::-webkit-details-marker{display:none;}
+    .fold-go{margin-right:auto;color:var(--text2);transition:transform 0.15s;}
+    .fold[open] .fold-go{transform:rotate(-90deg);}
+    .fold[open]{padding-bottom:16px;}
     /* REPORT */
+    .rep-mode{display:flex;background:var(--fill);border-radius:12px;padding:4px;margin-bottom:12px;}
+    .rep-mode button{flex:1;padding:9px;border:0;border-radius:9px;background:none;color:var(--text2);font-family:'Vazirmatn',sans-serif;font-size:14px;font-weight:700;cursor:pointer;}
+    .rep-mode button.on{background:var(--card);color:var(--text);}
+    .rep-cmp{padding:11px 16px;font-size:13px;color:var(--text2);}
+    .rep-cmp:empty{display:none;}
+    .cmp-up{color:var(--red);font-weight:700;}.cmp-down{color:var(--green);font-weight:700;}
+    .cat-cmp{margin-top:5px;font-size:11px;color:var(--text2);}
     .month-nav{display:flex;align-items:center;justify-content:space-between;background:var(--card);border-radius:16px;padding:8px;margin-bottom:12px;box-shadow:var(--shadow);}
     .month-nav button{width:40px;height:40px;border-radius:12px;border:none;background:var(--bg);cursor:pointer;color:var(--text);display:flex;align-items:center;justify-content:center;}
     .month-nav button:disabled{opacity:0.3;cursor:default;}
@@ -218,7 +241,7 @@
     <div class="hero">
       <div class="bal-row"><div class="hero-lbl">موجودی تومان</div><div class="bal-amt"><div class="balance-val grn" id="balToman" dir="ltr">---</div><div class="hero-unit">تومان</div></div></div>
       <div class="bal-row"><div class="hero-lbl">موجودی دلار</div><div class="bal-amt"><div class="balance-val blue" id="balDollar" dir="ltr">---</div><div class="hero-unit">دلار</div></div></div>
-      <div class="hero-month" id="heroMonth" onclick="switchTab('report')"></div>
+      <div class="hero-month" id="heroMonth" onclick="openThisMonth()"></div>
     </div>
     <div class="search-row">
       <input class="inp" type="search" id="histSearch" placeholder="🔍 جستجو" oninput="renderHistory()" autocomplete="off">
@@ -239,13 +262,12 @@
   <div class="tab" id="tab-add">
     <div class="card">
       <div class="edit-banner" id="editBanner">✏️ در حال ویرایش تراکنش</div>
-      <div class="card-title">نوع تراکنش</div>
       <div class="type-grid">
         <button class="type-btn active-expense" onclick="setTxType('expense',this)" id="btn-expense"><span class="ico" data-icon="expense"></span> هزینه</button>
         <button class="type-btn" onclick="setTxType('buy_dollar',this)" id="btn-buy_dollar"><span class="ico" data-icon="buy_dollar"></span> خرید دلار</button>
         <button class="type-btn" onclick="setTxType('sell_dollar',this)" id="btn-sell_dollar"><span class="ico" data-icon="sell_dollar"></span> فروش دلار</button>
         <button class="type-btn" onclick="setTxType('bank_toman',this)" id="btn-bank_toman"><span class="ico" data-icon="bank_toman"></span> سود بانک ریال</button>
-        <button class="type-btn full" onclick="setTxType('bank_dollar',this)" id="btn-bank_dollar"><span class="ico" data-icon="bank_dollar"></span> سود بانک دلار</button>
+        <button class="type-btn" onclick="setTxType('bank_dollar',this)" id="btn-bank_dollar"><span class="ico" data-icon="bank_dollar"></span> سود بانک دلار</button>
       </div>
       <div id="tomanFields">
         <div class="inp-group">
@@ -302,29 +324,34 @@
   </div>
   <!-- REPORT -->
   <div class="tab" id="tab-report">
+    <div class="rep-mode" role="group" aria-label="بازه گزارش">
+      <button type="button" id="repModeMonth" onclick="setReportMode('month')">ماه</button>
+      <button type="button" id="repModeYear" onclick="setReportMode('year')">سال</button>
+    </div>
     <div class="month-nav">
-      <button id="repNext" onclick="stepReport(1)" aria-label="ماه بعد"><span class="ico" data-icon="chevRight"></span></button>
+      <button id="repNext" onclick="stepReport(1)" aria-label="بعدی"><span class="ico" data-icon="chevRight"></span></button>
       <div><div class="m-label" id="repMonth"></div><div class="m-sub" id="repCount"></div></div>
-      <button id="repPrev" onclick="stepReport(-1)" aria-label="ماه قبل"><span class="ico" data-icon="chevLeft"></span></button>
+      <button id="repPrev" onclick="stepReport(-1)" aria-label="قبلی"><span class="ico" data-icon="chevLeft"></span></button>
     </div>
     <div class="balance-grid">
       <div class="balance-card"><div class="balance-lbl">هزینه‌ها</div><div class="balance-val red" id="repSpent"></div><div class="balance-unit">تومان</div></div>
       <div class="balance-card"><div class="balance-lbl">سود بانک ریال</div><div class="balance-val grn" id="repIncome"></div><div class="balance-unit">تومان</div></div>
     </div>
+    <div class="card rep-cmp" id="repCompare"></div>
     <div class="card" id="repDollarCard"><div class="card-title">دلار</div><div id="repDollar"></div></div>
     <div class="card"><div class="card-title">هزینه به تفکیک دسته‌بندی · برای دیدن تراکنش‌ها بزنید</div><div id="repCats"></div></div>
-    <div class="card"><div class="card-title">هزینه‌های ۱۲ ماه (تومان)</div><div class="chart-wrap" id="repChart"></div><div class="chart-cap" id="repChartCap"></div></div>
+    <div class="card"><div class="card-title" id="repChartTitle">هزینه‌های ۱۲ ماه (تومان)</div><div class="chart-wrap" id="repChart"></div><div class="chart-cap" id="repChartCap"></div></div>
   </div>
   <!-- SETTINGS -->
   <div class="tab" id="tab-settings">
-    <div class="card">
-      <div class="card-title">حساب کاربری</div>
+    <details class="card fold">
+      <summary><span aria-hidden="true">👤</span>حساب کاربری<span class="ico fold-go" data-icon="chevLeft"></span></summary>
       <div class="account-email" id="accountEmail"></div>
       <div class="account-role" id="accountRole"></div>
       <button class="export-btn danger-btn" onclick="signOut()">خروج از حساب</button>
-    </div>
-    <div class="card editor-only">
-      <div class="card-title">موجودی اولیه</div>
+    </details>
+    <details class="card fold editor-only">
+      <summary><span aria-hidden="true">💰</span>موجودی اولیه<span class="ico fold-go" data-icon="chevLeft"></span></summary>
       <div class="inp-group">
         <label class="inp-lbl">موجودی اولیه (ریال)</label>
         <input class="inp" type="text" inputmode="numeric" id="initToman" data-num="int" placeholder="0" oninput="updateInitHint()">
@@ -336,26 +363,26 @@
         <input class="inp" type="text" inputmode="decimal" id="initDollar" data-num="dec" placeholder="0">
       </div>
       <button class="save-btn" onclick="saveSettings()">ذخیره تنظیمات</button>
-    </div>
-    <div class="card editor-only">
-      <div class="card-title">دسته‌بندی‌ها</div>
+    </details>
+    <details class="card fold editor-only">
+      <summary><span aria-hidden="true">🏷️</span>دسته‌بندی‌ها<span class="ico fold-go" data-icon="chevLeft"></span></summary>
       <div id="catList"></div>
       <button class="add-item-btn" onclick="openCatModal()">＋ افزودن دسته‌بندی</button>
-    </div>
-    <div class="card">
-      <div class="card-title">خروجی</div>
+    </details>
+    <details class="card fold">
+      <summary><span aria-hidden="true">📤</span>خروجی<span class="ico fold-go" data-icon="chevLeft"></span></summary>
       <button class="export-btn" onclick="exportXLSX()">📊 دانلود فایل اکسل</button>
       <button class="export-btn" onclick="downloadBackup()">💾 دانلود پشتیبان کامل (JSON)</button>
-    </div>
-    <div class="card editor-only">
-      <div class="card-title">بازیابی</div>
+    </details>
+    <details class="card fold editor-only">
+      <summary><span aria-hidden="true">♻️</span>بازیابی<span class="ico fold-go" data-icon="chevLeft"></span></summary>
       <button class="export-btn" style="background:var(--blue-fill)" onclick="document.getElementById('restoreFile').click()">♻️ بازیابی از فایل پشتیبان</button>
       <input type="file" id="restoreFile" accept=".json,application/json" style="display:none" onchange="restorePick(this)">
-    </div>
-    <div class="card editor-only">
-      <div class="card-title">خطرناک</div>
+    </details>
+    <details class="card fold editor-only">
+      <summary><span aria-hidden="true">⚠️</span>خطرناک<span class="ico fold-go" data-icon="chevLeft"></span></summary>
       <button class="export-btn danger-btn" onclick="openResetModal()">🗑️ پاک کردن همه اطلاعات</button>
-    </div>
+    </details>
   </div>
 </div>
 <nav class="bottom-nav">
@@ -749,11 +776,26 @@ function refresh(){
 // Month keys are Jalali yyyymm numbers, as returned by jalaliMonth().
 var NO_CAT='بدون دسته‌بندی';
 var J_MONTHS=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
-var reportKey=null;
+var reportKey=null,reportMode='month',reportYear=null;
 function jKeyAdd(k,d){var y=Math.floor(k/100),m=k%100-1+d;y+=Math.floor(m/12);m=((m%12)+12)%12;return y*100+m+1;}
 function jKeyLabel(k){return J_MONTHS[k%100-1]+' '+Math.floor(k/100);}
-function stepReport(d){reportKey=jKeyAdd(reportKey,d);renderReport();}
-function selectReportMonth(k){reportKey=k;renderReport();}
+function stepReport(d){if(reportMode==='year')reportYear+=d;else reportKey=jKeyAdd(reportKey,d);renderReport();}
+function selectReportMonth(k){reportMode='month';reportKey=k;renderReport();}
+function setReportMode(m){
+  if(m===reportMode) return;
+  // keep looking at the same time: the month's year, or a month of that year
+  if(m==='year') reportYear=Math.floor(reportKey/100);
+  else if(Math.floor(reportKey/100)!==reportYear) reportKey=reportYear*100+12;
+  reportMode=m;renderReport();
+}
+function openThisMonth(){reportMode='month';reportKey=curJMonth();switchTab('report');}
+// "12% more"; '' when there is nothing to compare with
+function cmpHTML(now,before){
+  if(!(before>0)) return '';
+  var pct=Math.round((now-before)/before*100);
+  if(!pct) return '<b>تقریباً برابر</b> با ';
+  return '<span class="'+(pct>0?'cmp-up':'cmp-down')+'">'+Math.abs(pct)+'٪ '+(pct>0?'بیشتر':'کمتر')+'</span> از ';
+}
 function fmtCompact(n){
   if(n>=1e9) return +(n/1e9).toFixed(n>=1e10?0:1)+'B';
   if(n>=1e6) return +(n/1e6).toFixed(n>=1e7?0:1)+'M';
@@ -775,10 +817,25 @@ function monthStats(list){
 function renderReport(){
   var cur=curJMonth();
   if(!reportKey||reportKey>cur) reportKey=cur;
-  var list=allTx.filter(function(t){return jalaliMonth(t.date_gregorian)===reportKey;}),s=monthStats(list);
-  document.getElementById('repMonth').textContent=jKeyLabel(reportKey);
+  var year=reportMode==='year',curYear=Math.floor(cur/100);
+  if(!reportYear||reportYear>curYear) reportYear=curYear;
+  function inPeriod(t,p){var k=jalaliMonth(t.date_gregorian);return year?Math.floor(k/100)===p:k===p;}
+  var period=year?reportYear:reportKey,list=allTx.filter(function(t){return inPeriod(t,period);}),s=monthStats(list);
+  // the period before it; while the period is still running, only up to the same day of the earlier one
+  var running=period===(year?curYear:cur),prevP=year?period-1:jKeyAdd(period,-1),today=toJalali(todayISO());
+  var from=year?5:8,prev=monthStats(allTx.filter(function(t){
+    return inPeriod(t,prevP)&&(!running||toJalali(t.date_gregorian).slice(from)<=today.slice(from));
+  }));
+  var prevName=(running?'همین موقع در ':'')+(year?'سال '+prevP:J_MONTHS[prevP%100-1]);
+  var cmp=cmpHTML(s.spent,prev.spent);
+  document.getElementById('repCompare').innerHTML=cmp?'هزینه‌ها: '+cmp+prevName:'';
+  document.getElementById('repModeMonth').className=year?'':'on';
+  document.getElementById('repModeYear').className=year?'on':'';
+  document.getElementById('repModeMonth').setAttribute('aria-pressed',String(!year));
+  document.getElementById('repModeYear').setAttribute('aria-pressed',String(year));
+  document.getElementById('repMonth').textContent=year?'سال '+reportYear:jKeyLabel(reportKey);
   document.getElementById('repCount').textContent=list.length+' تراکنش';
-  document.getElementById('repNext').disabled=reportKey>=cur;
+  document.getElementById('repNext').disabled=running;
   document.getElementById('repSpent').textContent=fmtT(s.spent);
   document.getElementById('repIncome').textContent=fmtT(s.income);
   // dollars: only the rows that happened this month
@@ -793,29 +850,31 @@ function renderReport(){
   // spending by category, largest first
   var cats=Object.keys(s.cats).map(function(c){return{name:c,amt:s.cats[c]};}).sort(function(a,b){return b.amt-a.amt;});
   var top=cats.length?cats[0].amt:0;
+  function catCmp(c){var x=cmpHTML(c.amt,prev.cats[c.name]);return x?'<div class="cat-cmp">'+x+prevName+'</div>':'';}
   repCatNames=cats.map(function(c){return c.name;});
   document.getElementById('repCats').innerHTML=cats.length?cats.map(function(c,i){
     var pct=s.spent?Math.round(c.amt/s.spent*100):0;
-    return'<div class="cat-row" onclick="openCatFromReport('+i+')"><div class="cat-head"><span class="name">'+esc(c.name||NO_CAT)+' <span class="go ico">'+ICONS.chevLeft+'</span></span><span><span class="amt">'+fmtT(c.amt)+'</span> <span class="pct">'+pct+'٪</span></span></div><div class="meter"><span style="width:'+(top?Math.max(2,c.amt/top*100):0)+'%;background:'+catColor(c.name)+'"></span></div></div>';
-  }).join(''):'<div class="empty" style="padding:16px"><p>در این ماه هزینه‌ای ثبت نشده</p></div>';
+    return'<div class="cat-row" onclick="openCatFromReport('+i+')"><div class="cat-head"><span class="name">'+esc(c.name||NO_CAT)+' <span class="go ico">'+ICONS.chevLeft+'</span></span><span><span class="amt">'+fmtT(c.amt)+'</span> <span class="pct">'+pct+'٪</span></span></div><div class="meter"><span style="width:'+(top?Math.max(2,c.amt/top*100):0)+'%;background:'+catColor(c.name)+'"></span></div>'+catCmp(c)+'</div>';
+  }).join(''):'<div class="empty" style="padding:16px"><p>'+(year?'در این سال':'در این ماه')+' هزینه‌ای ثبت نشده</p></div>';
   renderReportChart(cur);
 }
 // tapping a category opens Home's list filtered to that category in the report's month
 var repCatNames=[];
 function openCatFromReport(i){
-  var month=reportKey;
+  var filter=reportMode==='year'?'year:'+reportYear:'month:'+reportKey;
   switchTab('home');
   document.getElementById('histSearch').value='';
   buildHistCatSelect();
   document.getElementById('histCat').value='cat:'+repCatNames[i];
-  setFilter('month:'+month,document.getElementById('monthChip'));
+  setFilter(filter,document.getElementById('monthChip'));
   window.scrollTo(0,0);
 }
 // 12-month column chart of expenses. Time runs left-to-right (newest on the right), the
 // same way as the month arrows above it (right = forward). The selected month is the
 // accent colour and carries the only value label; the rest are a lighter step of the same blue.
 function renderReportChart(cur){
-  var end=reportKey>=jKeyAdd(cur,-11)?cur:reportKey,keys=[];
+  // Year: the twelve months of that year, none selected.
+  var year=reportMode==='year',end=year?reportYear*100+12:reportKey>=jKeyAdd(cur,-11)?cur:reportKey,keys=[];
   for(var i=11;i>=0;i--) keys.push(jKeyAdd(end,-i));
   var totals={};keys.forEach(function(k){totals[k]=0;});
   allTx.forEach(function(t){if(t.type!=='expense')return;var k=jalaliMonth(t.date_gregorian);if(k in totals)totals[k]+=t.amount_toman||0;});
@@ -832,7 +891,7 @@ function renderReportChart(cur){
   }
   keys.forEach(function(k,i){
     // i=0 is the oldest month → leftmost slot
-    var cx=padL+slot*(i+0.5),v=totals[k],sel=k===reportKey,x0=cx-bw/2,top0=y(v),h=padT+ph-top0;
+    var cx=padL+slot*(i+0.5),v=totals[k],sel=!year&&k===reportKey,x0=cx-bw/2,top0=y(v),h=padT+ph-top0;
     var r=Math.min(4,h,bw/2),fill=sel?'var(--blue-fill)':'var(--bar)';
     svg+='<g class="bar" onclick="selectReportMonth('+k+')"><title>'+jKeyLabel(k)+': '+fmtT(v)+' تومان</title>';
     svg+='<rect x="'+(cx-slot/2)+'" y="'+padT+'" width="'+slot+'" height="'+(ph+padB)+'" fill="transparent"/>';
@@ -841,6 +900,7 @@ function renderReportChart(cur){
     svg+='<text x="'+cx+'" y="'+(H-6)+'" font-size="10" style="fill:'+(sel?'var(--text)':'var(--text2)')+'" font-weight="'+(sel?700:400)+'" text-anchor="middle">'+(k%100)+'</text></g>';
   });
   document.getElementById('repChart').innerHTML=svg+'</svg>';
+  document.getElementById('repChartTitle').textContent=year?'هزینه‌های ماهانه سال '+reportYear+' (تومان)':'هزینه‌های ۱۲ ماه (تومان)';
   document.getElementById('repChartCap').textContent='شماره ماه‌ها: '+jKeyLabel(keys[0])+' تا '+jKeyLabel(keys[11])+' · روی ستون بزنید تا آن ماه را ببینید';
 }
 
@@ -879,7 +939,7 @@ function txHTML(tx){
   if(tx.type==='sell_dollar'){amtStr='- '+fmtD(tx.amount_dollar)+' $';unitStr='@ '+fmtT(tx.exchange_rate)+' ت';}
   if(tx.type==='buy_dollar') {amtStr='+ '+fmtD(tx.amount_dollar)+' $';unitStr='@ '+fmtT(tx.exchange_rate)+' ت';}
   if(tx.type==='bank_dollar'){amtStr='+ '+fmtD(tx.amount_dollar)+' $';unitStr='سود بانک';}
-  return '<div class="swipe-row" data-id="'+esc(tx.id)+'"><div class="swipe-actions"><button class="swipe-edit" type="button" onclick="openEdit(\''+esc(tx.id)+'\')"><span aria-hidden="true">✎</span>ویرایش</button><button class="swipe-del" type="button" onclick="deleteTx(\''+esc(tx.id)+'\')"><span aria-hidden="true">✕</span>حذف</button></div><div class="tx-item"><div class="tx-icon '+tx.type+'">'+(ICONS[tx.type]||ICONS.expense)+'</div><div class="tx-info"><div class="tx-cat">'+(tx.category?catDot(tx.category):'')+esc(tx.category||ti.label)+'</div><div class="tx-date">'+toJalali(tx.date_gregorian)+'</div>'+(tx.note?'<div class="tx-note">'+esc(tx.note)+'</div>':'')+'</div><div class="tx-amount"><div class="amt" dir="ltr" style="color:'+ti.color+'">'+amtStr+'</div><div class="unit">'+unitStr+'</div></div></div></div>';
+  return '<div class="swipe-row" data-id="'+esc(tx.id)+'"><div class="swipe-actions"><button class="swipe-edit" type="button" onclick="openEdit(\''+esc(tx.id)+'\')"><span aria-hidden="true">✎</span>ویرایش</button><button class="swipe-del" type="button" onclick="deleteTx(\''+esc(tx.id)+'\')"><span aria-hidden="true">✕</span>حذف</button></div><div class="tx-item"><div class="tx-icon '+tx.type+'">'+(ICONS[tx.type]||ICONS.expense)+'</div><div class="tx-info"><div class="tx-cat">'+(tx.category?catDot(tx.category):'')+esc(tx.category||ti.label)+'</div>'+(tx.note?'<div class="tx-note">'+esc(tx.note)+'</div>':'')+'</div><div class="tx-amount"><div class="amt" dir="ltr" style="color:'+ti.color+'">'+amtStr+'</div><div class="unit">'+unitStr+'</div></div></div></div>';
 }
 // Swipe a row left to reveal Edit / Delete (pointer events cover touch and mouse), as in the
 // expense tracker. A tap on a closed row opens Edit; a tap while a row is open closes it.
@@ -927,12 +987,13 @@ function initSwipeRows(){
 
 // ── TRANSACTION LIST (on Home) ───────────────────────────────────────
 // histFilter is a chip: all / this_month / last_month / toman / dollar, or
-// "month:yyyymm" for a specific Jalali month opened from the report.
+// "month:yyyymm" / "year:yyyy" for a Jalali month or year opened from the report.
 function setFilter(f,btn){
   histFilter=f;
   document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active');});
   var mc=document.getElementById('monthChip');
   if(f.indexOf('month:')===0){mc.textContent=jKeyLabel(Number(f.slice(6)))+' ✕';mc.style.display='';}
+  else if(f.indexOf('year:')===0){mc.textContent='سال '+f.slice(5)+' ✕';mc.style.display='';}
   else mc.style.display='none';
   btn.classList.add('active'); renderHistory();
 }
@@ -980,6 +1041,21 @@ function txTotals(list){
   return s;
 }
 // the list starts with the newest 30; the button adds 30 more, a new search or filter starts over
+var WEEKDAYS=['یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه','شنبه'];
+function dayLabel(ds){
+  var p=ds.split('-').map(Number),n=new Date(),ago=Math.round((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(p[0],p[1]-1,p[2]))/864e5);
+  if(ago===0) return 'امروز';
+  if(ago===1) return 'دیروز';
+  var j=d2j(g2d(p[0],p[1],p[2]));
+  return WEEKDAYS[new Date(Date.UTC(p[0],p[1]-1,p[2])).getUTCDay()]+' '+j[2]+' '+J_MONTHS[j[1]-1]+(j[0]===Math.floor(curJMonth()/100)?'':' '+j[0]);
+}
+// rows with a heading above the first one of each day
+function listHTML(list){
+  return list.map(function(tx,i){
+    var d=tx.date_gregorian;
+    return (i&&list[i-1].date_gregorian===d?'':'<div class="day-head">'+dayLabel(d)+'</div>')+txHTML(tx);
+  }).join('');
+}
 var LIST_STEP=30,listLimit=LIST_STEP,listKey='';
 function showMore(){listLimit+=LIST_STEP;renderHistory();}
 function renderHistory(){
@@ -991,6 +1067,7 @@ function renderHistory(){
     if(histFilter==='this_month'&&jalaliMonth(t.date_gregorian)!==cm) return false;
     if(histFilter==='last_month'&&jalaliMonth(t.date_gregorian)!==pm) return false;
     if(histFilter.indexOf('month:')===0&&jalaliMonth(t.date_gregorian)!==Number(histFilter.slice(6))) return false;
+    if(histFilter.indexOf('year:')===0&&Math.floor(jalaliMonth(t.date_gregorian)/100)!==Number(histFilter.slice(5))) return false;
     if(histFilter==='toman'&&!(t.type==='expense'||t.type==='bank_toman')) return false;
     if(histFilter==='dollar'&&!(t.type==='buy_dollar'||t.type==='sell_dollar'||t.type==='bank_dollar')) return false;
     if(cat.indexOf('type:')===0&&t.type!==cat.slice(5)) return false;
@@ -1007,7 +1084,7 @@ function renderHistory(){
   if(key!==listKey){listKey=key;listLimit=LIST_STEP;}
   var left=list.length-listLimit;
   openSwipeRow=null;swipe=null;
-  document.getElementById('historyList').innerHTML=list.length?list.slice(0,listLimit).map(txHTML).join('')+(left>0?'<button type="button" class="more-btn" onclick="showMore()">نمایش بیشتر ('+left+' تراکنش دیگر)</button>':''):'<div class="empty"><div class="icon">📋</div><p>تراکنشی یافت نشد</p></div>';
+  document.getElementById('historyList').innerHTML=list.length?listHTML(list.slice(0,listLimit))+(left>0?'<button type="button" class="more-btn" onclick="showMore()">نمایش بیشتر ('+left+' تراکنش دیگر)</button>':''):'<div class="empty"><div class="icon">📋</div><p>تراکنشی یافت نشد</p></div>';
 }
 function renderHistSummary(list){
   var el=document.getElementById('histSummary');
@@ -1101,8 +1178,7 @@ var activeTypeKey='expense';
 function setTxType(type,btn){
   activeTypeKey=type; txType=type;
   document.querySelectorAll('.type-btn').forEach(function(b){
-    var isFull=b.classList.contains('full');
-    b.className=isFull?'type-btn full':'type-btn';
+    b.className='type-btn';
   });
   var cls='active-'+type.replace('_dollar','').replace('buy','buy').replace('sell','sell').replace('bank_toman','bank_toman').replace('bank_dollar','bank_dollar');
   // map class names
@@ -1568,7 +1644,7 @@ function exportXLSX(){
   var ws1=XLSX.utils.aoa_to_sheet(sum);ws1['!cols']=[{wch:24},{wch:20}];
   XLSX.utils.book_append_sheet(wb,ws1,'خلاصه');
   var rows=[['تاریخ شمسی','تاریخ میلادی','نوع','دسته‌بندی','یادداشت','مبلغ تومان','مبلغ دلار','نرخ دلار']].concat(
-    allTx.map(function(t){return[toJalali(t.date_gregorian),t.date_gregorian,TI[t.type]?TI[t.type].label:t.type,t.category||'',t.note||'',t.amount_toman||'',t.amount_dollar||'',t.exchange_rate||''];})
+    allTx.map(function(t){return[toJalali(t.date_gregorian),t.date_gregorian,TI[t.type]?TI[t.type].label:t.type,t.category||'',t.note||'',t.amount_toman||Math.round((t.amount_dollar||0)*(t.exchange_rate||0))||'',t.amount_dollar||'',t.exchange_rate||''];})
   );
   var ws2=XLSX.utils.aoa_to_sheet(rows);ws2['!cols']=[{wch:14},{wch:14},{wch:16},{wch:18},{wch:20},{wch:16},{wch:12},{wch:12}];
   XLSX.utils.book_append_sheet(wb,ws2,'تراکنش‌ها');
@@ -1602,8 +1678,7 @@ fillIcons();
 document.querySelectorAll('[data-num]').forEach(function(el){el.addEventListener('input',function(){formatNumInput(el);});});
 (function(){
   var d=new Date(),j=d2j(g2d(d.getFullYear(),d.getMonth()+1,d.getDate()));
-  var days=['یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه','شنبه'];
-  document.getElementById('todayLbl').textContent=days[d.getDay()]+' '+j[2]+' '+J_MONTHS[j[1]-1]+' '+j[0];
+  document.getElementById('todayLbl').textContent=WEEKDAYS[d.getDay()]+' '+j[2]+' '+J_MONTHS[j[1]-1]+' '+j[0];
 })();
 </script>
 </body>
