@@ -111,22 +111,19 @@ function goalTrackerHtml(g,period){
   const thisP=`this ${period}`,ThisP=`This ${period}`;
   const fund=getGoalPlan().fund,full=!!(fund&&fund.full);
   const bar=(v,t,color)=>`<div class="cat-bar-bg"><div class="cat-bar" style="width:${t>0?Math.min(100,Math.round(Math.max(0,v)/t*100)):(v>0?100:0)}%;background:${color}"></div></div>`;
-  const top=(pct,label,sub,color,v,t)=>`<div class="goal-top"><span class="rule-badge" style="background:${color}">${pct}%</span><div class="goal-name">${label}<small>${sub}</small></div><div class="goal-amt">${signedEur(v)}<small>of ${signedEur(t)}</small></div></div>`;
+  const top=(pct,label,sub,color,v,t)=>`<div class="goal-top"><span class="rule-badge" style="background:${color}">${pct}%</span><div class="goal-name">${label}<small>${sub}</small></div><div class="goal-amt">${signedEur(v)}<small class="${v-t>0.005?'red':''}">${v-t>0.005?`${eur(v-t)} over`:`of ${signedEur(t)}`}</small></div></div>`;
   const recTop=(pct,label,sub,color,v,note)=>`<div class="goal-top"><span class="rule-badge" style="background:${color}">${pct}%</span><div class="goal-name">${label}<small>${sub}</small></div><div class="goal-amt">${eur(v)}<small>${note}</small></div></div>`;
-  const chip=(cls,text)=>`<span class="goal-chip ${cls}">${text}</span>`;
 
   // Growth: a recommendation only
-  const growth=`<div class="goal">${recTop(25,'Growth','Stocks','#1D6FA5',target.growth,'recommended')}
-    <div class="goal-text">Put 25% of ${thisP}'s income, ${eur(target.growth)}, into stocks.</div>
-    <div class="goal-foot"><span>Recommended for stocks</span></div></div>`;
+  const growth=`<details class="goal"><summary>${recTop(25,'Growth','Stocks','#1D6FA5',target.growth,'recommended')}</summary>
+    <div class="goal-text">Put 25% of ${thisP}'s income, ${eur(target.growth)}, into stocks.</div></details>`;
 
   // Essentials and Rewards: spending against 50% and 10%
   const spendRow=(key,label,sub,color)=>{
     const v=byGroup[key],t=target[key],diff=t-v;
     const text=diff>=0?`You spent ${eur(v)} of ${eur(t)}. The ${eur(diff)} left stays as cash.`
       :`You spent ${eur(v)}, ${eur(-diff)} more than ${eur(t)}. The extra is paid from ${thisP}'s savings (see Stability).`;
-    return `<div class="goal">${top(GOAL_PCT[key],label,sub,color,v,t)}${bar(v,t,color)}<div class="goal-text">${text}</div>
-      <div class="goal-foot"><span>Spent ${thisP}</span>${diff>=0?chip('ok',`${eur(diff)} left`):chip('over',`${eur(-diff)} over`)}</div></div>`;
+    return `<details class="goal"><summary>${top(GOAL_PCT[key],label,sub,color,v,t)}${bar(v,t,color)}</summary><div class="goal-text">${text}</div></details>`;
   };
 
   // Stability: 6 months of essentials; whether it's saved is your yes / no in Set up
@@ -145,13 +142,11 @@ function goalTrackerHtml(g,period){
     :`The ${overNames} overspending (${eur(over)}) comes out of ${thisP}'s savings, so less can go into the fund.`}</div>`:'';
   const usedFor=fromFund.slice(0,3).map(e=>escHtml(e.description||getCatById(e.category).label)).join(', ')+(fromFund.length>3?` +${fromFund.length-3} more`:'');
   const fromFundText=fromFund.length?`<div class="goal-text">You paid ${eur(byGroup.emergency)} from the fund ${thisP} (${usedFor}).${full?` If that leaves less than ${eur(goal.amount)}, change your answer to No in Set up.`:''}</div>`:'';
-  const stability=`<div class="goal">${recTop(15,'Stability','Emergency fund','#B5780A',target.stability,full?'spare':'recommended')}${full?bar(1,1,'#B5780A'):''}
-    <div class="goal-text">${goalText} ${fundText}</div>${overText}${fromFundText}
-    <div class="goal-foot"><span>Emergency fund</span>${full?chip('ok','Fulfilled ✓'):fund?chip('under','Not yet'):chip('under','Not answered')}</div></div>`;
+  const stability=`<details class="goal"><summary>${recTop(15,'Stability','Emergency fund','#B5780A',target.stability,full?'fund fulfilled ✓':'recommended')}</summary>
+    <div class="goal-text">${goalText} ${fundText}</div>${overText}${fromFundText}</details>`;
 
   const loose=Object.keys(unassigned).map(id=>{ const c=getCatById(id); return `${escHtml(c.emoji)} ${escHtml(c.label)} ${eur(unassigned[id])}`; });
   return `${head}${ask}
-    <div class="goal-income">Income ${eur(g.income)}, split 25 · 15 · 50 · 10.</div>
     ${growth}
     ${stability}
     ${spendRow('essentials','Essentials','Rent, food, bills','#2E7D32')}
