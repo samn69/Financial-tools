@@ -121,7 +121,7 @@ function switchTab(t){
   splitPicks=null;
   updateMonthNav();
   document.querySelector('.content').classList.remove('month-next','month-prev');
-  document.getElementById('fab').hidden=!(t==='home'||t==='history');
+  document.getElementById('fab').hidden=t!=='home';
   refresh();
   window.scrollTo(0,0);
 }

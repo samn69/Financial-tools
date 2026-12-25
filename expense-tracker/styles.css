@@ -359,6 +359,9 @@ input[type="color"] { width: 40px; height: 32px; border: none; border-radius: 8p
 /* TOAST */
 .toast { position: fixed; bottom: calc(82px + var(--nav-pad-b)); left: 50%; transform: translateX(-50%); background: rgba(30,30,30,0.92); color: white; padding: 10px 20px; border-radius: 22px; font-size: 13px; font-weight: 500; z-index: 999; opacity: 0; transition: opacity 0.2s; white-space: nowrap; pointer-events: none; }
 .toast.show { opacity: 1; }
+.toast.has-undo { padding: 4px 6px 4px 20px; }
+.toast.has-undo.show { pointer-events: auto; }
+.toast button { margin-left: 10px; padding: 10px 14px; border: 0; background: transparent; color: #7CC0F5; font: inherit; font-weight: 700; cursor: pointer; }
 
 /* DARK MODE: components with their own light colours (kept last so they win) */
 @media (prefers-color-scheme: dark) {
