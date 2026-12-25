@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T21:22:53.226Z",
+  "generatedAt": "2026-12-25T21:39:04.602Z",
   "market": [
     {
       "title": "MarketWatch: Stock Market News - Financial News",
@@ -202,6 +202,12 @@
     ],
     "netflix": [
       {
+        "title": "Netflix Stock Fell 33% in 2026. Is It Finally a Buy?",
+        "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQaDU5NE0xMHFnTVdOVGdfdWYzekcwYnlLMlVoRGFZYW9BSUtpUWpScjFaWnkzMGRnZTBkTl9IUmdlVENqdmdxQkhvNkFZRVViRFNlc1dqSEJGWC0yRHo3RzZKd2t1MFp5Vk5SMXZfaWdMTUJXRk9uVTdzejI4OUdRV01zZFVFRWhtVk9PNFJBLUNvLWZMMXc?oc=5",
+        "source": "Yahoo Finance",
+        "pubDate": "Fri, 25 Dec 2026 02:11:00 GMT"
+      },
+      {
         "title": "Everything that's gone wrong for Netflix this year",
         "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPLV9CRHJaR1pBVHV1YUExc011MC1vbWxZNE5aRV9tVUZuUkI5ZXV5YVRPODNtcEk2MU4yQXdmd1ZKOGEtM09GSHRfdmcyUEIxdVE4TDZjQjMtSlZ4azBWTTZmU29tR0xqQXpEWTJLdHpxT2tjazNZaXVOdkktV0NxOTFjVkxiVUplbmZpTEVJdnVyY21yMVhkd3o4b3RaWEF0OHhobWdsdWVtUjlkUWFPMUhrMA?oc=5",
         "source": "Yahoo Finance",
@@ -212,12 +218,6 @@
         "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNT0QtdmdlR0FXNFRrbXVWUmRjXzRnVHBPQlB6WEYxc09GV1p3Q01aTkxFODhSUDNuYm9Db3pfYmFmRkwzelY2NGx4N2d6NTlpNlcxdXlPcndtVWlJbEx2Tkh0LUNXazBRdGx4T1hDWUVsMFFLeDJ6aUx0MVRnMVk2QUE5NERxaEZHX2ExX2s3RXMtOTlaX1RN?oc=5",
         "source": "Yahoo Finance",
         "pubDate": "Thu, 24 Dec 2026 06:49:00 GMT"
-      },
-      {
-        "title": "Netflix Stock Gets a Fresh Revenue Play Beyond Streaming",
-        "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOZG9kdDlwS0VpZm9qeURtTXZ2XzZhRHBuZTZVNzczTzVVZkNwQ01lYTQxdFBtNlhlMXp6SnUyY0Z5Q0RxSjhnOE5MWm5ucjE5UnRCRDJMa3c5a2dza3EzdVNUWFpEbS1JR3l2OUE0dHN1MUlHV3FLbGVYck81SklLYTg4ZzktaFRyWlo4amhkZUxVYjNXVUplRE81dTZSMFpfWUE?oc=5",
-        "source": "Yahoo Finance",
-        "pubDate": "Wed, 23 Dec 2026 20:17:00 GMT"
       }
     ],
     "lulu": [
