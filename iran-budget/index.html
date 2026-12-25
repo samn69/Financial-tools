@@ -68,8 +68,16 @@
     .balance-val{font-size:20px;font-weight:800;letter-spacing:-0.5px;text-align:right;}
     .balance-val.grn{color:var(--green);}.balance-val.red{color:var(--red);}.balance-val.blue{color:var(--blue);}
     .balance-unit{font-size:12px;color:var(--text2);margin-top:2px;}
-    .tx-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:0.5px solid var(--border);}
-    .tx-item:last-child{border-bottom:none;}
+    /* swipe a row left to reveal Edit / Delete; tapping a row opens Edit */
+    .swipe-row{position:relative;overflow:hidden;margin:0 -16px;border-bottom:0.5px solid var(--border);}
+    .swipe-row:last-child{border-bottom:none;}
+    .tx-item{position:relative;z-index:1;display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--card);touch-action:pan-y;transition:transform 0.2s ease-out;}
+    .swipe-row.dragging .tx-item{transition:none;user-select:none;-webkit-user-select:none;}
+    .swipe-actions{position:absolute;top:0;right:0;bottom:0;display:flex;direction:ltr;}
+    .swipe-actions button{width:72px;border:none;color:#fff;font-family:'Vazirmatn',sans-serif;font-size:13px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;}
+    .swipe-actions span{font-size:17px;}
+    .swipe-edit{background:var(--blue-fill);}
+    .swipe-del{background:var(--red-fill);}
     .tx-icon{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
     .tx-icon svg{width:19px;height:19px;}
     .tx-icon.expense{background:var(--red-soft);color:var(--red);}.tx-icon.buy_dollar{background:var(--blue-soft);color:var(--blue);}
@@ -83,7 +91,6 @@
     .tx-amount .unit{font-size:10px;color:var(--text2);}
     .tx-item{cursor:pointer;}
     .tx-item:active{background:var(--bg);}
-    .edit-hint{color:var(--faint);font-size:15px;padding:4px;flex-shrink:0;}
     .edit-banner{display:none;background:var(--gold-soft);color:var(--gold);border-radius:12px;padding:10px 12px;font-size:13px;font-weight:700;margin-bottom:14px;}
     .edit-btns{display:none;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;}
     .edit-btns .modal-btn.delete{background:none;border:1.5px solid var(--red);color:var(--red);}
@@ -104,6 +111,9 @@
     .inp{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid var(--border);font-size:16px;background:var(--card);color:var(--text);font-family:'Vazirmatn',sans-serif;-webkit-appearance:none;appearance:none;direction:ltr;text-align:right;}
     .inp:focus{outline:none;border-color:var(--blue);}
     .inp.big{font-size:22px;font-weight:700;text-align:center;}
+    .date-row{display:grid;grid-template-columns:1fr 1.6fr 1.2fr;gap:8px;}
+    .date-lbl{display:block;font-size:11px;color:var(--text2);margin-bottom:4px;}
+    .date-row .inp{padding-left:26px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8a8e' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 9px center;background-size:14px;}
     .inp-hint{font-size:12px;color:var(--blue);margin-top:5px;font-weight:600;min-height:18px;}
     .inp-words{font-size:12px;color:var(--green);margin-top:3px;font-weight:500;min-height:16px;}
     /* description suggestions (chips) on Add */
@@ -192,7 +202,7 @@
     /* viewers can see everything but not change it; Firestore rules enforce this, the UI just hides the controls */
     body.viewer .editor-only{display:none !important;}
     body.viewer .tx-item{cursor:default;}
-    body.viewer .edit-hint{display:none;}
+    body.viewer .swipe-actions{display:none;}
   </style>
 </head>
 <body>
@@ -274,7 +284,13 @@
       </div>
       <div class="inp-group">
         <label class="inp-lbl">تاریخ</label>
-        <input class="inp" type="date" id="dateInput" onchange="updateJalaliHint()">
+        <!-- the hidden field holds the date as saved (yyyy-mm-dd); the lists choose it in the Persian calendar -->
+        <input type="hidden" id="dateInput">
+        <div class="date-row">
+          <div><label class="date-lbl" for="jDay">روز</label><select class="inp" id="jDay" onchange="pickJalali()"></select></div>
+          <div><label class="date-lbl" for="jMonth">ماه</label><select class="inp" id="jMonth" onchange="pickJalali()"></select></div>
+          <div><label class="date-lbl" for="jYear">سال</label><select class="inp" id="jYear" onchange="pickJalali()"></select></div>
+        </div>
         <div class="inp-hint" id="jalaliHint"></div>
       </div>
       <button class="save-btn" id="saveBtn" onclick="saveTx()">ثبت تراکنش</button>
@@ -437,6 +453,19 @@ function d2j(g){
   var j=[31,31,31,31,31,31,30,30,30,30,30,29],i=0;
   while(i<11&&jd>=j[i]){jd-=j[i];i++;}
   return [jy,i+1,jd+1];
+}
+// Persian date → yyyy-mm-dd: 1 Farvardin falls on 19–22 March, so find it and count from there
+function jalaliISO(jy,jm,jd){
+  for(var d=19;d<=22;d++){
+    var j=d2j(g2d(jy+621,3,d));
+    if(j[1]===1&&j[2]===1) return new Date(Date.UTC(jy+621,2,d+(jm<=7?(jm-1)*31:186+(jm-7)*30)+jd-1)).toISOString().slice(0,10);
+  }
+  return '';
+}
+function jalaliDays(jy,jm){
+  if(jm<=6) return 31;
+  if(jm<=11) return 30;
+  return toJalali(jalaliISO(jy,12,30)).slice(5)==='12/30'?30:29;
 }
 function toJalali(ds){
   if(!ds)return'';
@@ -850,7 +879,50 @@ function txHTML(tx){
   if(tx.type==='sell_dollar'){amtStr='- '+fmtD(tx.amount_dollar)+' $';unitStr='@ '+fmtT(tx.exchange_rate)+' ت';}
   if(tx.type==='buy_dollar') {amtStr='+ '+fmtD(tx.amount_dollar)+' $';unitStr='@ '+fmtT(tx.exchange_rate)+' ت';}
   if(tx.type==='bank_dollar'){amtStr='+ '+fmtD(tx.amount_dollar)+' $';unitStr='سود بانک';}
-  return '<div class="tx-item" onclick="openEdit(\''+esc(tx.id)+'\')"><div class="tx-icon '+tx.type+'">'+(ICONS[tx.type]||ICONS.expense)+'</div><div class="tx-info"><div class="tx-cat">'+(tx.category?catDot(tx.category):'')+esc(tx.category||ti.label)+'</div><div class="tx-date">'+toJalali(tx.date_gregorian)+'</div>'+(tx.note?'<div class="tx-note">'+esc(tx.note)+'</div>':'')+'</div><div class="tx-amount"><div class="amt" dir="ltr" style="color:'+ti.color+'">'+amtStr+'</div><div class="unit">'+unitStr+'</div></div><span class="edit-hint">✎</span></div>';
+  return '<div class="swipe-row" data-id="'+esc(tx.id)+'"><div class="swipe-actions"><button class="swipe-edit" type="button" onclick="openEdit(\''+esc(tx.id)+'\')"><span aria-hidden="true">✎</span>ویرایش</button><button class="swipe-del" type="button" onclick="deleteTx(\''+esc(tx.id)+'\')"><span aria-hidden="true">✕</span>حذف</button></div><div class="tx-item"><div class="tx-icon '+tx.type+'">'+(ICONS[tx.type]||ICONS.expense)+'</div><div class="tx-info"><div class="tx-cat">'+(tx.category?catDot(tx.category):'')+esc(tx.category||ti.label)+'</div><div class="tx-date">'+toJalali(tx.date_gregorian)+'</div>'+(tx.note?'<div class="tx-note">'+esc(tx.note)+'</div>':'')+'</div><div class="tx-amount"><div class="amt" dir="ltr" style="color:'+ti.color+'">'+amtStr+'</div><div class="unit">'+unitStr+'</div></div></div></div>';
+}
+// Swipe a row left to reveal Edit / Delete (pointer events cover touch and mouse), as in the
+// expense tracker. A tap on a closed row opens Edit; a tap while a row is open closes it.
+var SWIPE_OPEN=-144,swipe=null,openSwipeRow=null;
+function closeSwipeRow(){
+  if(!openSwipeRow) return;
+  openSwipeRow.querySelector('.tx-item').style.transform='';
+  openSwipeRow=null;
+}
+function initSwipeRows(){
+  var list=document.getElementById('historyList');
+  list.addEventListener('pointerdown',function(ev){
+    var row=ev.target.closest('.swipe-row'),item=ev.target.closest('.tx-item');
+    if(!row||!item||role!=='editor') return;
+    swipe={row:row,item:item,x:ev.clientX,y:ev.clientY,base:row===openSwipeRow?SWIPE_OPEN:0,dx:0,moved:false};
+  });
+  list.addEventListener('pointermove',function(ev){
+    if(!swipe) return;
+    var dx=ev.clientX-swipe.x,dy=ev.clientY-swipe.y;
+    if(!swipe.moved){
+      if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy)) return;
+      swipe.moved=true;swipe.row.classList.add('dragging');
+      if(openSwipeRow&&openSwipeRow!==swipe.row) closeSwipeRow();
+    }
+    swipe.dx=dx;
+    swipe.item.style.transform='translateX('+Math.max(SWIPE_OPEN-24,Math.min(0,swipe.base+dx))+'px)';
+  });
+  function end(ev){
+    if(!swipe) return;
+    var s=swipe;swipe=null;
+    s.row.classList.remove('dragging');
+    if(!s.moved){
+      if(ev.type==='pointercancel') return;
+      if(Math.abs(ev.clientX-s.x)>8||Math.abs(ev.clientY-s.y)>8) return;
+      if(openSwipeRow) closeSwipeRow(); else openEdit(s.row.dataset.id);
+      return;
+    }
+    if(s.base+s.dx<SWIPE_OPEN/2){s.item.style.transform='translateX('+SWIPE_OPEN+'px)';openSwipeRow=s.row;}
+    else{s.item.style.transform='';if(openSwipeRow===s.row)openSwipeRow=null;}
+  }
+  list.addEventListener('pointerup',end);
+  list.addEventListener('pointercancel',end);
+  document.addEventListener('pointerdown',function(ev){if(openSwipeRow&&!openSwipeRow.contains(ev.target))closeSwipeRow();});
 }
 
 // ── TRANSACTION LIST (on Home) ───────────────────────────────────────
@@ -934,6 +1006,7 @@ function renderHistory(){
   var key=[histFilter,cat,words.join(' ')].join('|');
   if(key!==listKey){listKey=key;listLimit=LIST_STEP;}
   var left=list.length-listLimit;
+  openSwipeRow=null;swipe=null;
   document.getElementById('historyList').innerHTML=list.length?list.slice(0,listLimit).map(txHTML).join('')+(left>0?'<button type="button" class="more-btn" onclick="showMore()">نمایش بیشتر ('+left+' تراکنش دیگر)</button>':''):'<div class="empty"><div class="icon">📋</div><p>تراکنشی یافت نشد</p></div>';
 }
 function renderHistSummary(list){
@@ -999,13 +1072,14 @@ function exitEdit(){
   document.getElementById('saveBtn').textContent='ثبت تراکنش';
 }
 function cancelEdit(){returnFromEdit();}
-async function deleteEditing(){
-  if(!editingId||saving) return;
+function deleteEditing(){if(editingId)deleteTx(editingId);}
+async function deleteTx(id){
+  if(role!=='editor'||saving) return;
   if(!navigator.onLine){toast('اینترنت وصل نیست؛ حذف نشد');return;}
-  var id=editingId,tx=allTx.filter(function(t){return t.id===id;})[0];
+  var tx=allTx.filter(function(t){return t.id===id;})[0];
   if(!tx) return;
   setSaving(true);
-  try{await txCol.doc(id).delete();returnFromEdit();toast('حذف شد',function(){undoDelete(tx);});}
+  try{await txCol.doc(id).delete();if(editingId)returnFromEdit();toast('حذف شد',function(){undoDelete(tx);});}
   catch(e){toast('خطا در حذف');}
   finally{setSaving(false);}
 }
@@ -1063,7 +1137,26 @@ function updateInitHint(){
 }
 function updateJalaliHint(){
   var v=document.getElementById('dateInput').value;
-  document.getElementById('jalaliHint').textContent=v?'تاریخ شمسی: '+toJalali(v):'';
+  if(!v) return;
+  var j=toJalali(v).split('/').map(Number),now=Math.floor(curJMonth()/100),years=[];
+  for(var y=Math.max(now+1,j[0]);y>=Math.min(now-10,j[0]);y--) years.push(y);
+  function fill(id,vals,cur,label){
+    var el=document.getElementById(id);
+    el.innerHTML=vals.map(function(n){return'<option value="'+n+'">'+(label?label(n):n)+'</option>';}).join('');
+    el.value=cur;
+  }
+  function upTo(n){var a=[];for(var i=1;i<=n;i++)a.push(i);return a;}
+  fill('jDay',upTo(jalaliDays(j[0],j[1])),j[2]);
+  fill('jMonth',upTo(12),j[1],function(n){return J_MONTHS[n-1];});
+  fill('jYear',years,j[0]);
+  document.getElementById('jalaliHint').textContent='تاریخ میلادی: '+v.split('-').reverse().join('/');
+}
+// a day the new month doesn't have (31 in Mehr) becomes that month's last day
+function pickJalali(){
+  var g=function(id){return Number(document.getElementById(id).value);};
+  var y=g('jYear'),m=g('jMonth');
+  document.getElementById('dateInput').value=jalaliISO(y,m,Math.min(g('jDay'),jalaliDays(y,m)));
+  updateJalaliHint();
 }
 // Category dropdown; selCat holds the chosen name.
 function addCats(){
@@ -1502,7 +1595,8 @@ function toast(msg,undo){
 
 // ── INIT ─────────────────────────────────────────────────────────────
 document.getElementById('dateInput').value=todayISO();
-document.getElementById('jalaliHint').textContent='تاریخ شمسی: '+toJalali(todayISO());
+updateJalaliHint();
+initSwipeRows();
 selectLastCat();
 fillIcons();
 document.querySelectorAll('[data-num]').forEach(function(el){el.addEventListener('input',function(){formatNumInput(el);});});
