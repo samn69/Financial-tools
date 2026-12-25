@@ -114,6 +114,7 @@
     .note-chip:active{background:var(--fill);}
     .save-btn{width:100%;padding:15px;border-radius:14px;border:none;background:var(--blue-fill);color:white;font-size:16px;font-weight:700;cursor:pointer;font-family:'Vazirmatn',sans-serif;margin-top:4px;}
     .save-btn:active{opacity:0.85;}
+    .save-btn:disabled{opacity:0.6;cursor:default;}
     .filter-row{display:flex;gap:8px;margin-bottom:12px;overflow-x:auto;padding-bottom:4px;}
     .filter-btn{padding:7px 14px;border-radius:20px;border:1.5px solid var(--border);background:none;font-size:12px;font-weight:600;cursor:pointer;font-family:'Vazirmatn',sans-serif;color:var(--text2);white-space:nowrap;flex-shrink:0;}
     .filter-btn.active{background:var(--blue-fill);border-color:var(--blue-fill);color:white;}
@@ -397,6 +398,7 @@
       <input class="inp" type="email" id="authEmail" placeholder="example@yahoo.com" autocomplete="email" style="margin-bottom:8px">
       <button class="save-btn" id="emailSendBtn" onclick="emailSubmit()">ارسال لینک ورود</button>
     </div>
+    <button class="save-btn" id="retryBtn" style="display:none" onclick="checkAccess(auth.currentUser)">تلاش دوباره</button>
     <button class="modal-btn cancel" id="authSignOutBtn" style="display:none;width:100%" onclick="signOut()">خروج و ورود با حساب دیگر</button>
   </div>
 </div>
@@ -445,7 +447,7 @@ function jalaliMonth(ds){
   return j[0]*100+j[1];
 }
 function curJMonth(){var d=new Date();var j=d2j(g2d(d.getFullYear(),d.getMonth()+1,d.getDate()));return j[0]*100+j[1];}
-function prevJMonth(){var d=new Date();d.setMonth(d.getMonth()-1);var j=d2j(g2d(d.getFullYear(),d.getMonth()+1,d.getDate()));return j[0]*100+j[1];}
+function prevJMonth(){return jKeyAdd(curJMonth(),-1);}
 function todayISO(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 
 // ── NUMBER TO PERSIAN WORDS ───────────────────────────────────────────
@@ -579,7 +581,7 @@ function initListeners(){
     dot.className='sync-dot on'; refresh();
   },function(){dot.className='sync-dot err';}));
   unsubs.push(settingsDoc.onSnapshot(function(s){
-    if(s.exists){settings=Object.assign(settings,s.data());refreshSettings();ensureCatColors();}
+    if(s.exists){settings=Object.assign(settings,s.data());refreshSettings();ensureCatColors();renderNoteSuggestions();}
     refresh();
   },function(){dot.className='sync-dot err';}));
 }
@@ -595,6 +597,7 @@ function showAuth(msg,canSignIn,canSignOut){
   document.getElementById('signInBtn').style.display=canSignIn?'block':'none';
   document.getElementById('emailBtn').style.display=canSignIn?'block':'none';
   document.getElementById('emailForm').style.display='none';
+  document.getElementById('retryBtn').style.display='none';
   document.getElementById('authSignOutBtn').style.display=canSignOut?'block':'none';
   document.getElementById('authScreen').classList.remove('hidden');
 }
@@ -656,6 +659,7 @@ function signIn(){
   });
 }
 function signOut(){auth.signOut();}
+// null = this email has no access; 'unknown' = the list couldn't be read (no connection)
 async function resolveRole(email){
   try{
     var s=await db.collection('iran_config').doc('access').get();
@@ -665,14 +669,23 @@ async function resolveRole(email){
     if(low(a.editors).indexOf(email)!==-1) return 'editor';
     if(low(a.viewers).indexOf(email)!==-1) return 'viewer';
     return null;
-  }catch(e){return null;}
+  }catch(e){return e.code==='permission-denied'?null:'unknown';}
 }
-auth.onAuthStateChanged(async function(user){
-  stopListeners(); allTx=[];
+var accessUnknown=false;
+window.addEventListener('online',function(){if(accessUnknown)checkAccess(auth.currentUser);});
+auth.onAuthStateChanged(checkAccess);
+async function checkAccess(user){
+  stopListeners(); allTx=[]; accessUnknown=false;
   if(!user){role=null;if(!linkPending)showAuth('برای دیدن اطلاعات وارد شوید.',true,false);return;}
   showAuth('در حال بررسی دسترسی...',false,false);
   var email=(user.email||'').toLowerCase();
   role=await resolveRole(email);
+  if(role==='unknown'){
+    role=null; accessUnknown=true;
+    showAuth('اتصال به اینترنت برقرار نیست. اینترنت را بررسی کنید و دوباره تلاش کنید.',false,false);
+    document.getElementById('retryBtn').style.display='block';
+    return;
+  }
   if(!role){showAuth('حساب '+email+' دسترسی ندارد. از صاحب برنامه بخواهید این ایمیل را اضافه کند.',false,true);return;}
   document.body.classList.toggle('viewer',role==='viewer');
   document.getElementById('accountEmail').textContent=email;
@@ -680,7 +693,7 @@ auth.onAuthStateChanged(async function(user){
   document.getElementById('authScreen').classList.add('hidden');
   if(role==='viewer'&&activeTab==='add') switchTab('home');
   initListeners();
-});
+}
 auth.getRedirectResult().catch(function(e){showAuth('ورود انجام نشد: '+e.message,true,false);});
 handleEmailLink();
 
@@ -1109,7 +1122,16 @@ function pickNoteSuggestion(i){
   useNoteCategory(item);
   renderNoteSuggestions();
 }
+// one save at a time: on a slow connection a second tap would add the transaction again
+var saving=false;
+function setSaving(on){
+  saving=on;
+  var btn=document.getElementById('saveBtn');
+  btn.disabled=on;
+  btn.textContent=on?'در حال ذخیره...':(editingId?'ذخیره تغییرات':'ثبت تراکنش');
+}
 async function saveTx(){
+  if(saving) return;
   var date=document.getElementById('dateInput').value||todayISO();
   var note=document.getElementById('noteInput').value.trim();
   var data={date_gregorian:date,note:note,type:txType,timestamp:firebase.firestore.FieldValue.serverTimestamp()};
@@ -1133,6 +1155,9 @@ async function saveTx(){
     if(!bd||bd<=0){toast('مقدار سود را وارد کنید');return;}
     data.amount_dollar=bd;
   }
+  // offline, the change would only wait in memory and be lost when the app closes
+  if(!navigator.onLine){toast('اینترنت وصل نیست؛ ذخیره نشد');return;}
+  setSaving(true);
   if(editingId){
     // update in place: keep the original timestamp, remove fields the new type doesn't use
     var DEL=firebase.firestore.FieldValue.delete();
@@ -1144,6 +1169,7 @@ async function saveTx(){
       toast('تغییرات ذخیره شد ✓');
       returnFromEdit();
     }catch(e){toast('خطا در ذخیره‌سازی');}
+    finally{setSaving(false);}
     return;
   }
   try{
@@ -1153,6 +1179,7 @@ async function saveTx(){
     clearForm(); selectLastCat();
     setTimeout(function(){switchTab('home');},600);
   }catch(e){toast('خطا در ذخیره‌سازی');}
+  finally{setSaving(false);}
 }
 
 // ── SETTINGS ─────────────────────────────────────────────────────────
