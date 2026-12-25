@@ -239,8 +239,19 @@ document.addEventListener('visibilitychange',()=>{
 });
 
 // ── TOAST ──────────────────────────────────────────────────────────────────
-function toast(msg){
+// with undo, the message stays longer and has an Undo button that calls it
+let toastTimer=null;
+function toast(msg,undo=null){
   const t=document.getElementById('toast');
-  t.textContent=msg; t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'),2000);
+  const hide=()=>{ clearTimeout(toastTimer); t.classList.remove('show','has-undo'); };
+  t.textContent=msg;
+  if(undo){
+    const button=document.createElement('button');
+    button.type='button'; button.textContent='Undo';
+    button.onclick=()=>{ hide(); undo(); };
+    t.append(button);
+  }
+  t.classList.toggle('has-undo',!!undo); t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(hide,undo?6000:2000);
 }

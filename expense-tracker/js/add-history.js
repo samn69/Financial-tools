@@ -374,6 +374,22 @@ function clearHistoryFilters(){
   renderHistory();
 }
 function delEntry(id,y=yr,m=mo){
-  if(!confirm('Delete this entry?')) return;
-  DB.del(y,m,id); renderHistory(); toast('Deleted');
+  const entry=DB.get(y,m).find(e=>e.id===id);
+  if(!entry) return;
+  DB.del(y,m,id); descIndex=null; renderHistory();
+  toast('Deleted',()=>undoDelete(entry,y,m));
+}
+function undoDelete(entry,y,m){
+  const entries=DB.get(y,m);
+  if(entries.some(e=>e.id===entry.id)) return;
+  DB.save(y,m,[...entries,entry]);
+  // deleting a repeating payment also marked its date as skipped
+  const rules=getRecurringRules(),rule=rules.find(r=>r.id===entry.recurringRuleId);
+  if(rule?.skippedDates?.includes(entry.recurringOccurrence)){
+    rule.skippedDates=rule.skippedDates.filter(date=>date!==entry.recurringOccurrence);
+    saveRecurringRules(rules);
+  }
+  descIndex=null;
+  refresh();
+  toast('Restored ✓');
 }
