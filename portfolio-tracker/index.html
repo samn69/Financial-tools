@@ -2520,9 +2520,9 @@ function computeYearReview(year,months,data){
   const bench=pricesData?.benchmark?.monthEnd||{};
   const bBase=bench[`${+year-1}-12`]?`${+year-1}-12`:inYear.find(m=>bench[m]);
   const market=bBase&&bench[`${year}-12`]&&bBase!==`${year}-12`?parseFloat(((bench[`${year}-12`]/bench[bBase]-1)*100).toFixed(2)):null;
-  // months: the average of the stocks' own moves
-  const avgMoves=inYear.map(m=>{const i=upTo.indexOf(m);if(!i)return null;const ds=Object.keys(data[m]||{}).map(id=>monthMove(id,upTo[i-1],m,data)).filter(d=>d!==null);return ds.length?{m,d:parseFloat((ds.reduce((a,b)=>a+b,0)/ds.length).toFixed(2))}:null;}).filter(Boolean);
-  const best=avgMoves.length?avgMoves.reduce((a,b)=>b.d>a.d?b:a):null, worst=avgMoves.length?avgMoves.reduce((a,b)=>b.d<a.d?b:a):null;
+  // months: My portfolio's own moves with weights set, else the average of the stocks' moves
+  const monthMoves=inYear.map(m=>{const i=upTo.indexOf(m);if(!i)return null;if(ytd.mine!==null){const d=weightedChain(upTo[i-1],m,upTo,data);return d===null?null:{m,d};}const ds=Object.keys(data[m]||{}).map(id=>monthMove(id,upTo[i-1],m,data)).filter(d=>d!==null);return ds.length?{m,d:parseFloat((ds.reduce((a,b)=>a+b,0)/ds.length).toFixed(2))}:null;}).filter(Boolean);
+  const best=monthMoves.length?monthMoves.reduce((a,b)=>b.d>a.d?b:a):null, worst=monthMoves.length?monthMoves.reduce((a,b)=>b.d<a.d?b:a):null;
   // the longest run of same-way moves inside the year, over all stocks
   let streak=null;
   for(const id of new Set(inYear.flatMap(m=>Object.keys(data[m]||{})))){
@@ -2534,7 +2534,7 @@ function computeYearReview(year,months,data){
     }
   }
   const marketSoon=market===null&&!!bBase&&bBase!==`${year}-12`&&!bench[`${year}-12`];
-  return {year,ytd,market,marketSoon,up:avgMoves.filter(x=>x.d>0).length,down:avgMoves.filter(x=>x.d<0).length,total:avgMoves.length,best,worst,streak:streak&&streak.len>=2?streak:null};
+  return {year,ytd,market,marketSoon,up:monthMoves.filter(x=>x.d>0).length,down:monthMoves.filter(x=>x.d<0).length,total:monthMoves.length,best,worst,streak:streak&&streak.len>=2?streak:null};
 }
 function showYearReview(year=latestReviewYear()){
   const r=year&&computeYearReview(year,getMonths(),getData());
