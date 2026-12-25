@@ -173,6 +173,10 @@
     .check-row input{width:18px;height:18px;margin-top:3px;flex-shrink:0;}
     .toast{position:fixed;bottom:calc(80px + var(--safe-b));left:50%;transform:translateX(-50%);background:rgba(20,20,20,0.9);color:white;padding:10px 20px;border-radius:22px;font-size:13px;font-weight:500;z-index:300;opacity:0;transition:opacity 0.2s;white-space:nowrap;pointer-events:none;font-family:'Vazirmatn',sans-serif;}
     .toast.show{opacity:1;}
+    .toast.has-undo{padding:4px 20px 4px 6px;}
+    .toast.has-undo.show{pointer-events:auto;}
+    .toast button{margin-right:10px;padding:10px 14px;border:0;background:transparent;color:#7CC0F5;font:inherit;font-weight:700;cursor:pointer;}
+    .more-btn{width:100%;padding:13px;margin-top:6px;border:0;border-radius:12px;background:var(--bg);color:var(--blue);font-family:'Vazirmatn',sans-serif;font-size:14px;font-weight:600;cursor:pointer;}
     .empty{text-align:center;padding:36px 20px;color:var(--text2);}
     .empty .icon{font-size:42px;margin-bottom:12px;}
     .empty p{font-size:14px;}
@@ -402,7 +406,7 @@
     <button class="modal-btn cancel" id="authSignOutBtn" style="display:none;width:100%" onclick="signOut()">خروج و ورود با حساب دیگر</button>
   </div>
 </div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 <script>
 // ── FIREBASE ─────────────────────────────────────────────────────────
 firebase.initializeApp({
@@ -903,6 +907,9 @@ function txTotals(list){
   });
   return s;
 }
+// the list starts with the newest 30; the button adds 30 more, a new search or filter starts over
+var LIST_STEP=30,listLimit=LIST_STEP,listKey='';
+function showMore(){listLimit+=LIST_STEP;renderHistory();}
 function renderHistory(){
   buildHistCatSelect();
   var cm=curJMonth(),pm=prevJMonth();
@@ -924,7 +931,10 @@ function renderHistory(){
     return true;
   });
   renderHistSummary(list);
-  document.getElementById('historyList').innerHTML=list.length?list.map(txHTML).join(''):'<div class="empty"><div class="icon">📋</div><p>تراکنشی یافت نشد</p></div>';
+  var key=[histFilter,cat,words.join(' ')].join('|');
+  if(key!==listKey){listKey=key;listLimit=LIST_STEP;}
+  var left=list.length-listLimit;
+  document.getElementById('historyList').innerHTML=list.length?list.slice(0,listLimit).map(txHTML).join('')+(left>0?'<button type="button" class="more-btn" onclick="showMore()">نمایش بیشتر ('+left+' تراکنش دیگر)</button>':''):'<div class="empty"><div class="icon">📋</div><p>تراکنشی یافت نشد</p></div>';
 }
 function renderHistSummary(list){
   var el=document.getElementById('histSummary');
@@ -990,9 +1000,21 @@ function exitEdit(){
 }
 function cancelEdit(){returnFromEdit();}
 async function deleteEditing(){
-  if(!editingId||!confirm('این تراکنش حذف شود؟'))return;
-  try{await txCol.doc(editingId).delete();toast('حذف شد');returnFromEdit();}
+  if(!editingId||saving) return;
+  if(!navigator.onLine){toast('اینترنت وصل نیست؛ حذف نشد');return;}
+  var id=editingId,tx=allTx.filter(function(t){return t.id===id;})[0];
+  if(!tx) return;
+  setSaving(true);
+  try{await txCol.doc(id).delete();returnFromEdit();toast('حذف شد',function(){undoDelete(tx);});}
   catch(e){toast('خطا در حذف');}
+  finally{setSaving(false);}
+}
+// puts the deleted transaction back under its own id, with its original timestamp
+async function undoDelete(tx){
+  if(!navigator.onLine){toast('اینترنت وصل نیست؛ برگردانده نشد',function(){undoDelete(tx);});return;}
+  var data=Object.assign({},tx);delete data.id;
+  try{await txCol.doc(tx.id).set(data);toast('برگردانده شد ✓');}
+  catch(e){toast('خطا در برگرداندن',function(){undoDelete(tx);});}
 }
 function clearForm(){
   ['amtRial','amtDollar','exchangeRate','amtBankDollar','noteInput'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});
@@ -1462,7 +1484,21 @@ function exportXLSX(){
 }
 
 // ── TOAST ────────────────────────────────────────────────────────────
-function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2500);}
+// with undo, the message stays longer and has a button that calls it
+var toastTimer=null;
+function toast(msg,undo){
+  var t=document.getElementById('toast');
+  function hide(){clearTimeout(toastTimer);t.classList.remove('show','has-undo');}
+  t.textContent=msg;
+  if(undo){
+    var b=document.createElement('button');
+    b.type='button';b.textContent='برگرداندن';
+    b.onclick=function(){hide();undo();};
+    t.appendChild(b);
+  }
+  t.classList.toggle('has-undo',!!undo);t.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(hide,undo?6000:2500);
+}
 
 // ── INIT ─────────────────────────────────────────────────────────────
 document.getElementById('dateInput').value=todayISO();
