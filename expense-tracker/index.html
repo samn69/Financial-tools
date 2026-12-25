@@ -51,6 +51,7 @@
     <div class="card">
       <div class="card-title">Spending by category</div>
       <div class="report-chart-wrap category" id="categoryChartWrap"><canvas id="categoryChart" role="img" aria-label="Selected month spending by category" aria-describedby="catBreakdown"></canvas><div class="donut-center" aria-hidden="true"><div class="donut-lbl">Spent</div><div class="donut-val" id="donutTotal"></div></div></div>
+      <div id="repayBox"></div>
       <div id="catBreakdown"></div>
     </div>
     <div class="card" id="ruleCard" style="display:none"></div>
@@ -79,6 +80,10 @@
       <div class="inp-group">
         <label class="inp-lbl">Date</label>
         <input class="inp" type="date" id="dateInput" oninput="clearEntryError()">
+      </div>
+      <div class="split-note" id="splitNote" hidden>
+        <span id="splitNoteText"></span>
+        <button class="split-undo" type="button" onclick="removeEntrySplit()">Undo split</button>
       </div>
       <div class="form-error" id="entryError" role="alert" aria-live="assertive" hidden></div>
       <div class="form-actions" id="entryFormActions">
@@ -112,6 +117,7 @@
         <button class="history-clear" id="historyClear" type="button" onclick="clearHistoryFilters()" hidden>Clear filters</button>
       </div>
       <div class="history-summary" id="historySummary" hidden></div>
+      <div class="split-bar" id="splitBar" hidden></div>
       <div id="historyList"></div>
     </div>
   </div>
@@ -325,6 +331,7 @@
 
 <script src="js/data.js"></script>
 <script src="js/drive-backup.js"></script>
+<script src="js/split.js"></script>
 <script src="js/home.js"></script>
 <script src="js/goals.js"></script>
 <script src="js/add-history.js"></script>

@@ -202,7 +202,7 @@ function validateFinanceBackup(backup){
     if(!match||!Array.isArray(entries))throw new Error('The backup contains an invalid transaction month.');
     for(const entry of entries){
       const date=dateParts(entry?.date||'');
-      if(!entry||typeof entry.id!=='string'||!Number.isFinite(entry.amount)||entry.amount<=0||typeof entry.isIncome!=='boolean'||typeof entry.category!=='string'||!date||date.year!==Number(match[1])||date.month!==Number(match[2])||entry.description!==undefined&&typeof entry.description!=='string')throw new Error(`The backup contains an invalid transaction in ${key}.`);
+      if(!entry||typeof entry.id!=='string'||!Number.isFinite(entry.amount)||entry.amount<=0||typeof entry.isIncome!=='boolean'||typeof entry.category!=='string'||!date||date.year!==Number(match[1])||date.month!==Number(match[2])||entry.description!==undefined&&typeof entry.description!=='string'||entry.split!==undefined&&(!entry.split||!Number.isFinite(entry.split.full)||entry.split.full<entry.amount||typeof entry.split.paid!=='boolean'))throw new Error(`The backup contains an invalid transaction in ${key}.`);
     }
   }
   const isPlainObject=v=>v&&typeof v==='object'&&!Array.isArray(v);
