@@ -118,6 +118,7 @@ function switchTab(t){
   document.getElementById('tab-'+t).classList.add('active');
   document.getElementById('nav-'+t).classList.add('active');
   activeTab=t;
+  splitPicks=null;
   updateMonthNav();
   document.querySelector('.content').classList.remove('month-next','month-prev');
   document.getElementById('fab').hidden=!(t==='home'||t==='history');
@@ -138,10 +139,11 @@ function renderHome(){
   ensureRecurringEntries(yr,mo);
   const entries=DB.get(yr,mo);
   const income=entries.filter(e=>e.isIncome).reduce((s,e)=>addMoney(s,e.amount),0);
-  const totals={},counts={};
+  const totals={},counts={},owed={};
   for(const e of entries.filter(e=>!e.isIncome)){
     totals[e.category]=addMoney(totals[e.category]||0,e.amount);
     counts[e.category]=(counts[e.category]||0)+1;
+    owed[e.category]=addMoney(owed[e.category]||0,splitOwed(e));
   }
   const spent=Object.values(totals).reduce((s,v)=>addMoney(s,v),0);
   const balance=money(income-spent);
@@ -156,6 +158,8 @@ function renderHome(){
     ${spendingComparison(spent)}
   </div>`;
 
+  renderRepayBox();
+
   // largest first
   const active=cats.filter(c=>(totals[c.id]||0)>0).sort((a,b)=>totals[b.id]-totals[a.id]);
   document.getElementById('catBreakdown').innerHTML=active.length
@@ -167,6 +171,7 @@ function renderHome(){
             <div class="cat-top"><span class="cat-name">${escHtml(c.label)}</span><span class="cat-amount">${eur(v)}</span></div>
             <div class="cat-bar-bg"><div class="cat-bar" style="width:${pct}%;background:${c.color}"></div></div>
             <div class="cat-pct">${n} transaction${n===1?'':'s'} · ${ps}% of spending</div>
+            ${owed[c.id]>0?`<div class="cat-owed">To be repaid ${eur(owed[c.id])}</div>`:''}
           </div>
           <div class="cat-go" aria-hidden="true">›</div>
         </button>`;

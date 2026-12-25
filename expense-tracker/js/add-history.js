@@ -141,6 +141,10 @@ function saveEntry(){
   };
   const wasEditing=editingEntryId!==null;
   if(wasEditing){
+    // the form shows a split purchase's full price; keep the split and count half of the new price
+    const split=DB.get(editingEntryYear,editingEntryMonth).find(e=>e.id===editingEntryId)?.split;
+    if(split&&transaction.isIncome) transaction.split=undefined;
+    else if(split){ transaction.amount=splitHalf(amt); transaction.split={...split,full:amt}; }
     const updated=DB.update(editingEntryYear,editingEntryMonth,ey,em,editingEntryId,transaction);
     if(!updated){showEntryError('This transaction could not be found. Return to history and try again.','amtInput');return;}
     yr=ey;mo=em;
@@ -155,6 +159,7 @@ function resetEntryForm(){
   editingEntryId=null;
   editingEntryYear=null;
   editingEntryMonth=null;
+  renderSplitNote(null);
   document.getElementById('amtInput').value=''; fitAmountInput();
   document.getElementById('descInput').value='';
   document.getElementById('dateInput').value=localDateString();
@@ -179,7 +184,8 @@ function startEditEntry(id,y=yr,m=mo){
   setType(entry.isIncome?'income':'expense');
   selCat=entry.isIncome?null:entry.category;
   buildCatGrid();
-  document.getElementById('amtInput').value=entry.amount.toFixed(2); fitAmountInput();
+  document.getElementById('amtInput').value=(entry.split?.full??entry.amount).toFixed(2); fitAmountInput();
+  renderSplitNote(entry);
   document.getElementById('descInput').value=entry.description||'';
   document.getElementById('dateInput').value=entry.date||localDateString();
   document.getElementById('entryFormActions').classList.add('editing');
@@ -228,6 +234,7 @@ function renderHistory(){
   document.getElementById('historyClear').hidden=!query&&typeFilter==='all'&&!categoryFilter.value;
   const summary=document.getElementById('historySummary');
   if(!allEntries.length){
+    renderSplitBar([],'');
     document.getElementById('historyList').innerHTML=`<div class="empty"><div class="icon">📋</div><p>${historyScope==='all'?'No entries yet.':'No entries this month yet.'}</p></div>`;
     summary.hidden=true;
     return;
@@ -235,7 +242,7 @@ function renderHistory(){
   const sorted=allEntries
     .filter(entry=>{
       const category=getCatById(entry.category);
-      const searchable=[entry.description||'',category.label,entry.amount.toFixed(2),String(entry.amount),entry.date||'',entry.isIncome?'income':'expense'];
+      const searchable=[entry.description||'',category.label,entry.amount.toFixed(2),String(entry.amount),entry.split?entry.split.full.toFixed(2):'',entry.date||'',entry.isIncome?'income':'expense'];
       const matchesQuery=!query||searchable.some(value=>String(value).toLocaleLowerCase().includes(query)||String(value).toLocaleLowerCase().includes(normalizedQuery));
       const matchesType=typeFilter==='all'||(typeFilter==='income'?entry.isIncome:!entry.isIncome);
       const matchesCategory=!categoryFilter.value||entry.category===categoryFilter.value;
@@ -243,6 +250,7 @@ function renderHistory(){
     })
     .sort((a,b)=>new Date(b.date)-new Date(a.date));
   if(!sorted.length){
+    renderSplitBar([],'');
     document.getElementById('historyList').innerHTML='<div class="empty"><div class="icon">🔎</div><p>No transactions match these filters.</p></div>';
     summary.hidden=true;
     return;
@@ -255,6 +263,7 @@ function renderHistory(){
   const totalClass=sumExpense>0&&sumIncome>0?'':(sumIncome>0?'grn':'red');
   summary.hidden=false;
   summary.innerHTML=`<span>${sorted.length} transaction${sorted.length===1?'':'s'}</span><span class="history-summary-total ${totalClass}">${totalParts.join(' · ')||eur(0)}</span>`;
+  renderSplitBar(sorted,categoryFilter.value);
   openSwipeRow=null;
   const today=localDateString(),yesterdayDate=new Date(); yesterdayDate.setDate(yesterdayDate.getDate()-1);
   const yesterday=localDateString(yesterdayDate);
@@ -275,10 +284,10 @@ function renderHistory(){
         <button class="swipe-del" type="button" onclick="delEntry(${jsArg(e.id)},${e.y},${e.m})"><span aria-hidden="true">✕</span>Delete</button>
       </div>
       <div class="entry-item">
-      <div class="entry-dot" style="background:${color}"></div>
+      ${splitMark(e,color)}
       <div class="entry-info">
         <div class="entry-desc">${escHtml(e.description||'—')}</div>
-        <div class="entry-meta">${e.isIncome?'Income':escHtml(cat.label)}</div>
+        <div class="entry-meta">${e.isIncome?'Income':escHtml(cat.label)}${splitMeta(e)}</div>
       </div>
       <div class="entry-amt ${e.isIncome?'grn':'red'}">${e.isIncome?'+':'-'}${eur(e.amount)}</div>
       </div>
@@ -330,7 +339,7 @@ function initSwipeRows(){
     swipe={row,item,x:event.clientX,y:event.clientY,base:row===openSwipeRow?SWIPE_OPEN:0,dx:0,moved:false};
   });
   list.addEventListener('pointermove',event=>{
-    if(!swipe) return;
+    if(!swipe||splitPicks) return;
     const dx=event.clientX-swipe.x,dy=event.clientY-swipe.y;
     if(!swipe.moved){
       if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy)) return;
@@ -346,7 +355,8 @@ function initSwipeRows(){
     row.classList.remove('dragging');
     if(!moved){
       if(event.type==='pointercancel') return;
-      if(openSwipeRow) closeSwipeRow();
+      if(splitPicks) toggleSplitPick(row.dataset.id);
+      else if(openSwipeRow) closeSwipeRow();
       else startEditEntry(row.dataset.id,Number(row.dataset.y),Number(row.dataset.m));
       return;
     }
