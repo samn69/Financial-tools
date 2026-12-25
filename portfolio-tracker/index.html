@@ -389,6 +389,10 @@ body.sp-open{overflow:hidden;}
       <button type="button" class="move-text" id="eventText"></button>
       <button type="button" class="move-close" onclick="hideEventLine()" aria-label="Hide this reminder">×</button>
     </div>
+    <div class="move-line event-line" id="weightLine" role="status" hidden>
+      <button type="button" class="move-text" id="weightLineText" onclick="goToWeights()"></button>
+      <button type="button" class="move-close" onclick="hideWeightLine()" aria-label="Hide this reminder">×</button>
+    </div>
     <div class="move-line" id="moveLine" role="status" hidden>
       <button type="button" class="move-text" id="moveText" onclick="openMoveDetails()"></button>
       <button type="button" class="move-close" onclick="hideMoveLine()" aria-label="Hide until the next price update">×</button>
@@ -675,7 +679,12 @@ function getData(){ try{return JSON.parse(localStorage.getItem('pt_data')||'{}')
 function saveData(d){ localStorage.setItem('pt_data',JSON.stringify(d)); localStorage.setItem(DRIVE_PENDING_KEY,'1'); scheduleDriveSync(); }
 function getMonths(){ return Object.keys(getData()).sort(); }
 // built-in and added stocks alike; an added one used to show its id instead of its name
-function getStock(id){ return getAllStocks().find(s=>s.id===id)||{id,name:id,emoji:'📊'}; }
+function getStock(id){ return getAllStocks().find(s=>s.id===id)||{id,name:nameFromId(id),emoji:'📊'}; }
+// A stock removed before removing kept its name: "custom_tesla_m1x2y3" reads "Tesla".
+function nameFromId(id){
+  const m=/^custom_(.+)_[a-z0-9]+$/.exec(id), t=m?m[1].replace(/_+/g,' ').trim():'';
+  return t?t[0].toUpperCase()+t.slice(1):id;
+}
 // Held = a value in the latest month; sold = values before it but none in it (#179). Automatic:
 // a stock that gets a value again in a later month is held again.
 function stockStatus(id,months=getMonths(),data=getData()){
@@ -852,6 +861,21 @@ function weightedChain(from,to,months=getMonths(),data=getData(),weights,only){
   }
   return steps?parseFloat(((growth-1)*100).toFixed(2)):null;
 }
+// Held stocks My portfolio leaves out because they have no weight: named at the top of Overview.
+// × hides the line for those stocks; another one without a weight brings it back.
+const WEIGHT_HIDDEN_KEY='pt_weight_line_hidden';
+function stocksWithoutWeight(){
+  const latest=getMonths().at(-1), shares=latest?weightShares(latest):null;
+  return shares?Object.keys(getData()[latest]).filter(id=>shares[id]===undefined):[];
+}
+function renderWeightLine(){
+  const hidden=readStoredList(WEIGHT_HIDDEN_KEY), ids=stocksWithoutWeight(), line=document.getElementById('weightLine');
+  line.hidden=ids.every(id=>hidden.includes(id));
+  if(line.hidden)return;
+  const names=ids.slice(0,3).map(id=>{const s=getStock(id);return `${s.emoji} <b>${escHtml(s.name)}</b>`;}).join(', ')+(ids.length>3?` and ${ids.length-3} more`:'');
+  document.getElementById('weightLineText').innerHTML=`⚖️ ${names} ${ids.length>1?'have':'has'} no weight yet, so My portfolio doesn't count ${ids.length>1?'them':'it'}. <span class="move-why">Set weight ›</span>`;
+}
+function hideWeightLine(){ writeStoredList(WEIGHT_HIDDEN_KEY,stocksWithoutWeight()); renderWeightLine(); }
 // The weights narrowed to some stocks (a region or type), or as they are without `only`.
 function onlyWeights(w,only){
   if(!w||!only)return w;
@@ -908,9 +932,9 @@ function setChartRange(r,btn){
   renderOverview();
 }
 // When not every month fits as a label, show every n-th one counted back from the newest, so the
-// latest month always keeps its label (#150). About one label per 46px of chart width.
+// latest month always keeps its label (#150). About one label per 64px of chart width.
 function monthTickLabel(value,index,ticks){
-  const n=ticks.length, fit=Math.max(2,Math.floor(this.chart.width/46));
+  const n=ticks.length, fit=Math.max(2,Math.floor(this.chart.width/64));
   const step=Math.ceil(n/fit);
   return (n-1-index)%step===0?this.getLabelForValue(value):'';
 }
@@ -926,6 +950,7 @@ function renderOverview(){
   renderHeader();
   renderEstimate();
   renderEventLine();
+  renderWeightLine();
   const months=getMonths(); const data=getData();
   const latest=months[months.length-1];
   const prev=months[months.length-2];
@@ -1217,6 +1242,7 @@ async function loadPrices(){
   renderNewsToday(); // the summary line on News needs only prices
   if(newsPayload)renderNewsHoldings(); // moves per stock on the News tab
 }
+const MOST_PRICED=0.8;
 function computeEstimate(){
   const latest=getMonths().at(-1);
   const holdings=pricesData?.holdings;
@@ -1232,12 +1258,16 @@ function computeEstimate(){
   }
   if(!rows.length)return null;
   rows.sort((a,b)=>b.move-a.move);
-  return {latest,rows,missing,newestAt};
+  // Just after a month ends only Bitcoin has traded, so only it has that month's close. A total then
+  // would be Bitcoin's move alone: it waits until most of the followed holdings (by share) have one.
+  const shares=weightShares(latest)||{}, size=ids=>ids.reduce((t,id)=>t+(getWeights()?shares[id]||0:1),0);
+  const have=size(rows.map(r=>r.id)), waiting=size(missing.filter(id=>holdings[id]));
+  return {latest,rows,missing,newestAt,ready:have>0&&have/(have+waiting)>=MOST_PRICED};
 }
 // The portfolio's move since the latest month-end: each holding's live move, by its share then.
 // `covered` is how much of the portfolio has a live price; the move is over that part.
 function weightedEstimate(est){
-  const shares=est?weightShares(est.latest):null;
+  const shares=est?.ready?weightShares(est.latest):null;
   if(!shares)return null;
   let move=0,covered=0;
   for(const r of est.rows){const w=shares[r.id];if(w){move+=w*r.move;covered+=w;}}
@@ -1246,11 +1276,14 @@ function weightedEstimate(est){
 // "December so far: +2.11%" under the chart's big number, which stops at the latest month: the
 // same live move as in Month in Review. "Since end of Nov 2026" when the prices are further on than
 // the month after. Not on vs Market, whose number is a comparison.
+const WAITING_TEXT='This month so far: waiting for the stock markets to open';
 function renderMonthSoFar(){
   const el=document.getElementById('chartNow'), est=computeEstimate();
-  const move=!est?null:getWeights()?weightedEstimate(est)?.move??null:est.rows.reduce((t,r)=>t+r.move,0)/est.rows.length;
-  el.hidden=move===null||chartMode==='market';
+  const waiting=!!est&&!est.ready;
+  const move=!est||waiting?null:getWeights()?weightedEstimate(est)?.move??null:est.rows.reduce((t,r)=>t+r.move,0)/est.rows.length;
+  el.hidden=(move===null&&!waiting)||chartMode==='market';
   if(el.hidden)return;
+  if(waiting){el.textContent=WAITING_TEXT;return;}
   const at=new Date(est.newestAt), [y,m]=est.latest.split('-').map(Number);
   const next=(at.getFullYear()-y)*12+at.getMonth()+1-m===1;
   el.innerHTML=`${next?at.toLocaleDateString('en-US',{month:'long'})+' so far':'Since end of '+monthLabel(est.latest)}: <b class="${move>=0?'pos':'neg'}">${fmtPct(move)}</b>`;
@@ -1274,7 +1307,7 @@ function computeAllocation(est=computeEstimate()){
   const latest=getMonths().at(-1), weights=getWeights();
   const shares=latest&&weights?weightShares(latest,getData(),weightsFor(latest,weights)):null;
   if(!shares)return null;
-  const fresh=est&&est.latest===latest&&Date.now()-new Date(est.newestAt).getTime()<=PRICES_STALE_MS;
+  const fresh=est?.ready&&est.latest===latest&&Date.now()-new Date(est.newestAt).getTime()<=PRICES_STALE_MS;
   const moves=fresh?Object.fromEntries(est.rows.map(r=>[r.id,r.move])):{};
   const now=Object.entries(shares).map(([id,w])=>({id,v:w*(1+(moves[id]||0)/100)}));
   const total=now.reduce((t,r)=>t+r.v,0);
@@ -1363,7 +1396,7 @@ function openGroup(kind,key){
   const thisYear=from&&from<latest?weightedChain(from,latest,months,data,undefined,only):null;
   const est=computeEstimate(), shares=latest?weightShares(latest):null;
   let live=null;
-  if(est&&shares&&Date.now()-new Date(est.newestAt).getTime()<=PRICES_STALE_MS){
+  if(est?.ready&&shares&&Date.now()-new Date(est.newestAt).getTime()<=PRICES_STALE_MS){
     let m=0,c=0; for(const r of est.rows)if(only.has(r.id)&&shares[r.id]){m+=shares[r.id]*r.move;c+=shares[r.id];}
     if(c)live=m/c;
   }
@@ -1485,8 +1518,10 @@ function renderEstimate(){
     `Each holding's price move since the end of ${monthLabel(est.latest)}.`;
   // Holdings the price job doesn't follow are named, not silently left out (#160).
   const missing=document.getElementById('estimateMissing');
+  const names=ids=>ids.map(id=>getStock(id).name).join(', ')+'.';
+  const wait=est.missing.filter(id=>pricesData.holdings[id]), none=est.missing.filter(id=>!pricesData.holdings[id]);
   missing.hidden=!est.missing.length;
-  missing.textContent=est.missing.length?'No live price: '+est.missing.map(id=>getStock(id).name).join(', ')+'.':'';
+  missing.textContent=[wait.length?`Waiting for the first price after ${monthLabel(est.latest)}: ${names(wait)}`:'',none.length?`No live price: ${names(none)}`:''].filter(Boolean).join(' ');
 }
 document.addEventListener('visibilitychange',()=>{
   if(document.visibilityState==='visible'&&Date.now()-pricesLoadedAt>PRICES_RELOAD_MS){loadPrices();loadRates();}
@@ -2460,7 +2495,8 @@ function computeYearReview(year,months,data){
       if(len>(streak?.len||0))streak={id,dir,len};
     }
   }
-  return {year,ytd,market,up:avgMoves.filter(x=>x.d>0).length,down:avgMoves.filter(x=>x.d<0).length,total:avgMoves.length,best,worst,streak:streak&&streak.len>=2?streak:null};
+  const marketSoon=market===null&&!!bBase&&bBase!==`${year}-12`&&!bench[`${year}-12`];
+  return {year,ytd,market,marketSoon,up:avgMoves.filter(x=>x.d>0).length,down:avgMoves.filter(x=>x.d<0).length,total:avgMoves.length,best,worst,streak:streak&&streak.len>=2?streak:null};
 }
 function showYearReview(year=latestReviewYear()){
   const r=year&&computeYearReview(year,getMonths(),getData());
@@ -2479,6 +2515,7 @@ function showYearReview(year=latestReviewYear()){
         w&&w.month>`${r.year}-12`?`estimated from the weights set for ${monthLabel(w.month)}`:''].filter(Boolean);
       return portfolioRow(mine,parts.join(' · '));
     })()}
+    ${r.marketSoon?`<p class="estimate-note" style="margin-bottom:14px">The comparison with ${escHtml(pricesData.benchmark.name)} comes after the stock markets open in January.</p>`:''}
     <div class="recap-count"><div><b class="pos">${r.up}</b>month${r.up===1?'':'s'} up</div><div><b class="neg">${r.down}</b>month${r.down===1?'':'s'} down</div>${r.total-r.up-r.down?`<div><b>${r.total-r.up-r.down}</b>unchanged</div>`:''}</div>
     ${top?`<div class="recap-lbl">Best stock of the year</div>${recapRow(top.id,pct(top.ytd))}`:''}
     ${bottom?`<div class="recap-lbl">Worst stock of the year</div>${recapRow(bottom.id,pct(bottom.ytd))}`:''}
@@ -2500,10 +2537,10 @@ function getAllStocks(){ return [...STOCKS, ...getCustomStocks()]; }
 
 function renderManage(){
   renderOverviewLayout();
-  const customIds=new Set(getCustomStocks().map(s=>s.id));
+  const custom=getCustomStocks(), customIds=new Set(custom.map(s=>s.id)), removed=new Set(custom.filter(s=>s.removed).map(s=>s.id));
   const months=getMonths(), data=getData();
   const groups={held:[],sold:[],watch:[],none:[]};
-  getAllStocks().forEach(s=>{const st=stockStatus(s.id,months,data);groups[st.kind==='none'&&s.watch?'watch':st.kind].push({s,st});});
+  getAllStocks().filter(s=>!removed.has(s.id)).forEach(s=>{const st=stockStatus(s.id,months,data);groups[st.kind==='none'&&s.watch?'watch':st.kind].push({s,st});});
   const row=({s,st})=>`<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)">
       <span style="font-size:20px">${s.emoji}</span>
       <span style="flex:1;font-size:14px;font-weight:500;min-width:0">${escHtml(s.name)}${st.kind==='sold'?`<span class="perf-sub">Sold · last value ${monthLabel(st.last)}</span>`:''}${groupPickers(s.id)}</span>
@@ -2608,19 +2645,25 @@ function addNewStock(){
   if(!name){toast('Enter a stock name');return;}
   const id='custom_'+name.toLowerCase().replace(/[^a-z0-9]/g,'_').slice(0,20)+'_'+Date.now().toString(36);
   const custom=getCustomStocks();
-  if(custom.find(s=>s.name===name)||STOCKS.find(s=>s.name===name)){toast('Stock already exists');return;}
-  custom.push({id,name,emoji});
-  saveCustomStocks(custom);
+  const again=custom.find(s=>s.removed&&s.name.toLowerCase()===name.toLowerCase());
+  if(again)bringBackStock(again.id);
+  else if(custom.find(s=>s.name===name)||STOCKS.find(s=>s.name===name)){toast('Stock already exists');return;}
+  else{custom.push({id,name,emoji});saveCustomStocks(custom);}
   document.getElementById('newStockEmoji').value='';
   document.getElementById('newStockName').value='';
   renderManage();
   toast('✓ '+name+' added!');
 }
 
+function bringBackStock(id){
+  const custom=getCustomStocks(), s=custom.find(x=>x.id===id&&x.removed);
+  if(s){delete s.removed;saveCustomStocks(custom);}
+}
 function removeStock(id){
   if(!confirm('Remove this stock? Its historical data will be kept.')) return;
-  const custom=getCustomStocks().filter(s=>s.id!==id);
-  saveCustomStocks(custom);
+  // With months in History it stays in the list, marked, so those keep its name and an import finds it again
+  const kept=stockStatus(id).kind!=='none';
+  saveCustomStocks(getCustomStocks().flatMap(s=>s.id!==id?[s]:kept?[{...s,removed:true}]:[]));
   renderManage();
   toast('Removed');
 }
@@ -3041,7 +3084,7 @@ function findOrCreateImportStock(name){
   const trimmed=String(name||'').trim();
   if(!trimmed)return null;
   const existing=getAllStocks().find(s=>s.name.toLowerCase()===trimmed.toLowerCase());
-  if(existing)return existing;
+  if(existing){bringBackStock(existing.id);return existing;}
   const id='custom_'+trimmed.toLowerCase().replace(/[^a-z0-9]/g,'_').slice(0,20)+'_'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
   const custom=getCustomStocks();
   const stock={id,name:trimmed,emoji:'📊'};
@@ -3261,6 +3304,7 @@ function applyGridImport(){
       if(e.status==='same')continue;
       const stock=e.stockId?{id:e.stockId}:findOrCreateImportStock(e.name);
       data[m.month][stock.id]={pct:e.next.pct};
+      bringBackStock(stock.id);
       count++;
     }
   }

@@ -1,9 +1,17 @@
 name: Portfolio Tracker News
 
 on:
+  # GitHub skips many scheduled runs when it is busy (every 4 hours ran 2 to 3 times a day), so
+  # this asks more often: hourly while the markets are open (07-21 UTC, Mon-Fri), else every 2 hours.
   schedule:
-    - cron: '17 */4 * * *'
+    - cron: '17 7-21 * * 1-5'
+    - cron: '47 */2 * * *'
   workflow_dispatch: {}
+
+# Two runs at once would both try to push; the second waits for the first.
+concurrency:
+  group: portfolio-news
+  cancel-in-progress: false
 
 permissions:
   contents: write
