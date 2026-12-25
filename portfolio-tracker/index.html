@@ -389,6 +389,10 @@ body.sp-open{overflow:hidden;}
       <button type="button" class="move-text" id="eventText"></button>
       <button type="button" class="move-close" onclick="hideEventLine()" aria-label="Hide this reminder">×</button>
     </div>
+    <div class="move-line event-line" id="calmLine" role="status" hidden>
+      <div class="move-text" id="calmText" style="cursor:default"></div>
+      <button type="button" class="move-close" onclick="hideCalmLine()" aria-label="Hide this message">×</button>
+    </div>
     <div class="move-line event-line" id="weightLine" role="status" hidden>
       <button type="button" class="move-text" id="weightLineText" onclick="goToWeights()"></button>
       <button type="button" class="move-close" onclick="hideWeightLine()" aria-label="Hide this reminder">×</button>
@@ -861,6 +865,38 @@ function weightedChain(from,to,months=getMonths(),data=getData(),weights,only){
   }
   return steps?parseFloat(((growth-1)*100).toFixed(2)):null;
 }
+// ── A CALM WORD AFTER A BAD MONTH ────────────────────────────────────
+// When My portfolio fell CALM_FALL_PCT or more in the latest month: how often it fell as much before,
+// and how long it took to come back. That is only said when it came back every time. × hides it for that month.
+const CALM_FALL_PCT=3;
+const CALM_HIDDEN_KEY='pt_calm_hidden';
+function monthsApart(a,b){return (+b.slice(0,4)-a.slice(0,4))*12+(+b.slice(5)-a.slice(5));}
+function computeCalm(months=getMonths(),data=getData()){
+  if(!getWeights())return null;
+  const moves=months.slice(1).map((m,i)=>({prev:months[i],m,d:monthsApart(months[i],m)===1?weightedChain(months[i],m,months,data):null})).filter(x=>x.d!==null);
+  const last=moves.at(-1);
+  if(!last||last.m!==months.at(-1)||last.d>-CALM_FALL_PCT)return null;
+  const before=moves.slice(0,-1).filter(x=>x.d<=last.d);
+  // months from the end of that fall until the portfolio was back where it was before it
+  const back=before.map(x=>{const m=months.find(y=>y>x.m&&weightedChain(x.prev,y,months,data)>=0);return m?monthsApart(x.m,m):null;});
+  return {month:last.m,first:moves[0].prev,fall:-last.d,times:before.length,back:back.length&&back.every(n=>n!==null)?[Math.min(...back),Math.max(...back)]:null};
+}
+function renderCalmLine(){
+  const line=document.getElementById('calmLine'), c=computeCalm();
+  let hidden=null; try{hidden=localStorage.getItem(CALM_HIDDEN_KEY);}catch(e){}
+  line.hidden=!c||hidden===c.month;
+  if(line.hidden)return;
+  const name=new Date(c.month+'-15T12:00:00').toLocaleDateString('en-US',{month:'long'}), times=c.times===1?'once':`${c.times} times`;
+  const span=c.back&&(c.back[0]===c.back[1]?`${c.back[0]} month${c.back[0]>1?'s':''}`:`${c.back[0]} to ${c.back[1]} months`);
+  document.getElementById('calmText').innerHTML=`🌧️ <b>Your portfolio fell ${c.fall.toFixed(1)}% in ${name}.</b><br>`
+    +(!c.times?`That's its biggest fall in one month since ${monthLabel(c.first)}. One month says little about the long run.`
+      :`It fell this much ${times} before${c.back?`, and came back ${c.times>1?'every time, ':''}after ${span}`:''}. Falls like this are normal.`);
+}
+function hideCalmLine(){
+  const c=computeCalm();
+  if(c)try{localStorage.setItem(CALM_HIDDEN_KEY,c.month);}catch(e){}
+  document.getElementById('calmLine').hidden=true;
+}
 // Held stocks My portfolio leaves out because they have no weight: named at the top of Overview.
 // × hides the line for those stocks; another one without a weight brings it back.
 const WEIGHT_HIDDEN_KEY='pt_weight_line_hidden';
@@ -950,6 +986,7 @@ function renderOverview(){
   renderHeader();
   renderEstimate();
   renderEventLine();
+  renderCalmLine();
   renderWeightLine();
   const months=getMonths(); const data=getData();
   const latest=months[months.length-1];
@@ -1233,6 +1270,7 @@ async function loadPrices(){
   if(chartMode==='market'||chartRange==='12m')renderOverview(); // these lines come from prices.json
   renderMonthSoFar();
   // the monthly moves come from the month-end prices
+  renderCalmLine();
   renderMonthSummary(getMonths(),getData());
   if(document.getElementById('tab-history').classList.contains('active')){
     const wrap=document.getElementById('heatWrap'), at=wrap.scrollLeft;
@@ -2504,17 +2542,15 @@ function showYearReview(year=latestReviewYear()){
   const move=d=>`<span class="${d>=0?'pos':'neg'}">${moveText(d)}</span>`;
   const pct=v=>`<span class="${v>=0?'pos':'neg'}">${fmtPct(v)}</span>`;
   const rows=r.ytd.rows, top=rows[0], bottom=rows.length>1?rows.at(-1):null;
-  const diff=r.market===null||r.ytd.avg===null?null:parseFloat((r.ytd.avg-r.market).toFixed(2));
+  // with weights set, My portfolio's year is the big number and the average a row, as in the month recap
+  const mine=r.ytd.mine, lead=mine===null?r.ytd.avg:mine, w=getWeights();
+  const diff=r.market===null||lead===null?null:parseFloat((lead-r.market).toFixed(2));
+  const versus=r.market===null?'':`${escHtml(pricesData?.benchmark?.name||'the market')} ${pct(r.market)} · <span class="${diff>=0?'pos':'neg'}">${Math.abs(diff).toFixed(2)} pts ${diff>=0?'ahead':'behind'}</span>`;
   openRecapPage(`    <h2 class="sp-name" id="recapTitle">🗓️ ${r.year} in Review</h2>
-    <div class="recap-avg ${r.ytd.avg>=0?'pos':'neg'}">${fmtPct(r.ytd.avg)}</div>
-    <div class="recap-sub">Average of your stocks over ${r.year}${r.market===null?'':` · ${escHtml(pricesData?.benchmark?.name||'the market')} ${pct(r.market)} · <span class="${diff>=0?'pos':'neg'}">${Math.abs(diff).toFixed(2)} pts ${diff>=0?'ahead':'behind'}</span>`}</div>
-    ${(()=>{
-      const mine=r.ytd.mine;if(mine===null)return '';
-      const d=r.market===null?null:parseFloat((mine-r.market).toFixed(2)), w=getWeights();
-      const parts=[d===null?'':`${Math.abs(d).toFixed(2)} pts ${d>=0?'ahead of':'behind'} ${escHtml(pricesData?.benchmark?.name||'the market')}`,
-        w&&w.month>`${r.year}-12`?`estimated from the weights set for ${monthLabel(w.month)}`:''].filter(Boolean);
-      return portfolioRow(mine,parts.join(' · '));
-    })()}
+    <div class="recap-avg ${lead>=0?'pos':'neg'}">${fmtPct(lead)}</div>
+    ${mine===null?`<div class="recap-sub">Average of your stocks over ${r.year}${versus?' · '+versus:''}</div>`
+    :`<div class="recap-sub">💼 My portfolio in ${r.year}${versus?'<br>'+versus:''}${w&&w.month>`${r.year}-12`?`<br>Estimated from the weights set for ${monthLabel(w.month)}`:''}</div>
+    <div class="perf-row"><span>Average of your stocks<span class="perf-sub">Every stock counted equally</span></span>${pct(r.ytd.avg)}</div>`}
     ${r.marketSoon?`<p class="estimate-note" style="margin-bottom:14px">The comparison with ${escHtml(pricesData.benchmark.name)} comes after the stock markets open in January.</p>`:''}
     <div class="recap-count"><div><b class="pos">${r.up}</b>month${r.up===1?'':'s'} up</div><div><b class="neg">${r.down}</b>month${r.down===1?'':'s'} down</div>${r.total-r.up-r.down?`<div><b>${r.total-r.up-r.down}</b>unchanged</div>`:''}</div>
     ${top?`<div class="recap-lbl">Best stock of the year</div>${recapRow(top.id,pct(top.ytd))}`:''}
