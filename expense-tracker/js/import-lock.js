@@ -70,6 +70,45 @@ function findOrCreateImportCategory(label){
   saveCats(cats);
   return newCat;
 }
+// Banks write the type in their own words. A word that isn't known falls back to the sign of the
+// amount, but only when the file uses minus signs; otherwise it counts as an expense.
+const IMPORT_INCOME_TYPES=['income','credit','cr','deposit'];
+const IMPORT_EXPENSE_TYPES=['expense','debit','dr','withdrawal'];
+function importIsIncome(type,amount,fileHasMinus){
+  if(IMPORT_INCOME_TYPES.includes(type))return true;
+  if(IMPORT_EXPENSE_TYPES.includes(type))return false;
+  return amount>0&&(!type||fileHasMinus);
+}
+function readImportRows(rows){
+  const amounts=rows.map(row=>parseImportAmount(findImportField(row,'amount')));
+  const fileHasMinus=amounts.some(amount=>amount<0);
+  const found=[];
+  let skipped=0;
+  rows.forEach((row,i)=>{
+    const date=parseImportDate(findImportField(row,'date')),amount=amounts[i];
+    if(!date||!Number.isFinite(amount)||amount===0){skipped++;return;}
+    const isIncome=importIsIncome(String(findImportField(row,'type')||'').trim().toLowerCase(),amount,fileHasMinus);
+    const categoryLabel=String(findImportField(row,'categ')||'').trim()||'Imported';
+    const description=String(findImportField(row,'desc')||'').trim()||(isIncome?'Income':categoryLabel);
+    found.push({date,amount:Math.abs(amount),isIncome,categoryLabel,description});
+  });
+  return {found,skipped};
+}
+// Leaves out rows already saved. Each saved entry accounts for one row, so two equal purchases
+// in the same file are both kept the first time. A split purchase matches by its half or full price.
+function withoutRepeats(rows){
+  const same=(row,e)=>e.date===row.date&&!!e.isIncome===row.isIncome&&(e.amount===row.amount||e.split?.full===row.amount)
+    &&(e.description||'').trim().toLowerCase()===row.description.toLowerCase();
+  const months=new Map();
+  return rows.filter(row=>{
+    const {year,month}=dateParts(row.date),key=`${year}-${month}`;
+    if(!months.has(key))months.set(key,DB.get(year,month-1));
+    const saved=months.get(key),index=saved.findIndex(e=>same(row,e));
+    if(index<0)return true;
+    saved.splice(index,1);
+    return false;
+  });
+}
 async function handleSpreadsheetImport(file){
   clearImportError();
   if(!file)return;
@@ -81,33 +120,20 @@ async function handleSpreadsheetImport(file){
     const workbook=XLSX.read(data,isCsv?{type:'string',raw:true}:{type:'array'});
     const sheetName=workbook.SheetNames.find(name=>/entries|transactions/i.test(name))||workbook.SheetNames[workbook.SheetNames.length-1];
     const rows=XLSX.utils.sheet_to_json(workbook.Sheets[sheetName],{defval:''});
-    let imported=0,skipped=0;
-    for(const row of rows){
-      const date=parseImportDate(findImportField(row,'date'));
-      const amount=parseImportAmount(findImportField(row,'amount'));
-      const typeValue=String(findImportField(row,'type')||'').trim().toLowerCase();
-      const categoryLabel=findImportField(row,'categ');
-      const description=findImportField(row,'desc');
-      if(!date||!Number.isFinite(amount)||amount===0){skipped++;continue;}
-      const isIncome=typeValue?typeValue==='income':amount>0;
-      let categoryId='income';
-      if(!isIncome){
-        const category=findOrCreateImportCategory(categoryLabel)||findOrCreateImportCategory('Imported');
-        categoryId=category.id;
-      }
-      const parts=dateParts(date);
-      DB.add(parts.year,parts.month-1,{
-        amount:Math.abs(amount),
-        description:String(description||'').trim()||(isIncome?'Income':getCatById(categoryId).label),
-        category:categoryId,
-        isIncome,
-        date,
-      });
-      imported++;
+    const {found,skipped}=readImportRows(rows);
+    const fresh=withoutRepeats(found),repeats=found.length-fresh.length;
+    if(repeats&&!fresh.length){showImportError(`Nothing was imported: ${repeats===1?'the entry in this file is':`all ${repeats} entries in this file are`} already in the app.`);return;}
+    if(repeats&&!confirm(`${repeats} of the ${found.length} entries in this file ${repeats===1?'is':'are'} already in the app (same date, amount and description).\n\nOK: import only the ${fresh.length} new one${fresh.length===1?'':'s'}.\nCancel: import nothing.`))return;
+    for(const row of fresh){
+      const category=row.isIncome?'income':findOrCreateImportCategory(row.categoryLabel).id;
+      const parts=dateParts(row.date);
+      DB.add(parts.year,parts.month-1,{amount:row.amount,description:row.description,category,isIncome:row.isIncome,date:row.date});
     }
+    const imported=fresh.length;
+    descIndex=null;
     renderSettings();
     if(activeTab==='home')renderHome();
-    toast(`Imported ${imported} transaction${imported===1?'':'s'}${skipped?`, skipped ${skipped}`:''}`);
+    toast(`Imported ${imported} transaction${imported===1?'':'s'}${repeats?`, left out ${repeats} already here`:''}${skipped?`, skipped ${skipped}`:''}`);
   }catch(error){
     showImportError(`Could not import this file. ${error.message}`);
   }finally{
