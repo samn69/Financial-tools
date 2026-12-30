@@ -2,7 +2,6 @@
 initAppLock();
 applyCurrency();
 document.getElementById('monthLabel').textContent=`${MONTHS[mo]} ${yr}`;
-document.getElementById('dateInput').value=localDateString();
 resetEntryForm();
 initSwipeRows();
 initMonthSwipe();

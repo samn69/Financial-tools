@@ -130,7 +130,7 @@ function refresh(){
   if(activeTab==='history')  renderHistory();
   if(activeTab==='export')   renderExport();
   if(activeTab==='settings') renderSettings();
-  if(activeTab==='add')      buildCatGrid();
+  if(activeTab==='add')      { refreshAutoDate(); buildCatGrid(); }
 }
 
 // ── HOME ───────────────────────────────────────────────────────────────────

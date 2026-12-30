@@ -5,6 +5,12 @@ function fitAmountInput(){
   const amount=document.getElementById('amtInput');
   amount.style.width=`${Math.max(4,amount.value.length)+0.6}ch`;
 }
+// The date the form filled in by itself. If the app stays open past midnight it moves on to the
+// new day; a date you picked, or an entry being edited, is left alone.
+let autoDate='';
+function fillTodayDate(){ autoDate=localDateString(); document.getElementById('dateInput').value=autoDate; }
+function refreshAutoDate(){ if(editingEntryId===null&&document.getElementById('dateInput').value===autoDate) fillTodayDate(); }
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) refreshAutoDate(); });
 function openAddFromFab(){
   if(editingEntryId===null) resetEntryForm();
   switchTab('add');
@@ -162,7 +168,7 @@ function resetEntryForm(){
   renderSplitNote(null);
   document.getElementById('amtInput').value=''; fitAmountInput();
   document.getElementById('descInput').value='';
-  document.getElementById('dateInput').value=localDateString();
+  fillTodayDate();
   document.getElementById('entryFormActions').classList.remove('editing');
   document.getElementById('saveEntryButton').textContent='Save Entry';
   document.getElementById('cancelEditButton').hidden=true;
