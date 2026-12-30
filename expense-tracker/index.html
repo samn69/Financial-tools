@@ -59,11 +59,11 @@
 
   <!-- ADD -->
   <div class="tab" id="tab-add">
+    <div class="type-toggle">
+      <button class="type-btn exp on" id="btnExp" onclick="setType('expense')">💸 Expense</button>
+      <button class="type-btn inc" id="btnInc" onclick="setType('income')">💰 Income</button>
+    </div>
     <div class="card">
-      <div class="type-toggle">
-        <button class="type-btn exp on" id="btnExp" onclick="setType('expense')">💸 Expense</button>
-        <button class="type-btn inc" id="btnInc" onclick="setType('income')">💰 Income</button>
-      </div>
       <div class="inp-group amount-hero">
         <label class="inp-lbl" for="amtInput" data-cur="Amount (¤)">Amount (€)</label>
         <div class="amount-row"><span class="amount-cur" aria-hidden="true" data-cur="¤">€</span><input class="inp big" type="text" inputmode="decimal" id="amtInput" placeholder="0.00" oninput="clearEntryError();fitAmountInput()"></div>
