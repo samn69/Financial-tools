@@ -187,15 +187,16 @@ button.cat-item:active { opacity: 0.6; }
 .seg button.on { background: var(--card); color: var(--text); box-shadow: var(--shadow); }
 
 /* ADD FORM */
-/* Add fits on one phone screen: no month bar, small switch, categories four in a row */
+/* Add fits on one phone screen: no month bar, Expense/Income in its own bar, categories four in a row */
 .content:has(> #tab-add.active) { padding-bottom: calc(56px + var(--nav-pad-b)); }
-#tab-add .card { padding: 12px 14px; margin-bottom: 0; }
+#tab-add .card { padding: 16px 14px 12px; margin-bottom: 0; }
 #tab-add .inp-group { margin-bottom: 10px; }
+#tab-add .amount-hero { margin-bottom: 14px; }
 #tab-add .inp-lbl { font-size: 12px; margin-bottom: 4px; }
 #tab-add .inp:not(.big) { padding: 10px 12px; }
 #tab-add .save-btn { padding: 13px; font-size: 16px; }
-.type-toggle { display: grid; grid-template-columns: 1fr 1fr; width: 210px; margin: 0 auto 4px; padding: 3px; background: var(--bg); border-radius: 11px; }
-.type-btn { padding: 7px 4px; border-radius: 9px; border: none; background: none; color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+.type-toggle { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 14px; padding: 3px; background: var(--card); border-radius: 13px; box-shadow: var(--shadow); }
+.type-btn { padding: 9px 4px; border-radius: 10px; border: none; background: none; color: var(--text); font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; transition: all 0.15s; }
 .type-btn.exp.on { background: var(--red-soft); color: var(--red); }
 .type-btn.inc.on { background: var(--green-soft); color: var(--green); }
 .section-lbl { font-size: 12px; font-weight: 500; color: var(--text2); margin-bottom: 6px; }
@@ -225,8 +226,10 @@ button.cat-item:active { opacity: 0.6; }
 .amount-row .inp.big:focus { outline: none; }
 @media (max-height: 600px) {
   .content:has(> #tab-add.active) { padding-top: 6px; }
-  #tab-add .card { padding-block: 8px; }
-  #tab-add .inp-group, .cat-grid { margin-bottom: 6px; }
+  #tab-add .card { padding-block: 6px 8px; }
+  .type-toggle { margin-bottom: 8px; }
+  .type-btn { padding: 6px 4px; }
+  #tab-add .inp-group, #tab-add .amount-hero, .cat-grid { margin-bottom: 6px; }
   #tab-add .inp:not(.big) { padding-block: 7px; }
   #tab-add .save-btn { padding: 10px; }
 }
