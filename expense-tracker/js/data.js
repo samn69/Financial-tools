@@ -69,7 +69,14 @@ function keepPreviousDefaultCats(){
 }
 keepPreviousDefaultCats();
 function saveCats(cats){ saveLocalFinanceData('ft_cats', JSON.stringify(cats)); }
-function getCatById(id){ return getCats().find(c=>c.id===id)||{label:'?',color:'#888',emoji:'❓'}; }
+// Spending whose category was deleted is shown together under this one, so lists always match the
+// total. It is never saved in an entry; tapping it on Home asks for a real category.
+const NO_CATEGORY={id:'__none',label:'No category',color:'#F59E0B',emoji:'⚠️'};
+function getCatById(id){ return getCats().find(c=>c.id===id)||NO_CATEGORY; }
+function shownCatId(id){ return getCatById(id).id; }
+function hasNoCategory(e){ return !e.isIncome&&shownCatId(e.category)===NO_CATEGORY.id; }
+// the categories to list for these totals
+function catsFor(totals){ return totals[NO_CATEGORY.id]?[NO_CATEGORY,...getCats()]:getCats(); }
 function saveLocalFinanceData(key,value){
   localStorage.setItem(key,value);
   localStorage.setItem(DRIVE_PENDING_KEY,'1');

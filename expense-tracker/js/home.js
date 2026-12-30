@@ -135,16 +135,17 @@ function refresh(){
 
 // ── HOME ───────────────────────────────────────────────────────────────────
 function renderHome(){
-  const cats=getCats();
   ensureRecurringEntries(yr,mo);
   const entries=DB.get(yr,mo);
   const income=entries.filter(e=>e.isIncome).reduce((s,e)=>addMoney(s,e.amount),0);
   const totals={},counts={},owed={};
   for(const e of entries.filter(e=>!e.isIncome)){
-    totals[e.category]=addMoney(totals[e.category]||0,e.amount);
-    counts[e.category]=(counts[e.category]||0)+1;
-    owed[e.category]=addMoney(owed[e.category]||0,splitOwed(e));
+    const id=shownCatId(e.category);
+    totals[id]=addMoney(totals[id]||0,e.amount);
+    counts[id]=(counts[id]||0)+1;
+    owed[id]=addMoney(owed[id]||0,splitOwed(e));
   }
+  const cats=catsFor(totals);
   const spent=Object.values(totals).reduce((s,v)=>addMoney(s,v),0);
   const balance=money(income-spent);
   const maxV=Math.max(...Object.values(totals),1);
@@ -160,17 +161,18 @@ function renderHome(){
 
   renderRepayBox();
 
-  // largest first
-  const active=cats.filter(c=>(totals[c.id]||0)>0).sort((a,b)=>totals[b.id]-totals[a.id]);
+  // largest first, after any spending that needs a category
+  const active=cats.filter(c=>(totals[c.id]||0)>0).sort((a,b)=>(b===NO_CATEGORY)-(a===NO_CATEGORY)||totals[b.id]-totals[a.id]);
   document.getElementById('catBreakdown').innerHTML=active.length
     ? active.map(c=>{
         const v=totals[c.id]||0,pct=Math.round(v/maxV*100),ps=spent>0?Math.round(v/spent*100):0,n=counts[c.id];
-        return `<button class="cat-item" type="button" onclick="openCategoryHistory(${jsArg(c.id)})" aria-label="Show ${escHtml(c.label)} transactions">
+        return `<button class="cat-item" type="button" onclick="openHomeCategory(${jsArg(c.id)})" aria-label="${c===NO_CATEGORY?'Choose a category for spending without one':`Show ${escHtml(c.label)} transactions`}">
           <div class="cat-ico" style="--cat-color:${c.color}" aria-hidden="true">${escHtml(c.emoji)}</div>
           <div class="cat-col">
             <div class="cat-top"><span class="cat-name">${escHtml(c.label)}</span><span class="cat-amount">${eur(v)}</span></div>
             <div class="cat-bar-bg"><div class="cat-bar" style="width:${pct}%;background:${c.color}"></div></div>
             <div class="cat-pct">${n} transaction${n===1?'':'s'} · ${ps}% of spending</div>
+            ${c===NO_CATEGORY?`<div class="cat-owed">${n===1?'Its category was':'Their categories were'} deleted. Tap to choose one.</div>`:''}
             ${owed[c.id]>0?`<div class="cat-owed">To be repaid ${eur(owed[c.id])}</div>`:''}
           </div>
           <div class="cat-go" aria-hidden="true">›</div>

@@ -7,7 +7,7 @@ function getTotals(){
   const entries=DB.get(yr,mo);
   const income=entries.filter(e=>e.isIncome).reduce((s,e)=>addMoney(s,e.amount),0);
   const totals={};
-  for(const e of entries.filter(e=>!e.isIncome)) totals[e.category]=addMoney(totals[e.category]||0,e.amount);
+  for(const e of entries.filter(e=>!e.isIncome)){ const id=shownCatId(e.category); totals[id]=addMoney(totals[id]||0,e.amount); }
   const spent=Object.values(totals).reduce((s,v)=>addMoney(s,v),0);
   return {entries,income,totals,spent};
 }
@@ -48,7 +48,7 @@ function aggregateMonths(months){
     for(const e of DB.get(y,m)){
       entries.push(e);
       if(e.isIncome)income=addMoney(income,e.amount);
-      else totals[e.category]=addMoney(totals[e.category]||0,e.amount);
+      else{ const id=shownCatId(e.category); totals[id]=addMoney(totals[id]||0,e.amount); }
     }
   }
   const spent=Object.values(totals).reduce((s,v)=>addMoney(s,v),0);
@@ -86,8 +86,8 @@ function changeExportYear(d){
   renderExport();
 }
 function renderExport(){
-  const cats=getCats();
   const {income,totals,spent}=getExportTotals();
+  const cats=catsFor(totals);
   const balance=money(income-spent);
   document.getElementById('exportYearLabel').textContent=expYear;
   document.getElementById('exportSummaryTitle').textContent=exportPeriod==='month'?'Monthly Summary':exportPeriod==='year'?'Yearly Summary':'All-Time Summary';
@@ -124,8 +124,8 @@ function renderExportGoals(){
   }
 }
 function copyText(){
-  const cats=getCats();
   const {income,totals,spent}=getExportTotals();
+  const cats=catsFor(totals);
   const balance=money(income-spent);
   const lines=[`${getExportRangeLabel()} — Summary`,'─'.repeat(28)];
   for(const c of cats) if(totals[c.id]) lines.push(`${c.label}: ${eur(totals[c.id])}`);
@@ -133,8 +133,8 @@ function copyText(){
   navigator.clipboard.writeText(lines.join('\n')).then(()=>toast('Copied ✓')).catch(()=>toast('Copy failed'));
 }
 function exportXLSX(){
-  const cats=getCats();
   const {entries,income,totals,spent}=getExportTotals();
+  const cats=catsFor(totals);
   const balance=money(income-spent);
   const label=getExportRangeLabel();
   const wb=XLSX.utils.book_new();
@@ -423,11 +423,28 @@ function showCatFormError(message){
   name.setAttribute('aria-invalid','true');
   name.focus();
 }
-// Deleting a category asks where its entries and repeating payments should go,
-// so they don't end up as "unknown".
+// Deleting a category that is in use asks for another one first, and moves its entries and
+// repeating payments there, so nothing is left without a category.
 function monthKeysWithEntries(){
   return Object.keys(localStorage).filter(key=>/^ft_\d{4}_(0[1-9]|1[0-2])$/.test(key)).map(key=>[Number(key.slice(3,7)),Number(key.slice(8,10))-1]);
 }
+function usesText(count,total,rules){
+  return [count?`${count} entr${count===1?'y':'ies'} (${eur(total)})`:'',rules?`${rules} repeating payment${rules===1?'':'s'}`:''].filter(Boolean).join(' and ');
+}
+// the sheet's "choose a category" list; its button stays off until one is chosen
+function moveTargetHtml(cats,button,danger,onclick){
+  return `<label class="inp-lbl" for="catDeleteTarget">Move to</label>
+    <select class="inp" id="catDeleteTarget" onchange="document.getElementById('catMoveButton').disabled=!this.value">
+      <option value="">Choose a category…</option>
+      ${cats.map(c=>`<option value="${escHtml(c.id)}">${escHtml(c.emoji)} ${escHtml(c.label)}</option>`).join('')}
+    </select>
+    <div class="sheet-done"><button class="sheet-btn" type="button" onclick="closeCatDelete()">Cancel</button>&nbsp;<button class="sheet-btn ${danger?'danger':'primary'}" id="catMoveButton" type="button" disabled onclick="${onclick}">${button}</button></div>`;
+}
+function openCatSheet(html){
+  document.getElementById('catDeleteBody').innerHTML=html;
+  document.getElementById('catDeleteSheet').hidden=false;
+}
+function closeCatDelete(){ document.getElementById('catDeleteSheet').hidden=true; }
 function deleteCat(id){
   const cat=getCatById(id);
   let count=0,total=0;
@@ -438,37 +455,57 @@ function deleteCat(id){
     finishDeleteCat(id,'');
     return;
   }
-  const uses=[count?`${count} entr${count===1?'y':'ies'} (${eur(total)})`:'',rules?`${rules} repeating payment${rules===1?'':'s'}`:''].filter(Boolean).join(' and ');
-  const others=getCats().filter(c=>c.id!==id);
-  document.getElementById('catDeleteBody').innerHTML=`<h2 id="catDeleteTitle">Delete ${escHtml(cat.emoji)} ${escHtml(cat.label)}?</h2>
-    <p class="sheet-note">${uses} use${count+rules===1?'s':''} this category. Where should they go?</p>
-    <label class="inp-lbl" for="catDeleteTarget">Move them to</label>
-    <select class="inp" id="catDeleteTarget">
-      ${others.map(c=>`<option value="${escHtml(c.id)}">${escHtml(c.emoji)} ${escHtml(c.label)}</option>`).join('')}
-      <option value="">Leave without a category</option>
-    </select>
-    <div class="sheet-done"><button class="sheet-btn" type="button" onclick="closeCatDelete()">Cancel</button>&nbsp;<button class="sheet-btn danger" type="button" onclick="finishDeleteCat('${id}',document.getElementById('catDeleteTarget').value)">Delete</button></div>`;
-  document.getElementById('catDeleteSheet').hidden=false;
-}
-function closeCatDelete(){ document.getElementById('catDeleteSheet').hidden=true; }
-function finishDeleteCat(id,targetId){
-  let moved=0;
-  if(targetId){
-    for(const [y,m] of monthKeysWithEntries()){
-      const entries=DB.get(y,m);
-      let changed=false;
-      for(const e of entries) if(!e.isIncome&&e.category===id){ e.category=targetId; changed=true; moved++; }
-      if(changed) DB.save(y,m,entries);
-    }
-    const rules=getRecurringRules();
-    if(rules.some(r=>!r.isIncome&&r.category===id)) saveRecurringRules(rules.map(r=>!r.isIncome&&r.category===id?{...r,category:targetId}:r));
+  const one=count+rules===1,uses=usesText(count,total,rules),others=getCats().filter(c=>c.id!==id);
+  const title=`<h2 id="catDeleteTitle">Delete ${escHtml(cat.emoji)} ${escHtml(cat.label)}?</h2>`;
+  if(!others.length){
+    openCatSheet(`${title}<p class="sheet-note"><b>${uses}</b> use${one?'s':''} this category, and it is your only one. Add another category first.</p>
+      <div class="sheet-done"><button class="sheet-btn primary" type="button" onclick="closeCatDelete()">OK</button></div>`);
+    return;
   }
+  openCatSheet(`${title}<p class="sheet-note"><b>${uses}</b> use${one?'s':''} this category. The category will be deleted, but ${one?'this stays. Choose where it goes':'these stay. Choose where they go'}.</p>
+    ${moveTargetHtml(others,'Move and delete',true,`finishDeleteCat(${jsArg(id)},document.getElementById('catDeleteTarget').value)`)}`);
+}
+// moves the matching spending in the given months, and the matching repeating payments, to a category
+function moveToCategory(targetId,months,matches){
+  let moved=0;
+  for(const [y,m] of months){
+    const entries=DB.get(y,m);
+    let changed=false;
+    for(const e of entries) if(!e.isIncome&&matches(e.category)){ e.category=targetId; changed=true; moved++; }
+    if(changed) DB.save(y,m,entries);
+  }
+  const rules=getRecurringRules(),uses=r=>!r.isIncome&&matches(r.category);
+  if(rules.some(uses)) saveRecurringRules(rules.map(r=>uses(r)?{...r,category:targetId}:r));
+  descIndex=null;
+  return moved;
+}
+function finishDeleteCat(id,targetId){
+  const moved=targetId?moveToCategory(targetId,monthKeysWithEntries(),category=>category===id):0;
   const tags=getGoalTags();
   if(tags[id]!==undefined){ delete tags[id]; saveLocalFinanceData(GOAL_TAGS_KEY,JSON.stringify(tags)); }
   saveCats(getCats().filter(c=>c.id!==id));
   closeCatDelete();
   toast(moved?`Deleted · ${moved} moved to ${getCatById(targetId).label}`:'Deleted');
   renderSettings();
+}
+// Home: a category opens its entries; "No category" asks where this month's entries should go
+function openHomeCategory(id){
+  if(id!==NO_CATEGORY.id){ openCategoryHistory(id); return; }
+  const entries=DB.get(yr,mo).filter(hasNoCategory),one=entries.length===1;
+  if(!entries.length) return;
+  openCatSheet(`<h2 id="catDeleteTitle">Choose a category</h2>
+    <p class="sheet-note"><b>${usesText(entries.length,sumAmounts(entries),0)}</b> in ${MONTHS[mo]} ${yr} ${one?'has':'have'} no category, because ${one?'its category was':'their categories were'} deleted.</p>
+    <ul class="no-cat-list">${entries.map(e=>`<li><span>${escHtml(e.description||'—')}</span><span>${eur(e.amount)}</span></li>`).join('')}</ul>
+    ${one?'':`<button class="link-btn" type="button" onclick="closeCatDelete();openCategoryHistory(NO_CATEGORY.id)">Choose one by one instead</button>`}
+    ${moveTargetHtml(getCats(),'Move',false,"assignNoCategory(document.getElementById('catDeleteTarget').value)")}`);
+}
+function assignNoCategory(targetId){
+  if(!getCats().some(c=>c.id===targetId)) return;
+  const lost=new Set(DB.get(yr,mo).filter(hasNoCategory).map(e=>e.category));
+  const moved=moveToCategory(targetId,[[yr,mo]],category=>lost.has(category));
+  closeCatDelete();
+  refresh();
+  toast(`${moved} moved to ${getCatById(targetId).label} ✓`);
 }
 function clearMonth(){
   if(!confirm(`Delete ALL entries for ${MONTHS[mo]} ${yr}? This cannot be undone.`)) return;

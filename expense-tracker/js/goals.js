@@ -39,7 +39,7 @@ function goalMonth(y,m){
   const byGroup={essentials:0,rewards:0,emergency:0},unassigned={},fromFund=[];
   for(const e of entries.filter(e=>!e.isIncome)){
     const g=tags[e.category];
-    if(byGroup[g]!==undefined) byGroup[g]=addMoney(byGroup[g],e.amount); else unassigned[e.category]=addMoney(unassigned[e.category]||0,e.amount);
+    if(byGroup[g]!==undefined) byGroup[g]=addMoney(byGroup[g],e.amount); else { const id=shownCatId(e.category); unassigned[id]=addMoney(unassigned[id]||0,e.amount); }
     if(g==='emergency') fromFund.push(e);
   }
   const target=Object.fromEntries(Object.entries(GOAL_PCT).map(([k,pct])=>[k,income*pct/100]));
@@ -306,7 +306,7 @@ function renderReportCharts(cats,totals){
         responsive:true,
         maintainAspectRatio:false,
         cutout:'72%',
-        onClick:(event,items)=>{ if(items.length) openCategoryHistory(categoryChartData[items[0].index].id); },
+        onClick:(event,items)=>{ if(items.length) openHomeCategory(categoryChartData[items[0].index].id); },
         onHover:(event,items,chart)=>{ chart.canvas.style.cursor=items.length?'pointer':'default'; },
         plugins:{
           legend:{display:false},
