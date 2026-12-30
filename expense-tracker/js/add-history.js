@@ -88,7 +88,7 @@ function buildCatGrid(){
   const cats=getCats();
   document.getElementById('catGrid').innerHTML=cats.map(c=>`
     <button class="cat-btn${selCat===c.id?' on':''}" style="--cat-color:${c.color}" aria-pressed="${selCat===c.id}" onclick="pickCat(${jsArg(c.id)},this)">
-      ${escHtml(c.emoji)}<br>${escHtml(c.label)}
+      <span class="cat-emoji" aria-hidden="true">${escHtml(c.emoji)}</span><span class="cat-label">${escHtml(c.label)}</span>
     </button>`).join('');
 }
 function setType(t){
@@ -214,9 +214,9 @@ function setHistoryScope(scope){
   updateMonthNav();
   if(activeTab==='history') renderHistory();
 }
-// the month arrows don't apply on Settings, nor to History's "All months" list
+// the month arrows don't apply on Add (it has its own date) or Settings, nor to History's "All months" list
 function updateMonthNav(){
-  const hide=activeTab==='settings'||activeTab==='history'&&historyScope==='all';
+  const hide=activeTab==='add'||activeTab==='settings'||activeTab==='history'&&historyScope==='all';
   document.getElementById('monthNav').style.display=hide?'none':'flex';
 }
 // every entry with the month it is stored under (y, m), so Edit and Delete find it
@@ -231,8 +231,7 @@ function renderHistory(){
   document.getElementById('historyTitle').textContent=historyScope==='all'?'All Transactions':'Transactions This Month';
   const categoryFilter=document.getElementById('historyCategoryFilter');
   const selectedCategory=categoryFilter.value;
-  categoryFilter.replaceChildren(new Option('All categories',''),...getCats().map(category=>new Option(category.label,category.id)));
-  if(getCats().some(category=>category.id===selectedCategory)) categoryFilter.value=selectedCategory;
+  categoryFilter.replaceChildren(new Option('All categories',''),...(allEntries.some(hasNoCategory)?[NO_CATEGORY,...getCats()]:getCats()).map(category=>new Option(category.label,category.id)));
   const query=document.getElementById('historySearch').value.trim().toLocaleLowerCase();
   const normalizedQuery=query.replace(',','.');
   const typeFilter=document.getElementById('historyTypeFilter').value;
@@ -251,7 +250,7 @@ function renderHistory(){
       const searchable=[entry.description||'',category.label,entry.amount.toFixed(2),String(entry.amount),entry.split?entry.split.full.toFixed(2):'',entry.date||'',entry.isIncome?'income':'expense'];
       const matchesQuery=!query||searchable.some(value=>String(value).toLocaleLowerCase().includes(query)||String(value).toLocaleLowerCase().includes(normalizedQuery));
       const matchesType=typeFilter==='all'||(typeFilter==='income'?entry.isIncome:!entry.isIncome);
-      const matchesCategory=!categoryFilter.value||entry.category===categoryFilter.value;
+      const matchesCategory=!categoryFilter.value||!entry.isIncome&&category.id===categoryFilter.value;
       return matchesQuery&&matchesType&&matchesCategory;
     })
     .sort((a,b)=>new Date(b.date)-new Date(a.date));
@@ -269,7 +268,7 @@ function renderHistory(){
   const totalClass=sumExpense>0&&sumIncome>0?'':(sumIncome>0?'grn':'red');
   summary.hidden=false;
   summary.innerHTML=`<span>${sorted.length} transaction${sorted.length===1?'':'s'}</span><span class="history-summary-total ${totalClass}">${totalParts.join(' · ')||eur(0)}</span>`;
-  renderSplitBar(sorted,categoryFilter.value);
+  renderSplitBar(sorted,categoryFilter.value===NO_CATEGORY.id?'':categoryFilter.value);
   openSwipeRow=null;
   const today=localDateString(),yesterdayDate=new Date(); yesterdayDate.setDate(yesterdayDate.getDate()-1);
   const yesterday=localDateString(yesterdayDate);
