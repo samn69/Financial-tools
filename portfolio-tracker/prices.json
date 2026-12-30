@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T19:55:45.318Z",
+  "generatedAt": "2026-12-30T22:13:13.491Z",
   "currency": "EUR",
   "holdings": {
     "core_sp": {
@@ -529,8 +529,8 @@
     },
     "bitcoin": {
       "symbol": "BTC-EUR",
-      "price": 45639.35,
-      "priceAt": "2026-12-30T19:55:25.000Z",
+      "price": 47017.32,
+      "priceAt": "2026-12-30T22:13:08.000Z",
       "prevClose": 45196.9648,
       "weekClose": 44034.9023,
       "monthEnd": {
@@ -667,8 +667,8 @@
     },
     "lulu": {
       "symbol": "LULU",
-      "price": 92.8026,
-      "priceAt": "2026-12-30T19:55:35.000Z",
+      "price": 92.2424,
+      "priceAt": "2026-12-30T21:00:01.000Z",
       "prevClose": 91.5905,
       "weekClose": 89.1995,
       "monthEnd": {
@@ -813,7 +813,7 @@
       "price": 25.12,
       "priceAt": "2026-12-30T13:05:39.000Z",
       "dividends": {
-        "yield": 6.46,
+        "yield": 6.45,
         "count": 4,
         "last": "2026-11-06"
       },
