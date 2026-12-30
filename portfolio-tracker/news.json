@@ -1,6 +1,42 @@
 {
-  "generatedAt": "2026-12-29T22:16:10.349Z",
+  "generatedAt": "2026-12-30T03:02:07.217Z",
   "market": [
+    {
+      "title": "Asian stocks mixed as traders weigh AI outlook, Cuba and Fed",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOZ1VZc0F3a2ZUZldiV3VyVU5WNjVsclBiVUZzazU0anhtTWxWQmllMW5mMEY2MnpZT1hiNGpzOVI2TmhsZGVNbTdrQ0tycUhhaGlZWXJQRGIwN1lhcnF3QU5zMjk5UjlUMkZQeE90NW50M1ZGcVlwMzFyTUUzQkRIMV9tdElVQXo3X0k1Nm9ONmFWLXVKMkNUVFdFWTJQV3RRM29aM0hfUQ?oc=5",
+      "source": "Yahoo Finance",
+      "pubDate": "Wed, 30 Dec 2026 02:36:53 GMT"
+    },
+    {
+      "title": "Will inflation come down in 2027? Why Americans and Wall Street don't agree: Chart of the Day",
+      "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOYlhnNTUwZXBzQVd2SVlBZzNIaS1XZEJ5RHJfMGxBSWUyVjVyR1JDZG01dmJmRlZrcTZQUVNfUVNpOXk0clFzQ1EyQTQ4d3FRZVVkZ1FtQTFrN0w3TnFRVWt0Vkdha0QxQ3c0TWNSSlFMSW1admpfMjlLY0VYZTdIdXpxYXgtSTVsTWRNdnpZYkpaaW9zOHVpMlJvVkswT2RQRkF4SzFmX0xwek15cTVNNDVQX21DOWpaSjdMOW1aUjhaTkdGeHVSNVNWZTFhV3hUX2hNRGlBWlN2T19XUnZZeA?oc=5",
+      "source": "Yahoo Finance",
+      "pubDate": "Wed, 30 Dec 2026 02:07:00 GMT"
+    },
+    {
+      "title": "Asian Equities Poised to Drop, Treasuries Decline: Markets Wrap",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOTEhrNWZPcVU2VkNFTW5kZzRHMkcxd084cjRPRUlxREFEdXRTdTVkam02d0E1eFVieDVRX0RGbDBTQkRUeGJBcDZFSUNNT0pqc1g3VTJ1YzNyNHVyRERlbTVYcTRfY1d1VFhLVjJjNW5iSUxEeFhlSXZISkJtU3BLSV9JYUZsZVpLcU44VFlIY1c2NlNI?oc=5",
+      "source": "Bloomberg.com",
+      "pubDate": "Wed, 30 Dec 2026 01:59:00 GMT"
+    },
+    {
+      "title": "Asia shares stumble, dollar steady ahead of Fed minutes",
+      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOX2ZFRTRnSWEybC1qbFg4bnlIa25fTmFJQTNLa2dobUlSRjBZay1JOTNJYVpCM2dMNE1QME9QLUxtNnNITzhoV2JScVZOV0RuMURhTk5UUVZoZjJ2NWJ3Z3d4TWJ5QjRFQkZzcHdUMWtwQzdhaTFzUm1Xby1ENVJUcG52OA?oc=5",
+      "source": "Reuters",
+      "pubDate": "Wed, 30 Dec 2026 01:33:30 GMT"
+    },
+    {
+      "title": "The Stock Market Is Sounding an Alarm for the First Time in Nearly 30 Years. Here's Where the S&P 500 Is Headed in 2027, According to History.",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOVW5LdFVqSGNpTjR3LXRWU2lJVWJtNkF2ZFdxT2ZIaHBlc1JVMDF5WGVjOUpJMUxzNnAwcThIeGQwMTdvMFY1YmZyY0xudlhkRGFLQy1tQUZfNmRhNU9ORkR0dWh1dDVRbF9FSjdGak1rRWJoTUkyZWNHQU1hNWVQYXNqaF94M2xtaXB3SlpvcUZqcXFzSUxWdmZ6RUZ5U2c?oc=5",
+      "source": "Yahoo Finance",
+      "pubDate": "Wed, 30 Dec 2026 00:20:00 GMT"
+    },
+    {
+      "title": "S&P 500, Nasdaq Drop Most In A Week After Cyberattack Targets Google’s Gemini — NVDA, GOOG, SBUX, SPCX, COIN In Focus",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQdndMSkNSVmN2WWNUYWY0MFIxNFhrbmQwTktrWFBISm1YLWdDNVN5ZndkUFdENFk1RzFDdnV3d3pmeFp2SmhnVE8wNjJEN3hSMTM0VDIxeE51dko3M1ZjaHdnb0Nra3pFOFdNRFJ3d2JhR3lUcVdCYmdaaEJIRm5RMVhZcXNJcU52Y1dadTVPeXU?oc=5",
+      "source": "Yahoo Finance",
+      "pubDate": "Tue, 29 Dec 2026 22:53:25 GMT"
+    },
     {
       "title": "Energy & Utilities Roundup: Market Talk",
       "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPaVFNeFdxVGprOGw3THZUNHBSWWZ4eTVBNEpvbnVKUDJNZDU5UGplY0kwSEtyX2ZJek9IS2gwWHhQcUhtc1IxVzM4MVBmVzFfeGE3UWo3ZUZfbkRDOW1lM01SU3NuMkFKb2EyNzZGbW5BYmFhYTQwODdHNDFMOS1VeXc4NnhlZGZGVzdXeXZn?oc=5",
@@ -8,46 +44,10 @@
       "pubDate": "Tue, 29 Dec 2026 22:01:00 GMT"
     },
     {
-      "title": "S&P 500, Nasdaq end lower as AI worries, rising yields stir caution",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQQ3dGMEs0WUI5SkNrUTFZanFWc092Vm8wdlcxX0FzMzRBSXZEbFpqMm0yTV8wcUpVTjJGeS1fSVZvRVk2Ni1vSEstbU1DN2FYYVh5UjN2RjdTMVp0aDZhN2MxLVh0QmtIdFNlbmpmQjhRRHJYWGJJdUU1Szd1TlJDaU1QRHJPUUhhZUZTWmVmNG0?oc=5",
-      "source": "Yahoo Finance",
-      "pubDate": "Tue, 29 Dec 2026 21:00:44 GMT"
-    },
-    {
-      "title": "Why USA Rare Earth Stock Is Gaining Today",
-      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOMnNHYXZ1aFBrZ1BUMWc3QjRXQ0dLWW9DU0VZcnpQVjhBcC11TWFDdWRJN1dCZ2dVYWZ4dTlSY1hBelBvSnEtRzQ1Y3JPc2dZMUk0TXdjWEMwQnRVRkZ0YzZneU40Wjc3aV9RdUthQWRoWmVIclM4MjR0TTZXb0FnaGt4cFQyVk1qd1dXUkJPckZJLVE?oc=5",
-      "source": "Yahoo Finance",
-      "pubDate": "Tue, 29 Dec 2026 20:36:01 GMT"
-    },
-    {
-      "title": "Nissan Shares Head for Worst Year Since 2008 as Woes Persist",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxORXFoMnhINmkxX3ZyOTJRZ1ZrRmVEQTJnM18wQmptUHpxV1BvQzhFN1ZjWE1XYXFvSHZlLXJkMEZCN2hhZVJad0dKSUlYMUtVZ3FOT1VHcjlBMDV2eVlZamcyam9iQnlDWHBZR29zTWtxbEx2RmVhdVFYYXVWNlJkRGtzY2ZWZ1hSdVNSRTYyVGhlNzE3TEItZ1MwZw?oc=5",
-      "source": "Yahoo Finance",
-      "pubDate": "Tue, 29 Dec 2026 20:00:00 GMT"
-    },
-    {
-      "title": "Critical Metals Jumps 17% as Trump Lets a China Chip Ban Become Law and Rare-Earth Fears Rise. The Stock Is Still Down 41% This Year",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNR3NtRzljcmtDbEtmRWxJZGtmTm5WdEtjWlpfR2JmdWNpVmMwYUVaQ1ZoemdwYmduUFhjWmFrTm1tS0NGU09iUHRfWDZfOURxeFNHdGdyOGlSOHUyY3RsdmVDZk9Cd05fY0ZZbHpaeUlxZ1k4b2hZLXAxblNWcnI1RFBCOG04aENjQm5Fek5MQ083amhFVGFqSDY2TQ?oc=5",
-      "source": "Yahoo Finance",
-      "pubDate": "Tue, 29 Dec 2026 19:57:25 GMT"
-    },
-    {
-      "title": "U.S. Stocks Slip as Treasury Yields Climb",
-      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOYVlnQW1NeUZKOGkxeWExQlgxX0JDZ1oyVDZZVXpHX010RGFJdEN2TzlkNFhOckZlWFVpZUs0R0hCUlctNVJYMjkxU3Y1emgtNFhSbk1iQVh6SGMyTEp6bnVEcGJidFpYT0c1YzlrS21hbGVjSElrWElsdmNTZ3VIdnZKb2ZGSTNRaDdkUg?oc=5",
+      "title": "U.S. Stocks Fall Amid Higher Treasury Yields, Light Trading",
+      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQekJvOXZFdmdoVTZfd2RTdEhtNG95Unk5SlJ0THFmTF9LRVN6LXJQQm51bGs5MmxRRFRKQ2hwRFRta0dKWF9HdXlEckZ6S2t4MWZWSjJxTTVCMTNGbDFwRGtia0RPcURmUGF4VDlnZFhVOVF3WGRhNzFadkVfWFRUbGtBckxWS2pvbmplcElYZklvV0Nuc1M5eXJrUDItR2xqWlhB?oc=5",
       "source": "WSJ",
-      "pubDate": "Tue, 29 Dec 2026 19:21:00 GMT"
-    },
-    {
-      "title": "Cathie Wood and Jim Cramer Are Both Buying Anthropic. The Stock Has Soared 69% in a Month. Should You Follow Them In?",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPek5Sbl82QzlEaGozNmdfT3Rqci0zUUtxQ0NSU2dwUFFleVlSTURXVGh4TXQtelRoeEFrdDRyYnI5RzB0M0ZKVDBmdV9RV2RkUGNWbEhhSWlCc0JqTFlZMHpwWXFhLXUxU3JwLTVhTmlHNWJ1dlBXM0FVcHdXZkthVVdjMFZ6enBjT1dRTHV1QWJMTjNqSjVj?oc=5",
-      "source": "Yahoo Finance",
-      "pubDate": "Tue, 29 Dec 2026 17:52:53 GMT"
-    },
-    {
-      "title": "This Monthly Dividend Stock Could Supplement Social Security With $24,000 a Year in Passive Income",
-      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPRHhZeEhqR2JQTjVUcVhZSjEtY3ZfQWFtUERNQmJMdXhHeHFXeVFjd3NueEg2bHVHWTg0eUdLSWl2aXA5ZUk0MjZLY0xIZk8tVW1PcmFoN3E4S2dSMkdrM3p6TDBlWm9BVFBwaDd2NlJ3LUp1dnpqZ2h2RGlHZFEzSTJmNHhQbFRJOV9iRmwxVFNBbmhpNmtxdlRiNFpJWjR1aFgwX29rOA?oc=5",
-      "source": "Yahoo Finance",
-      "pubDate": "Tue, 29 Dec 2026 17:47:49 GMT"
+      "pubDate": "Tue, 29 Dec 2026 21:35:00 GMT"
     }
   ],
   "holdings": {
@@ -56,19 +56,19 @@
         "title": "Dow and S&P 500 see their first ‘death crosses’ since April 2025",
         "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNYkdqWVZ1Z3dsaVZpREhZRDZWc1dJRjIyYWQyZ3FfZDQ0blA4TFdfM2dBWFZuTTNlNGlTZ1VLS3czQ1BQV2RDUkZEWkZKVWZieVFKcUtuVzV1RmJIQ0F5ZV9wbXNKdmdPSXZBNDJSWWppeXpKdUp4ZXk3SXlTNEZ1aVBlQ3R1OGtkNktHZW1xa3F6bzRRRkFMUXhSaFFRbFB3TnFwQ0hBQjRwMl80MkNoM3ltRko1cDl2TGc?oc=5",
         "source": "MarketWatch",
-        "pubDate": "Tue, 29 Dec 2026 21:12:00 GMT"
+        "pubDate": "Wed, 30 Dec 2026 01:33:00 GMT"
       },
       {
-        "title": "S&P 500, Nasdaq end lower as AI worries, rising yields stir caution",
-        "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQQ3dGMEs0WUI5SkNrUTFZanFWc092Vm8wdlcxX0FzMzRBSXZEbFpqMm0yTV8wcUpVTjJGeS1fSVZvRVk2Ni1vSEstbU1DN2FYYVh5UjN2RjdTMVp0aDZhN2MxLVh0QmtIdFNlbmpmQjhRRHJYWGJJdUU1Szd1TlJDaU1QRHJPUUhhZUZTWmVmNG0?oc=5",
+        "title": "The Stock Market Is Sounding an Alarm for the First Time in Nearly 30 Years. Here's Where the S&P 500 Is Headed in 2027, According to History.",
+        "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOVW5LdFVqSGNpTjR3LXRWU2lJVWJtNkF2ZFdxT2ZIaHBlc1JVMDF5WGVjOUpJMUxzNnAwcThIeGQwMTdvMFY1YmZyY0xudlhkRGFLQy1tQUZfNmRhNU9ORkR0dWh1dDVRbF9FSjdGak1rRWJoTUkyZWNHQU1hNWVQYXNqaF94M2xtaXB3SlpvcUZqcXFzSUxWdmZ6RUZ5U2c?oc=5",
         "source": "Yahoo Finance",
-        "pubDate": "Tue, 29 Dec 2026 21:00:44 GMT"
+        "pubDate": "Wed, 30 Dec 2026 00:20:00 GMT"
       },
       {
-        "title": "Is the S&P 500 About to Avoid an 85-Year Historical Anomaly?",
-        "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOX1g2b1VZTzltZkkwSktjcmQzYl9lckFBTnZRNHoycWVpZjBFSnd0OVVoZUZ1MWUxR3dTUE9MYUxrR2FEaWhUaVp1T0tzWDBwSGszNlU1Rzd5Y0lLQWpQZEEyUDk2Qno5X0lKbkJfNWNTcjhLaUFrVEs3UEVndkdIWllDaURGNWlvZE1BNlhCSXdhWlpja2d3NFlR?oc=5",
-        "source": "The Motley Fool",
-        "pubDate": "Tue, 29 Dec 2026 16:08:14 GMT"
+        "title": "S&P 500, Nasdaq Drop Most In A Week After Cyberattack Targets Google’s Gemini — NVDA, GOOG, SBUX, SPCX, COIN In Focus",
+        "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQdndMSkNSVmN2WWNUYWY0MFIxNFhrbmQwTktrWFBISm1YLWdDNVN5ZndkUFdENFk1RzFDdnV3d3pmeFp2SmhnVE8wNjJEN3hSMTM0VDIxeE51dko3M1ZjaHdnb0Nra3pFOFdNRFJ3d2JhR3lUcVdCYmdaaEJIRm5RMVhZcXNJcU52Y1dadTVPeXU?oc=5",
+        "source": "Yahoo Finance",
+        "pubDate": "Tue, 29 Dec 2026 22:53:25 GMT"
       }
     ],
     "core_msci": [
@@ -145,18 +145,6 @@
         "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOQmx6V3owaUtWcHBTYktiZjJZRjc4eGl3dHVCYjQ5U3ZKRXlabTdVcFJGX2d3b0pFdERXTzVVRF9rVXh4d0NZVmtfbXk5aXVpYVJ4c2l3VmMyZVlHb0hKTmhEaEFSRC1vMHlPOVRwbC01eGdUSVlxRGZPVVVKTnRySGdSbjJEdEhVRzN4NmwtT2VZQ21DaTU4UXpWYXk4OEw0WEE2TnhPZEZ2WVJxdll3eG1ud2s?oc=5",
         "source": "Bloomberg.com",
         "pubDate": "Fri, 25 Dec 2026 05:21:00 GMT"
-      },
-      {
-        "title": "Nikkei falls as chipmaking shares track U.S. declines; China stocks retreat",
-        "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPQlpnVlozejI1dFdmVlZiYUE5NzF4Y3FuTU1Taks5dzg4dlExaDBQSDgzSnI0TGdjTVBWSVdKSDVsclhYSjh0ZUtYZjl2SXVZb2VHYTA5M0FONGNjN0YtaXNLWHJ2Nl9qVDRwZUxqT3hEMDAxV20tTUxzem9SNWpfSWZGdGx5bzBuWGZoaHBvSUhGeWgtYVg2N3RaeE9oSVBBY3ZwWXNiWGxvaVZL?oc=5",
-        "source": "Yahoo Finance",
-        "pubDate": "Fri, 25 Dec 2026 03:50:00 GMT"
-      },
-      {
-        "title": "China stocks lose their lustre as AI euphoria gives way to hard reality",
-        "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPRWdocFh6VFRFYzRIUUt0QU56R0NYUEt3MGFXbG1ad1Mxb2tNSnZMbHRueFdvQ3V2RVFDN2VTa2ExdHhmYmZaMWpXb0Y3cDVfVHFEQlN2eEk2RW1RVDZ6eWE5eHMtM09XYjBWcnN6MTNHdl8wMlhISG9haldmNEg4Rk9KZXB1RzZUOVNDQ3lRUXU5eUp0OFBXRDNONGlEUWtyYmo1dDJNczhFOEQwT1U0UWtKTEoxOVlDcEE?oc=5",
-        "source": "Reuters",
-        "pubDate": "Fri, 18 Dec 2026 08:00:00 GMT"
       }
     ],
     "dig_sec": [
@@ -181,22 +169,22 @@
     ],
     "gold": [
       {
+        "title": "Gold holds steady as markets await Fed minutes for rate clues",
+        "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNMkRPS2diRjlvVkpKdlBydDFvbkxaSDEta00xOFJqa2tMVHM0TC1vMFJHX3FsLTJ6RlF5RzZrLVNxNFlERGlRZVY5VWtraWFwSXlzS0RiRjVyenVXU1R0UmhTY1p6WGtTczdrTS1Ga0txQUNsUzNUZXBXUTdSWFhPYnNHM3BOZWRLM216RjJnVUJDbDZfSnZtRER5bllxanhodWllcg?oc=5",
+        "source": "Reuters",
+        "pubDate": "Wed, 30 Dec 2026 00:23:13 GMT"
+      },
+      {
+        "title": "Gold Holds Decline as Treasury Yields Climb on Inflation Risk",
+        "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQcER6SzdQVHR1N2NZY1FQOEdUX1hXVmNGWXdSNnEyQVctbXdES25Ga19ySF9hUzZaZzU2WnZRQW5MbjhRbDF5R0tSNVNtUmNNaTNVeDJ6djR5aEVWSHJxTnJoaUV1RU1TcjNHQkg4RzJZOWZZaEp1SUhseVVkRkk1Uzg3OV9GalZHN1BUU2xPdkJyV1dJNVdyX1A4WkQxajZRWlVzbGdiM3hCT2ozMUpiaVJR?oc=5",
+        "source": "Bloomberg.com",
+        "pubDate": "Tue, 29 Dec 2026 23:32:32 GMT"
+      },
+      {
         "title": "Gold Futures Fall As Market Awaits Fed Minutes",
         "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPYjB5NUwtdDNtSWNhZWZMOG9YU0t2cDBXbDVtWlpUVERpeEp2M2ZLOG1RZVkzdWNlYVpOWXFaeXFuTHpRbFRzT282VEs1QmpiM05ialYwSU04R2ZqaExyZVZOT1lzV2FwZzBXVW82QmphRnhQakpmRDFvLVI0VWJEWHlORlg5QXM3OWRIdWJXYUNyRGh0LUZRWC1VS0lLTDBmRlNOU25KeWU?oc=5",
         "source": "WSJ",
         "pubDate": "Tue, 29 Dec 2026 19:19:00 GMT"
-      },
-      {
-        "title": "Gold price today, Tuesday, December 29, 2026: Gold reaches largest yearly deficit following Cuba airstrikes",
-        "link": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxQLUdKdjNpWDVVMTNPSVFHeElMMVdCRFZkZktnQ3Q1bE83UDZUT3dSWmw5dnJNbFROem4xclZHUW52X3Z5cDItS05JOEM3OVVybUlTa1pMUGxGbUhacy1mWkcxSEM2NTVid3d4WU5wSlhvQnhPbm1XbDNWcTE1bFVsUGozTVRCcnVHSkVkSm8tbk4zcWRKVmNBNTNZYVh4THJ0ZGN5SUxaWEdxZmlvN21fT3FuaHBnaEkyYVM4X19EOXNFYzdNT1FkVnk4dkxXUFloNmdRLXlhYm9tTElPNTZLQlQzcXpKWVl6dlhGT3FycWZpZXV4dzNiWms0T1FMSi1SbUJsREVpbEgwSVU?oc=5",
-        "source": "Yahoo Finance",
-        "pubDate": "Tue, 29 Dec 2026 16:21:13 GMT"
-      },
-      {
-        "title": "South Africa’s Rand Hits Record Correlation With Gold Prices",
-        "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQc09vMTZULXN2UVhqOXdRejhnekdDUXNmdERqRDNjNy1MMXQzcW9SN1JKTDVkYUpiYjVhS0tGcExQUi1hQzJNcFo5MHBKdkhFM2V3TUVoNko2aWhNXzJ2MDl1VHdpcnUyVG10bUtPeUR4WjEzNFhLbFNzalA5THRlVXVXcDBDN1NXS0M0Njd5ZWM0NlFIdVA3RDdHUE5IS0oydDVicDNaeEtXNVJldEJxSA?oc=5",
-        "source": "Bloomberg.com",
-        "pubDate": "Tue, 29 Dec 2026 10:36:56 GMT"
       }
     ],
     "bitcoin": [
@@ -213,24 +201,24 @@
         "pubDate": "Mon, 28 Dec 2026 14:37:50 GMT"
       },
       {
-        "title": "Why Strategy Stock Tracks Bitcoin Weakness More Than Its Latest Capital Moves",
-        "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNUXhiYl8tcVRxWmZYVkFGV2R0RHNjQ18yZ2JNdGRrWWxNc3ZLT0tIak1uQlZrSmJtRmJ0X21jTkQ3d2VHcWQxaDJUdG0yVFE1b1VLUUUzQkdIdTJYZHJGYVpyTDl5dnQ3Nm04YkthMFZBVXZJVFRrTUhtVDY0MDhjOFNsdmFNb3Y0T1VIdnd1bEJqM3JMTlVIR2p2bWlMak0?oc=5",
+        "title": "Oil, Bitcoin and Gold Markets React As Trump Strikes Cuba",
+        "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOQUVXSFlGZklFNWExU2Y4cVkxaWpRSDc4eGZBQUc1TnJFdUV6SkQ1cVNPTFRZMW1SUGpiVnlBNUZIRlNISm82THk5TGJhb3ZNVVRBdGUzazlhUmpvcGh5V1V1SW5xRXlYUEluYXFWU0dIV2ljcDhQTHRRVkNLQzFFaEh6OUJxc2pOR01LVlZ6NVlRYTJOcEpOOGJIMHI0REtMbVE?oc=5",
         "source": "Yahoo Finance",
-        "pubDate": "Mon, 28 Dec 2026 14:06:35 GMT"
+        "pubDate": "Mon, 28 Dec 2026 08:02:57 GMT"
       }
     ],
     "netflix": [
-      {
-        "title": "Bill Ackman Dumped Netflix at $22.62 in 2022. It’s $64.60 Now, and Cheap Again",
-        "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOaDRjRThyRHpRUU80OGhNTG1TRGlWaGdVaUNkOVVGQm52WTJGQUh2X01nQ01JV0dhaWM0TzZoQW02LU9qbi1rU2NyNGhFTzU0Ql85QWdldHR2ejVmT2NydllCYUV4dXAtVVI3Szg1U0pueDVPZkw3Wm5CYnFJbmtsWnRmdDFwcnZrSGVlZVpma25LSmw5UEl2bkxB?oc=5",
-        "source": "Yahoo Finance",
-        "pubDate": "Tue, 29 Dec 2026 13:22:24 GMT"
-      },
       {
         "title": "Netflix vs. Paramount Skydance: Why 'content is still king' for streaming stocks",
         "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQUDhGYnRZSTJhWXF4Nkw1cDF6SC0td3BZcElaNWMwTURsV2RfMlB1SGxhOER5OEZwaGNLb1Fkdl9CaWFBOFJtZV9iZXBJVWN5SFhjd09vLUpNWXFJbTRsWWZQaW1QcDdfNGVmSWp5czRkNFNvX3NYUGp6ZlktUEZva1ZFWlZ2d3Vra3JtMVllQWVwbUhjUHlUTmh0dVZNWVA0UXJyR2NNTEZyc3ZkZllLUEVSNkZDTTE0UW5DbUVXQUg?oc=5",
         "source": "Yahoo Finance",
         "pubDate": "Mon, 28 Dec 2026 16:36:41 GMT"
+      },
+      {
+        "title": "Michael Burry Sends Stark Warning on Netflix Stock",
+        "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPMm1ONHpsakJ6bVBPOVJyNXNBTG5oV1B5OTZydG5zUWhXbEJvY19yYlpkbENXRlFqbmtPNzFYU0FJbUZFT24zZU9uQm95QWl4TFg4YWdZa042V3BSTHV0ZjFQNmQ5MEJpMmRGLVJKSTFWWnRDTU9vcV9OVFJ3YW4yZjE0bDNmSXhSV085OTBOZm84aEg0LURqcXFraFl4Sk0?oc=5",
+        "source": "Yahoo Finance",
+        "pubDate": "Mon, 28 Dec 2026 15:33:57 GMT"
       },
       {
         "title": "Netflix fair value and upside: what the models show",
@@ -369,6 +357,12 @@
     ],
     "sp_util": [
       {
+        "title": "Utilities Stocks End Little Changed -- Utilities Roundup",
+        "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQQ3diSmtKdTJhZ25jRWJJTTBHcm5Xb1pMM0FhRzlNVTB2UEJnVTZHR3Bla3lyTnVFVGNwdlRfaEVxLUU1bVdQY2EwYTNDaENnekNBUUtQdWItU1R5VkN2WGVuaWhnamp1QW5fTVRobFg2NUtBSDBuTWlLaFFWczZBSGhrTVZOdFpyRG5uN3BnU1UteVFJNGFLU29wYktLTmxoWFpDQnVORHdsT2FVNDNZ?oc=5",
+        "source": "MarketWatch",
+        "pubDate": "Tue, 29 Dec 2026 22:32:00 GMT"
+      },
+      {
         "title": "Is American Water Works (AWK) Outperforming Other Utilities Stocks This Year?",
         "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQd1ZvbW94Z0lPYTBwa1hDMEdsRjhUQ2VKYU5PQ0Y1b3VSaUVBREhWMlNjRzhjRjJkYVBvTGotQ1FVdGotbDBIMnlSb2FkajBnTThJUlNPcE1HYmZOcS1zdDJSZk9JcmRCWjVlMlc1UV9VS2lrT1FIMzUzeEhheWdpeDMyN2V6alVsRmNfSzZxYUhjUHB6b2hjMW1STTgtakZFOGtfa3hn?oc=5",
         "source": "Yahoo Finance",
@@ -379,12 +373,6 @@
         "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQVmNxRkIyMWNYWThIa3J4UlRDdV9kLURhWENILVd1WC1QaTBfa01udGxXaFdGUUdIR0Y4OHE2Vkg5cW91R0dfeHZ1VHczQnk1QTFaRmpHNjAwY3A0V0dIdWpJWmJqblE0SmJ1dUs3Tmd5a2dIN3NRRTRvdGZUeU9wVzk3OVFhT080YzdmMWM4a0NSdw?oc=5",
         "source": "Yahoo Finance",
         "pubDate": "Tue, 29 Dec 2026 11:34:57 GMT"
-      },
-      {
-        "title": "ASX Midday Sector Update: Utilities Stocks Rise, Materials Sector Struggles",
-        "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQY1pieDd1ZnRHYktMdmp5SkttNVgwbGVtUi1LWDM0UTdIRXEyNURwd0xrU0t1N1NtczJ0enpEZS1oeWpiaW56LVUxalBoMXVOR0VrVnlncndmVExLMFlNbWhNeHh2WW0zOWJkc1ZKa3B2d0VDLTh1RkU1OXRzY2Y5Qk9oOFFfU21wd0RF?oc=5",
-        "source": "Yahoo Finance Australia",
-        "pubDate": "Tue, 29 Dec 2026 01:57:00 GMT"
       }
     ]
   }
