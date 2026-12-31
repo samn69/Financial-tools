@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T21:56:44.316Z",
+  "generatedAt": "2026-12-31T23:54:58.729Z",
   "market": [
     {
       "title": "US stocks stumble to end 2026, down for fourth straight day",
@@ -53,22 +53,22 @@
   "holdings": {
     "core_sp": [
       {
-        "title": "Can the S&P 500 (SPX) Hit 8,800 in 2027? Here’s Why Evercore Sees Growth Stocks and NVDA Leading",
-        "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFB5cmpFeTJHWXlKaW4wM2FfNWVjQ2k5dVhKTl9DVHhPZnJfUFl4dVZMTVB2Y2xqT2ItLVJCUHpVTFhqUlJEaVBxREdIMEtpYmVYalFsN25wd3J4LVRLblNNQ3pNMV9qcFByNkIxUF93?oc=5",
-        "source": "Yahoo Finance",
-        "pubDate": "Thu, 31 Dec 2026 16:37:42 GMT"
-      },
-      {
-        "title": "Worst Stock of 2026? These 2 S&P 500 Names Are Battling It Out for the Booby Prize.",
+        "title": "These 2 S&P 500 Stocks Battled It Out for the 2026 Booby Prize. FICO Won.",
         "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQWTdSQy1FM2NaOVNEbnh5QXhmVnJhQ0U0Sm5aQlVMOS1vMEN0al9vRTFmNXl5d2hadjhXRThnWVBjc3o1NTV2bUNhT0JxSmw3WDZ3RjBtSjBnUjdNUzhMQm5MbElwVVhDb2UtTXpSOVlqUVg2UktkQnc5SjQxUGR5cWxWM3BGZWt6TFE?oc=5",
         "source": "Barron's",
-        "pubDate": "Thu, 31 Dec 2026 16:37:00 GMT"
+        "pubDate": "Thu, 31 Dec 2026 21:30:00 GMT"
       },
       {
         "title": "S&P 500 Sinks to Key Options Level as Expiration Approaches",
         "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPZTE5OEpQWWZLVjNObmdiN3JYWDBsYjNqX1l1TENSSFRLTVRZMVVGQUh3RUxCYmVOMWJUR0pCN2VzYjRlS21WdXBHN0VXamRpdWQ4Z0M3SGdhMThTYUd6OWFiWlNZNlh3ZkRTTTJiZ29qQ1doNmJTeDlITV9mQ24xdTNDbERWVVhWV3BQdGRKT0lLRHI5Ml9yWGNQQVdabGhScktNUE16b1BsWnYtVGFnaXNYdjk?oc=5",
         "source": "Bloomberg",
-        "pubDate": "Thu, 31 Dec 2026 15:57:01 GMT"
+        "pubDate": "Thu, 31 Dec 2026 19:51:34 GMT"
+      },
+      {
+        "title": "Can the S&P 500 (SPX) Hit 8,800 in 2027? Here’s Why Evercore Sees Growth Stocks and NVDA Leading",
+        "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFB5cmpFeTJHWXlKaW4wM2FfNWVjQ2k5dVhKTl9DVHhPZnJfUFl4dVZMTVB2Y2xqT2ItLVJCUHpVTFhqUlJEaVBxREdIMEtpYmVYalFsN25wd3J4LVRLblNNQ3pNMV9qcFByNkIxUF93?oc=5",
+        "source": "Yahoo Finance",
+        "pubDate": "Thu, 31 Dec 2026 16:37:42 GMT"
       }
     ],
     "core_msci": [
@@ -121,10 +121,10 @@
     ],
     "msci_eu": [
       {
-        "title": "European stocks set for fourth straight annual gain",
-        "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQQnR5QW8wN29CbVZhZ0UwVFEwN0c0cFhpNkVwQUNaMUFSUkg5ejBjbzE1VEN0ZGYtalVQX0FUb2w0OUI1a2pFRVpOeTFGRUVHVTl6aGZKekYtMHl5VmR1MjBMTjFtbldkTVVvbG9RSUtYcDZwNnFWZ3VnY1JldTB1YlV0UkhRZTFKaGFiaUZPc3BHRlJseTVvU0RIQnEzb2VRRE44ZE00b1R3Q2s?oc=5",
-        "source": "Yahoo Finance",
-        "pubDate": "Thu, 31 Dec 2026 09:49:49 GMT"
+        "title": "European shares end 2026 with fourth straight annual gain",
+        "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOS25nZ3c4VmtDZllqZnc2RlNKajJGeVpzQXpIZDBBVkYwbmdTSXFhckNhc0ZyWVVTSjhhN0IxNWs4Rl9qME9RQmlQZFdGMTdGTUxCMEkwRllaT3k0NDhuaWx5R2U5eGZWWVlweHFraW0wakpBcjliZEFQeXZsYU9vUlY2NWNLX2F1RDRoNVdLZkNNMHQwVWZmQjdPRlI5bkxNUWxZN0xn?oc=5",
+        "source": "Reuters",
+        "pubDate": "Thu, 31 Dec 2026 14:13:57 GMT"
       },
       {
         "title": "Turbulent Year for European Stocks Hinged on Iran War and AI",
@@ -273,10 +273,10 @@
         "pubDate": "Tue, 22 Dec 2026 08:00:00 GMT"
       },
       {
-        "title": "Piper Sandler says buy REITS in 2027 to ride out the bumpy economy. Here are three favorites",
-        "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxObnRfVjBfV0w5Tlprem4xaFV6RnJjODU1enZqZEpGR1RrSkN2djZoZkF6RjJjNlg5MmtEX1hyQ0x1UGRGNlc1TUhLeGQ2amFsaGplZ0IzWXZLQnhyYXhkdDFLNVVMX0RCVUlVa3Y0bkptN1BGYzZOaWtpNEpuM3JxVHpQdDdXUlkwN1J5al9oZ18wenQ2dXdXd19vdzZPY1ppcG9wYzBB?oc=5",
-        "source": "CNBC",
-        "pubDate": "Tue, 22 Dec 2026 08:00:00 GMT"
+        "title": "$800,000 in Dividend Stocks, REITs or Bond Funds Can Pay the Same Each Month. After Taxes, the Paychecks Look Very Different",
+        "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQeDBSNFpsbC1ySWYyNW0zdVFvVU1yMXVCTXdyMVdoQXJreDl0LWZONFFRV3NqZTFrbWVtY25RcGVVNUM1dzJoOHJVYmtPeXE3V0plZUJLZFo5SVFWVEhicXRNbkhGcGVNYXJ4TDFDcjhFNWRNU0NGYmxRbzB0blFheFprSmZteFhBalBCdU92Vk84X3FvQ2VnejR3?oc=5",
+        "source": "Yahoo Finance",
+        "pubDate": "Mon, 07 Dec 2026 08:00:00 GMT"
       }
     ],
     "pfizer": [
@@ -381,10 +381,10 @@
         "pubDate": "Wed, 30 Dec 2026 14:21:00 GMT"
       },
       {
-        "title": "3 UK Utility Stocks Built For Higher Energy Bills",
-        "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOQzk5SXJmVGNTQThYLVV1WWdjRzVDbXgxUURTU1NsQlhIQ25QVGtsdVBnbnFGR0FkZ0JzTjhZVTRBSzQtYXhzM3hpdm5jQlgzY0lhWld1d29NTFRwUThtZFdfdExaVl9BaU03UGZmbWYzX1FORHlnN0d3TVB5Y2RaTVI5NmxUTTJleVE?oc=5",
+        "title": "Want $6,600 In Passive Income? Invest $100,000 In Each of These 2 Utility Stocks",
+        "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPakE4THc5eWtLZ3YxOUhVSm1zTlpSVnVJVnRyaFMwOG9WVll5NGNFbzFJX0FfbVhHd1locnFCTk9oaGVKbkVqMmJwSTF5YTBKcDRta0Y4SGdMb1hzbURHZU1pTWJZVnQyakU1a05oR0tMSDFBVUlFV3doRWFwbWxiekRSS21TR2R0MWd5RkpVWEE2R1V0?oc=5",
         "source": "Yahoo Finance",
-        "pubDate": "Wed, 30 Dec 2026 10:07:54 GMT"
+        "pubDate": "Wed, 30 Dec 2026 14:17:54 GMT"
       }
     ]
   }
