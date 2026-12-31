@@ -716,6 +716,53 @@ function migrateToPercentOnly(){
   localStorage.removeItem('pt_totals');
   localStorage.setItem(DRIVE_PENDING_KEY,'1');
 }
+// The import once took "MSCI World equal" for a new stock, though World Equal Weight is built in. This
+// moves everything kept under the added copy into the built-in one, all or nothing. It runs at every
+// start and after a restore, and does nothing once no copy is left. When both have a different return
+// in the same month it leaves them alone. The data from before the move stays in MERGE_COPY_KEY.
+const MERGE_COPY_KEY='pt_before_merge';
+function mergeEqualWeightCopy(){
+  const to='eq_world';
+  try{
+    const copies=getCustomStocks().filter(s=>IMPORT_STOCK_ALIASES[normalizeImportName(s.name)]===to);
+    if(!copies.length)return false;
+    const before=buildPortfolioBackup(), after=JSON.parse(JSON.stringify(before.data));
+    const {months,notes,reasons,weights,groups}=after;
+    const joined=(a,b)=>a&&b&&a!==b?a+'\n\n'+b:a||b||'';
+    const add=(map,id)=>{if(map&&id in map){map[to]=parseFloat(((map[to]||0)+map[id]).toFixed(4));delete map[id];}};
+    for(const {id} of copies){
+      for(const d of Object.values(months)){
+        if(!(id in d))continue;
+        if(typeof d[to]?.pct==='number'&&typeof d[id]?.pct==='number'&&d[to].pct!==d[id].pct)return false;
+        if(typeof d[to]?.pct!=='number')d[to]=d[id];
+        delete d[id];
+      }
+      if(weights){
+        [weights.pct,...Object.values(weights.history||{})].forEach(m=>add(m,id));
+        const t=weights.targets;
+        if(t&&id in t){t[to]=t[id]||t[to]||0;delete t[id];}
+      }
+      if(id in notes){notes[to]=joined(notes[to],notes[id]);delete notes[id];}
+      if(reasons[id]){
+        reasons[to]={why:joined(reasons[to]?.why,reasons[id].why),sell:joined(reasons[to]?.sell,reasons[id].sell)};
+        delete reasons[id];
+      }
+      if(groups?.[id]){
+        const own={...groups[id],...(groups[to]||{})}, base=STOCKS.find(s=>s.id===to);
+        for(const k of Object.keys(own))if(own[k]===base[k])delete own[k];
+        delete groups[id];
+        if(Object.keys(own).length)groups[to]=own;else delete groups[to];
+      }
+    }
+    const gone=new Set(copies.map(s=>s.id));
+    after.customStocks=after.customStocks.filter(s=>!gone.has(s.id));
+    const records=backupToLocalRecords({...before,data:after});
+    localStorage.setItem(MERGE_COPY_KEY,JSON.stringify(before));
+    replaceLocalPortfolioData(records);
+    localStorage.setItem(DRIVE_PENDING_KEY,'1');
+    return true;
+  }catch(e){return false;} // nothing was changed; the next start tries again
+}
 function monthLabel(m){ const [y,mo]=m.split('-'); const names=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; return names[parseInt(mo)-1]+' '+y; }
 
 // ── TABS ─────────────────────────────────────────────────────────────
@@ -3028,8 +3075,10 @@ async function restoreDriveBackup(){
     saveDriveSyncState({...getDriveSyncState(),fileId:file.id,folderId,modifiedTime:file.modifiedTime,webViewLink:file.webViewLink||'',lastSyncAt:new Date().toISOString()});
     localStorage.removeItem(DRIVE_PENDING_KEY);
     hideDriveConflict();
+    const merged=mergeEqualWeightCopy();
     refreshActiveTab();
     renderDriveStatus('Drive backup restored.','connected');
+    if(merged)scheduleDriveSync();
   }catch(error){setDriveStatus(`Restore cancelled; local data is unchanged. ${error.message}`,'error');}
 }
 function uploadLocalOverDrive(){
@@ -3119,7 +3168,7 @@ function parseImportMonth(value){
 function findOrCreateImportStock(name){
   const trimmed=String(name||'').trim();
   if(!trimmed)return null;
-  const existing=getAllStocks().find(s=>s.name.toLowerCase()===trimmed.toLowerCase());
+  const existing=matchImportStock(trimmed)||getAllStocks().find(s=>s.name.toLowerCase()===trimmed.toLowerCase());
   if(existing){bringBackStock(existing.id);return existing;}
   const id='custom_'+trimmed.toLowerCase().replace(/[^a-z0-9]/g,'_').slice(0,20)+'_'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
   const custom=getCustomStocks();
@@ -3134,7 +3183,7 @@ function findOrCreateImportStock(name){
 // names across row 1. Only the % sheets are read; the € sheets and Total rows are ignored (#143).
 const IMPORT_MONTH_NAMES=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
 // Spreadsheet spellings that differ from the app's stock names (keys are normalized).
-const IMPORT_STOCK_ALIASES={'msciworldhealthcare':'hc_world','msciworldhealthcareusddist':'hc_world','worldhealthcareusddist':'hc_world','msciworldequalweight':'eq_world','msciworldequalweightusd':'eq_world','msciworldequalweughtusd':'eq_world','msciemergingmarketsexchina':'em_xchina','msciemexchina':'em_xchina','emergingmarketsexchina':'em_xchina','sp500utilitiesusdacc':'sp_util','sp500utilities':'sp_util','sandp500utilities':'sp_util','2interest':'interest','interests':'interest','globalrealstate':'global_re','deutchewohnen':'dw','deutschwohnen':'dw'};
+const IMPORT_STOCK_ALIASES={'msciworldhealthcare':'hc_world','msciworldhealthcareusddist':'hc_world','worldhealthcareusddist':'hc_world','msciworldequal':'eq_world','msciworldequalweighted':'eq_world','msciworldequalweight':'eq_world','msciworldequalweightusd':'eq_world','msciworldequalweughtusd':'eq_world','msciemergingmarketsexchina':'em_xchina','msciemexchina':'em_xchina','emergingmarketsexchina':'em_xchina','sp500utilitiesusdacc':'sp_util','sp500utilities':'sp_util','sandp500utilities':'sp_util','2interest':'interest','interests':'interest','globalrealstate':'global_re','deutchewohnen':'dw','deutschwohnen':'dw'};
 let pendingGridImport=null;
 
 function escHtml(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -3395,6 +3444,7 @@ async function handleBackupImport(file){
     validatePortfolioBackup(backup);
     if(hasLocalPortfolioData()&&!confirm('This will replace all existing data in this browser with the backup file. Continue?'))return;
     replaceLocalPortfolioData(backupToLocalRecords(backup));
+    mergeEqualWeightCopy();
     localStorage.setItem(DRIVE_PENDING_KEY,'1');
     scheduleDriveSync();
     refreshActiveTab();
@@ -3602,6 +3652,7 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{render
 
 // ── INIT ──────────────────────────────────────────────────────────────
 migrateToPercentOnly();
+mergeEqualWeightCopy();
 initOverviewSections();
 initSettingsSections();
 renderHeader();
