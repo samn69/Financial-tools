@@ -2480,7 +2480,7 @@ function computeRecap(months,data){
   const highs=Object.entries(data[latest]||{}).filter(([id,v])=>{
     const before=months.slice(0,-1).map(m=>data[m]?.[id]?.pct).filter(x=>typeof x==='number');
     return typeof v?.pct==='number'&&before.length>=RECAP_HIGH_MIN&&v.pct>Math.max(...before);
-  }).map(([id])=>id);
+  }).sort((a,b)=>b[1].pct-a[1].pct).map(([id])=>id);
   const avg=monthBlendedPct(latest), avgPrev=monthBlendedPct(prev);
   const avgMove=moves.length?parseFloat((moves.reduce((t,m)=>t+m.d,0)/moves.length).toFixed(2)):null;
   return {latest,prev,avg,avgMove,avgChange:avg!==null&&avgPrev!==null?parseFloat((avg-avgPrev).toFixed(2)):null,
@@ -2511,7 +2511,7 @@ function showMonthRecap(){
     ${r.worst?`<div class="recap-lbl">Worst</div>${recapRow(r.worst.id,move(r.worst.d))}`:''}
     ${yearSoFarRecap()}
     ${r.streaks.length?`<div class="recap-lbl">On a streak</div>${r.streaks.map(st=>recapRow(st.id,`<span class="${st.dir>0?'pos':'neg'}">${st.dir>0?'⬆':'⬇'} ${st.len} months</span>`)).join('')}`:''}
-    ${r.highs.length?`<div class="recap-lbl">Highest return yet</div>${r.highs.map(id=>recapRow(id,`<span class="pos">${fmtPct(getData()[r.latest][id].pct)}</span>`)).join('')}`:''}
+    ${r.highs.length?`<div class="recap-lbl">Highest return yet</div><div class="perf-sub">Each stock's own best so far</div>${r.highs.map(id=>recapRow(id,`<span class="pos">${fmtPct(getData()[r.latest][id].pct)}</span>`)).join('')}`:''}
   `);
 }
 // The recap's "<year> so far" part (#238): the average, and the best and worst stock of the year.
