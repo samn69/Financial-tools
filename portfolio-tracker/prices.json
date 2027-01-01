@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T15:54:24.008Z",
+  "generatedAt": "2027-01-01T16:56:23.408Z",
   "currency": "EUR",
   "holdings": {
     "core_sp": {
@@ -529,8 +529,8 @@
     },
     "bitcoin": {
       "symbol": "BTC-EUR",
-      "price": 46503.53,
-      "priceAt": "2027-01-01T15:54:19.000Z",
+      "price": 46611.79,
+      "priceAt": "2027-01-01T16:56:13.000Z",
       "prevClose": 46773.625,
       "weekClose": 46458.4336,
       "monthEnd": {

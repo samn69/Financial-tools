@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T15:54:22.611Z",
+  "generatedAt": "2027-01-01T16:56:21.251Z",
   "market": [
     {
       "title": "The Stock Market Is Flashing a Rare Warning Heading Into 2027. Here's What History Says Could Happen Next.",
@@ -20,6 +20,18 @@
       "pubDate": "Fri, 01 Jan 2027 13:00:00 GMT"
     },
     {
+      "title": "Nike Tops the 2027 Dogs of the Dow. Can It Afford the Dividend?",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQSEpoUU5EX3RVQV9fN1dLcjVYc2xLeTlyUi16bG16VXF3aFg3dld6VnVKVUw0cWkyZlB6eW1tdkxLblVGeVdURkI3QndtMDhlZ011WGl0SlVWRkJaWWdUSjNsQ19jTWREeFQteEE0ZjFrN2pRTjd4S3NfRWtHSkRGemc2ZFBwNjlHc3BzODZrbHluZw?oc=5",
+      "source": "Yahoo Finance",
+      "pubDate": "Fri, 01 Jan 2027 12:37:23 GMT"
+    },
+    {
+      "title": "Wall Street Bosses Wring $3.2 Billion Payday from Talent Wars",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOeHVlUEI4R3UyYWxpOENzZmZHYXRSN1haOUViXzVQUk5STlRiaXV2U2xtaDl1UXFWRVc0WHh1aDZFSWpDb1V0UzZSWjA4Q1ZDN2xnTkZ5am55Z3RXWmNLMm9RdjJhd045dy12UmdTeURSTFJDZTVzbzRwblJuZmxGdlVXMUd5a1o0cFJCYTV5MVluT3FYa3c?oc=5",
+      "source": "Yahoo Finance",
+      "pubDate": "Fri, 01 Jan 2027 12:00:00 GMT"
+    },
+    {
       "title": "Micron vs. Sandisk: Which Stock Could Win Big as the AI Memory Boom Faces a Major Test in 2027?",
       "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxORzlVVEI0UmxPTm0zdm9fR1RKQTVPYmhwNldEV0hkU29Rc1dtRTdZVFltUG9fdDZ5eUFMNmIwbTFNaW1oUXpRY3BWTHZMSVN4NlhQYWZ3eUNnWEhZckFsX0o2ZXF4ZDc4ZHR1d3lneDRPYTNZYXZrSkNLb016NFFTMFJINU1DNHFVU2d5eGUxUUEwWUcxNHhlTnFR?oc=5",
       "source": "Yahoo Finance",
@@ -36,18 +48,6 @@
       "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPVkl1MzI2QjYxaVBCUy00LVQ3YzlCSy1fc3hETC1ZUUpxM0RXMGt1Q1IwZHVkdkRpVkdWMFl2WElfMlJEQlFOei1XdUhVeDhCbjZQNkgwVUxFTlJ4Z2dRZnZXZkc1VXMyTU0xNk5VSjRISVZqd09WVXBJZkw2UDMxQjA1QVdlMGNy?oc=5",
       "source": "Yahoo! Finance Canada",
       "pubDate": "Fri, 01 Jan 2027 08:11:40 GMT"
-    },
-    {
-      "title": "3 Energy Stocks Investors Are Finding Through Oil And LNG Supply Risk",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNejFZTGJKQktLSHhac2tCYmlLbmFOR09RTGNtYzBhT08wbEg2aGozTXVaXzQ0YV8xMXhqSE9rcThyU2tIY1FDTU1DTU9JSDVLcHk5OWVJbU5qVUFnWnZaX09leVNTQWZpVkUzY092MVpGZXpOM1BMQmNQcDFrN2N0M3hILTlzSW9XN1l0bHVscnp4VnAy?oc=5",
-      "source": "Yahoo Finance",
-      "pubDate": "Fri, 01 Jan 2027 07:06:37 GMT"
-    },
-    {
-      "title": "Wall Street’s 2027 Risks to Watch Span AI Chaos to Debt Crisis",
-      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQWTEwUWRBbE53MUtMRzJXYTdoaC05MFRra0FMYTBLUVdBZVJQMU9qdFdFbjM0V1lHeDNsYndFb3RKSE8tVG5Lcmp4U1FlUkROUDRvNWhnY2R1ZFB6OUJZMktmc1J2c0Vsa0xUNWhLRW1rTFJQX29kWE4xLW96Y01FS0dwNjBXVDJfZ0JUWFFmeDJEQ0dQaDZPMWFrdDFROEZHUVBhbg?oc=5",
-      "source": "Bloomberg.com",
-      "pubDate": "Fri, 01 Jan 2027 06:15:00 GMT"
     }
   ],
   "holdings": {
@@ -97,6 +97,18 @@
         "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPc1hzYUtkOWxJLVF1ck1yTm9PQVU0TVRuYkFUcUVjc2FWajVTcWNINV8yNE9KanlscVpPZnc5YmV6blZsemRwTWctVXpSODB2aEZ3NGdiNWc5LUlocmNJaUtDYTZtX3NNUDIwZ2ZManJ3M1MwNEVjb1QwakhWaWhhMHVlSk51N1FZREppN3p3?oc=5",
         "source": "Yahoo Finance",
         "pubDate": "Wed, 30 Dec 2026 15:34:00 GMT"
+      },
+      {
+        "title": "HIVE Digital Technologies joins Russell 2000 and Russell 3000 indexes, marking major milestone",
+        "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQYTRhQXdtN1BDb2doOHVYWDBmYkhYWlhyS29lZ29hdmNESFhodk54RTRzandIVzVDdkYxTk1nVG5jeFVRSGQxOEhNTGdlVjJ6ZlBVWGpFeXBjU0wwYVcwdFhWMGlVZElab09RdzdIanBvdlB6WXkwcUxSTnYteUdVUlhyaHdmLXppWnR2bjVLdw?oc=5",
+        "source": "Yahoo Finance",
+        "pubDate": "Tue, 29 Dec 2026 19:00:24 GMT"
+      },
+      {
+        "title": "Japan’s AI Trade Shifts Toward Small-Cap Software, Cyber Firms",
+        "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxObjFXWHZaaTNud1dyQUg5LWUxNW43YTNtQU5QMjFhOGNfaFZGWmNQSTc0aDE3azQyZ2RRQ3puRDVMRGRXWXJuSUdJVjAySUI5RkZZN3ZjOG05djZKM3FmbjVHVGRtUXNzQTl3OE5lekVleXBoTnJFSjJpblJYckFZMFpVZ2lRR3JwZ3N5WFVyMWx1XzV4N1Mtb0ViZE03NkJfaDRxQWlfdTljeGZCUnFIaTBB?oc=5",
+        "source": "Bloomberg.com",
+        "pubDate": "Mon, 28 Dec 2026 23:11:42 GMT"
       }
     ],
     "msci_exusa": [
@@ -121,10 +133,10 @@
         "pubDate": "Thu, 31 Dec 2026 06:00:00 GMT"
       },
       {
-        "title": "European Stocks Climb as Fourth Straight Yearly Gain Beckons",
-        "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNZlhSaGJna1NodmJWUGlEN0hGY1FTMEZheURLOVRuT1hKNE82ejMtVTZiZk5jTG9rZnl2ZDlPVzlsMl9OY01JcXZuakJtc1BqQkR4dnhrMEwtWjM5blE0SF9iUXBjb19aNUZPc2RGc0ZKZkFaZUdsQlZ6SmdaZGNLbndzcjV2T1R3aTU4ZGdoUXZwVWUwLTEwcDRyb2VreUlSYTBqRkZ3TzlBQVJHQmQ0dw?oc=5",
-        "source": "Bloomberg",
-        "pubDate": "Wed, 30 Dec 2026 16:35:29 GMT"
+        "title": "European shares poised for strongest monthly gain since April; Fed minutes in focus",
+        "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPdnR5VHRzZEx1VVZKU2lsakhoRDluMVN0bEpHaC1seGJhS2ZhVXVySVZIb2dTWGVyQnpEdThUT1hJZkE1R2gtLVRhYlhtWHRORWxnU1FtQjY5alJFOXBMcHVVTWlpemYzdEJQbGp4a1FBYnZKSi1DY2J5Z194eFlzSnJPdkl4UUNaODNWOWlZLU8xUHBnOHUyWTllUk5LcHhKQi14R25vVjhHeFFMZnl3?oc=5",
+        "source": "Reuters",
+        "pubDate": "Wed, 30 Dec 2026 17:42:28 GMT"
       }
     ],
     "msci_cn": [
@@ -189,12 +201,6 @@
     ],
     "bitcoin": [
       {
-        "title": "CryptoQuant Sees $99,000 Bitcoin in 2027, but Key Factors Could Shape Its Path",
-        "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOZWRfald4SW50V203M3NNWmFrU0VBZlBWY2hjU0hLZ0JES1RLc0FFeW5OcDdLV0hyeU9lRU1CWTVoZDEwa2dvaVkzaUlCdHB5NEhqeU1WOGRqRVZMT1hFQTZmaXNtbFVaM29nZllYVmZqUmo4MjN2ZDNrYld0dnNWeEotUFdNeG1WZGRiYjZ3Z3lMdTFfXzZhaWlIMjY?oc=5",
-        "source": "Yahoo Finance",
-        "pubDate": "Thu, 31 Dec 2026 19:19:00 GMT"
-      },
-      {
         "title": "Five U.S. agencies warn on the math that protects Bitcoin",
         "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNQ2lVNEc4Q2pwNGw0M2ZZS2t2blBUZlJYTDVYZ1BtM2dMMnVaUWhHVl9hN2Mtc0pZek9IYmxJVm5UT3hlTmFLRkFndmxYanNNam5jUEt6Z0EzMVJvYzRHUE5QX0wxZ01RTWozWFl1QTg4UzRxQjhLYzZKXzByQ3JtNFRMdkNjbjIweDd0OTktdkNCS3J1?oc=5",
         "source": "Yahoo Finance",
@@ -205,6 +211,12 @@
         "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOVW5WOWxUYzk3a2Y4V3FhNGNkS0U2aW5BT2FkeHNRXzk3RDVOVGFFck0waGN0eU1TVnRJd1dTYTl3QzJ0Q1RtVmR0MkV0Ukw0MHVqMFdLem5uMmVDd3BBb184ZlpjWkJXR1UwZnJBR01WbEY3X21NX1lSMkNiN2RkLU1vM0NqSDlXSHprbFNnNE8?oc=5",
         "source": "Yahoo Finance",
         "pubDate": "Thu, 31 Dec 2026 09:30:00 GMT"
+      },
+      {
+        "title": "Coinbase CEO Sees Bitcoin At $400,000 By 2030 — Now His Own Strategist Warns The Rally Could Take Years",
+        "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQN0FOcXM5RTFkUDR0QjJvMXkxdmhmSGV0dGljc2x4Ny1VOGNQUzZ3blRud05Cb09zQmN4cjZiVkdMSldRb1ZPNlg2a2k3RXFaRTkzakxmM2hrWXgzVnc3UEYwdXR3QWdnTFlfcjRha0VwbkRldlVSWGM5anNsY1ZDUXhva0QzdV90R216WS1aakF6d1hBa01KTUx3?oc=5",
+        "source": "Yahoo Finance",
+        "pubDate": "Thu, 31 Dec 2026 09:13:12 GMT"
       }
     ],
     "netflix": [
